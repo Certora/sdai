@@ -1,0 +1,15 @@
+{
+  "source": "autosetup sanity run https://app.certora.com/orgs/certora/jobs/5d3521a4-d4e1-4a5a-bbec-1ab630ac1f69/report (all 40 methods VERIFIED, whole job 25 s)",
+  "note": "That run used loop_iter=3 with optimistic loops, so _rpow's loop over the bits of (now - rho) was bounded to fewer than 8 seconds since the last drip. No method is hard under that setup. The shared Maker model (certora/specs/maker_model.spec) replaces SavingsDai._rpow by an uninterpreted function rpowG shared with the Pot model; this removes the loop bound (any elapsed time is covered) and is the only summary of SavingsDai code. It assumes no fact about rpow's value, so there is nothing to prove about its result; its only deviation is that rpow's own overflow reverts are dropped, on the view side and in Pot.drip equally.",
+  "methods": [
+    {"method": "deposit(uint256,address) / deposit(uint256,address,uint16)", "sanity": "VERIFIED", "hard": false, "properties": ["ERC-4626 deposit and mint suite", "rate-projection preview/rounding properties", "supply/pie invariants"], "selected": false},
+    {"method": "mint(uint256,address) / mint(uint256,address,uint16)", "sanity": "VERIFIED", "hard": false, "properties": ["ERC-4626 deposit and mint suite", "rounding properties", "supply/pie invariants"], "selected": false},
+    {"method": "withdraw(uint256,address,address)", "sanity": "VERIFIED", "hard": false, "properties": ["ERC-4626 withdraw and redeem suite", "allowance properties", "supply/pie invariants"], "selected": false},
+    {"method": "redeem(uint256,address,address)", "sanity": "VERIFIED", "hard": false, "properties": ["ERC-4626 withdraw and redeem suite", "allowance properties", "supply/pie invariants"], "selected": false},
+    {"method": "convertToShares/convertToAssets/preview*/totalAssets/maxWithdraw", "sanity": "VERIFIED", "hard": false, "properties": ["Rate projection and conversions suite"], "selected": false},
+    {"method": "permit (both overloads)", "sanity": "VERIFIED", "hard": false, "properties": ["EIP-2612 permit suite"], "selected": false},
+    {"method": "transfer/transferFrom/approve/increaseAllowance/decreaseAllowance", "sanity": "VERIFIED", "hard": false, "properties": ["ERC-20 share token suite", "sum-of-balances invariant"], "selected": false}
+  ],
+  "difficulty_summaries": [],
+  "summary_soundness_unit": "not created: no difficulty summary was added. The rpow abstraction (A1 in maker_model.spec) asserts no property of rpow's value."
+}

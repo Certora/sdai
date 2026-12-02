@@ -1,0 +1,11 @@
+{
+ "imports": [
+  "erc-20-share-token.property-suite.json",
+  "erc-4626-deposit-and-mint.property-suite.json",
+  "erc-4626-withdraw-and-redeem.property-suite.json",
+  "rate-projection-and-conversions.property-suite.json",
+  "eip-2612-permit-with-eip-1271.property-suite.json",
+  "construction-and-immutable-dependencies.property-suite.json",
+  "invariants.property-suite.json"
+ ]
+}

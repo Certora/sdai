@@ -1,0 +1,140 @@
+{
+ "component": {
+  "name": "ERC-20 share token",
+  "description": "The sDAI share ledger: balances, total supply, allowances and transfers between holders."
+ },
+ "properties": [
+  {
+   "id": "third_party_cannot_block_or_devalue_exit",
+   "sort": "attack_vector",
+   "description": "In the same block, any third-party action before an owner's redeem(balanceOf[o], r, o), withdraw(maxWithdraw(o), r, o), transfer or transferFrom must not make that call revert or lower the DAI per share the owner receives. Such actions include: pot.drip, deposits, mints, exits of their own position, sending sDAI (any amount, including 0) to o, approvals, and sending DAI or Vat DAI to the vault. Incoming shares only add to what o can exit. o's allowances and nonces are unchanged by incoming transfers. (Involves: ERC-4626 withdraw and redeem, ERC-20 share token, Pot, Dai, Vat, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "allowance_overwrite_frontrun_double_spend",
+   "sort": "attack_vector",
+   "description": "approve and permit overwrite allowance[owner][spender] rather than adjusting it. A spender who sees a pending approve or permit replacing allowance A with B can spend A first via transferFrom, withdraw or redeem, then spend B, for A+B in total. Verify the following. Each spend consumes exactly the allowance in force. approve or permit never reinstates already-spent allowance beyond the new value. decreaseAllowance(spender, A - B) reverts if the spender has already consumed part of A, so the safe path cannot be raced the same way. (Involves: ERC-20 share token, EIP-2612 permit with EIP-1271, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "delegated_spend_bounded_by_allowance_across_calls",
+   "sort": "safety_property",
+   "description": "Start from a finite allowance A from owner to spender. Through any sequence of transferFrom, withdraw and redeem calls, with no new approve, increaseAllowance or permit by the owner, the spender can move at most A shares out of the owner's balance in total. Splitting or mixing entry points cannot exceed A. (Involves: ERC-20 share token, ERC-4626 withdraw and redeem, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "received_shares_fully_redeemable",
+   "sort": "safety_property",
+   "description": "Shares received by transfer or transferFrom are indistinguishable from minted shares. Subject only to Maker liveness, the recipient can redeem its full balance and receives the same assets the original holder would have received. No lock, timestamp or origin restriction attaches to shares. (Involves: ERC-20 share token, ERC-4626 withdraw and redeem, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "owner_can_always_revoke_allowance",
+   "sort": "safety_property",
+   "description": "For any prior state reachable through spender actions (partial transferFrom/withdraw/redeem consumption, front-running, permit submission), approve(spender, 0) called by the owner never reverts. Afterwards allowance[owner][spender] == 0, and every transferFrom, withdraw or redeem by spender against owner's shares reverts until the owner grants a new allowance. decreaseAllowance(spender, x) can revert after the spender partially spends, so approve must remain an always-available revocation path. (Involves: ERC-20 share token, ERC-4626 withdraw and redeem, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "increase_decrease_allowance_exact",
+   "sort": "safety_property",
+   "description": "increaseAllowance(spender, x) sets allowance[msg.sender][spender] to old + x, and reverts with no state change if that would exceed type(uint256).max. decreaseAllowance(spender, x) sets it to old - x, and reverts with no state change if x > old. Neither changes any other storage. With no spending in between, an increase followed by a decrease of the same x restores the original allowance, and so does a successful decrease followed by an increase of the same x.",
+   "source": "property_generator"
+  },
+  {
+   "id": "split_transfer_additive",
+   "sort": "safety_property",
+   "description": "For v1 + v2 <= balanceOf[from], transfer(to, v1) followed by transfer(to, v2) yields the same balances, totalSupply and allowances as transfer(to, v1+v2). The same holds for two transferFrom calls by the same spender, where a finite allowance drops by v1+v2 in total. The split sequence succeeds exactly when the single call does. (Involves: ERC-20 share token, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "independent_transfers_commute",
+   "sort": "safety_property",
+   "description": "Take two successful ledger operations by different senders: transfer, or transferFrom on distinct (from, spender) pairs. If both succeed in either order, both orders produce the same final balances, allowances and totalSupply. (Involves: ERC-20 share token, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "exit_limits_follow_own_balance_only",
+   "sort": "safety_property",
+   "description": "maxRedeem(o) and maxWithdraw(o) depend only on balanceOf[o] and Pot state, and all views are independent of msg.sender. After a successful transfer of v shares from a to b (a != b), maxRedeem(a) falls by exactly v and maxRedeem(b) rises by exactly v. maxWithdraw of each equals convertToAssets of the new balance. Accounts other than a and b are unaffected. (Involves: Rate projection and conversions, ERC-20 share token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "infinite_allowance_sentinel_exact",
+   "sort": "safety_property",
+   "description": "An allowance is treated as infinite only when it equals exactly type(uint256).max. decreaseAllowance(spender, x>0) on an infinite allowance yields max - x, which is then consumed exactly as a finite allowance. increaseAllowance that reaches exactly max makes the allowance infinite.",
+   "source": "property_generator"
+  },
+  {
+   "id": "allowance_changed_only_by_owner_or_spending",
+   "sort": "safety_property",
+   "description": "allowance[o][s] can be set or increased only by a call from o (approve, increaseAllowance, decreaseAllowance) or by a valid permit for owner o. It can decrease only through those calls, or through spending by s itself: transferFrom, withdraw or redeem with msg.sender == s and owner/from == o. No other caller can change it. (Involves: ERC-20 share token, EIP-2612 permit with EIP-1271, ERC-4626 withdraw and redeem.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "balance_decrease_requires_owner_or_allowance",
+   "sort": "safety_property",
+   "description": "balanceOf[u] decreases only through transfer, transferFrom, withdraw or redeem, and only when msg.sender == u or msg.sender holds allowance[u][msg.sender] at least equal to the decrease (or infinite). No third-party call lowers u's balance or u's allowances to others. (Involves: ERC-20 share token, ERC-4626 withdraw and redeem, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "exchange_rate_independent_of_user_operations",
+   "sort": "invariant",
+   "description": "Within one block, for fixed inputs, convertToAssets(s), convertToShares(a), every preview and maxWithdraw per share return the same values before and after any deposit, mint, withdraw, redeem (any overload), transfer, transferFrom, approve, increase/decreaseAllowance or permit by any user. This includes the first operation in the block, which calls pot.drip(). totalAssets() is also unchanged by ledger-only operations (transfer, approvals, permit). The rate depends only on Pot chi/dsr/rho and the timestamp, never on totalSupply or balances. (Involves: Rate projection and conversions, ERC-20 share token, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "transfer_and_transferFrom_move_exact_value",
+   "sort": "safety_property",
+   "description": "A successful transfer(to, value) with to != msg.sender, or transferFrom(from, to, value) with from != to, has exactly these effects: the source balance falls by exactly value and balanceOf[to] rises by exactly value, and the call returns true. It changes no other balance, totalSupply, nonce or pot.pie(SavingsDai). The only allowance it may change is allowance[from][msg.sender] in transferFrom. (Involves: ERC-20 share token, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "self_transfer_neutral",
+   "sort": "safety_property",
+   "description": "transfer(msg.sender, v) and transferFrom(from, from, v) with v <= balance succeed and leave every balance and totalSupply unchanged, with no double-counting. A transferFrom with from == to and from != msg.sender still consumes allowance like any other delegated transfer.",
+   "source": "property_generator"
+  },
+  {
+   "id": "insufficient_balance_reverts_atomically",
+   "sort": "safety_property",
+   "description": "transfer, transferFrom, withdraw and redeem revert whenever the shares to be debited exceed balanceOf[source/owner]. After such a revert, balances, totalSupply, every allowance (including the one transferFrom or a delegated burn would have decremented), pot.pie and the Vat/DAI balances are all unchanged. (Involves: ERC-20 share token, ERC-4626 withdraw and redeem, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "delegated_allowance_consumption_rules",
+   "sort": "safety_property",
+   "description": "This applies to transferFrom, withdraw and redeem with msg.sender != owner (the burned shares play the role of value). If allowance[owner][msg.sender] is finite and below value, the call reverts with no state change. If it is finite and sufficient, it decreases by exactly value. If it equals type(uint256).max, it is unchanged. When msg.sender == owner, no allowance is read or changed. Every allowance slot other than allowance[owner][msg.sender] is unchanged. For identical owner, spender, allowance and amount, transferFrom's allowance check passes exactly when the delegated burn's does. (Involves: ERC-20 share token, ERC-4626 withdraw and redeem, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "approve_sets_exact_value",
+   "sort": "safety_property",
+   "description": "approve(spender, value) sets allowance[msg.sender][spender] to exactly value, whatever it was before, and returns true. It changes no other allowance, no balance and no totalSupply.",
+   "source": "property_generator"
+  },
+  {
+   "id": "share_transfer_liveness",
+   "sort": "safety_property",
+   "description": "A holder with balanceOf[u] >= v can always transfer(to, v), and a spender with allowance[from][spender] >= v (or infinite) can always transferFrom(from, to, v) when balanceOf[from] >= v. In both cases to must not be address(0) or SavingsDai. These calls do not depend on Pot, Vat, DaiJoin or DAI state, the rate, or Maker shutdown, and no recipient or third-party action can block them. (Involves: ERC-20 share token, Users and approved spenders, Pot, Vat.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "transfer_invalid_recipient_reverts",
+   "sort": "safety_property",
+   "description": "transfer(to, v) and transferFrom(from, to, v) revert when to == address(0) or to == address(SavingsDai), for every v including 0. All state is left unchanged.",
+   "source": "property_generator"
+  },
+  {
+   "id": "transferFrom_by_owner_equals_transfer",
+   "sort": "safety_property",
+   "description": "When msg.sender == from, transferFrom(from, to, v) succeeds whenever balanceOf[from] >= v and to is valid, whatever allowance[from][from] is. It produces the same balances, totalSupply and reverts as transfer(to, v), and it leaves every allowance unchanged.",
+   "source": "property_generator"
+  },
+  {
+   "id": "zero_value_transfer_allowed",
+   "sort": "safety_property",
+   "description": "transfer(to, 0) and transferFrom(from, to, 0) with a valid recipient succeed, even with zero balance and zero allowance. They change no balance and no allowance. (Involves: ERC-20 share token, Users and approved spenders.)",
+   "source": "property_generator"
+  }
+ ]
+}

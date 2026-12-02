@@ -1,0 +1,72 @@
+{
+  "property_rules": {
+    "same_block_operations_commute": [
+      "entriesCommuteInSameBlock",
+      "exitsCommuteInSameBlock"
+    ],
+    "zero_share_deposit_does_not_corrupt_accounting": [
+      "zeroShareDepositKeepsAccounting",
+      "zeroShareDepositCanSucceed"
+    ],
+    "rate_used_equals_pot_chi_at_join": [
+      "entryRateIsPotChiAtJoin",
+      "exitRateIsPotChiAtExit"
+    ],
+    "supply_balance_and_pie_move_together": [
+      "entryMovesSupplyBalanceAndPieByShares",
+      "exitMovesSupplyBalanceAndPieByShares",
+      "supplyAndVaultPieChangeTogether"
+    ],
+    "pot_backing_covers_all_share_claims": [
+      "supplyAndVaultPieChangeTogether",
+      "potBackingCoversAllShareClaims"
+    ],
+    "payer_is_msg_sender": [
+      "payerIsMsgSender"
+    ],
+    "vault_operation_locality": [
+      "entryChangesOnlyReceiverBalanceAndSupply",
+      "exitChangesOnlyOwnerBalanceSupplyAndAllowance"
+    ],
+    "entry_invalid_receiver_reverts_atomically": [
+      "entryInvalidReceiverRevertsAtomically"
+    ],
+    "referral_overloads_equivalent": [
+      "referralDepositEquivalent",
+      "referralMintEquivalent"
+    ],
+    "deposit_liveness": [
+      "depositSucceedsUnderPremises"
+    ],
+    "zero_amount_operations_neutral": [
+      "zeroAmountEntryIsNeutral",
+      "zeroAmountExitIsNeutral"
+    ],
+    "entry_rounding_loss_bounded": [
+      "depositRoundingBounded",
+      "mintRoundingBounded"
+    ],
+    "rounding_favours_vault_with_bounded_loss": [
+      "depositRoundingBounded",
+      "mintRoundingBounded",
+      "redeemRoundingBounded",
+      "withdrawRoundingBounded"
+    ]
+  },
+  "skipped": {},
+  "narrower": {},
+  "expected_to_fail": {},
+  "requires_invariants": [
+    "invariants.spec:totalSupplyIsSumOfBalances",
+    "invariants.spec:totalSupplyEqualsVaultPie",
+    "invariants.spec:vaultDaiAllowanceToDaiJoinIsMax",
+    "invariants.spec:vaultVatAuthorisationsPersist"
+  ],
+  "final_run": {
+    "parts": [
+      "https://prover.certora.com/output/60724/7f1071feaf4f46088643f2032bc23e6c/",
+      "https://prover.certora.com/output/60724/6c6f639f150f4b60ac04f5b159091629/",
+      "https://prover.certora.com/output/60724/38c8120ac0854649899d1156fd9eb427/"
+    ]
+  }
+}

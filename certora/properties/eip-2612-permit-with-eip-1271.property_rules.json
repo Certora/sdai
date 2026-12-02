@@ -1,0 +1,103 @@
+{
+ "property_rules": {
+  "outstanding_permit_cannot_resurrect_revoked_allowance": [
+   "ownerCanConsumePendingPermitSoRevocationIsFinal"
+  ],
+  "permit_frontrun_grief_bounded": [
+   "frontrunPermitHasExactEffect",
+   "permitDigestBindsAllFields"
+  ],
+  "permit_1271_observes_consistent_nonce": [
+   "permit1271NonceViewMatchesDigestNonce",
+   "permit1271AllowanceViewIsPrePermit"
+  ],
+  "permit_nonce_bound_no_replay": [
+   "ecdsaPermitOnlyAtCurrentNonce",
+   "ecdsaPermitCannotBeReplayed",
+   "permit1271NeverReusesConsumedNonce"
+  ],
+  "third_party_cannot_invalidate_pending_permit": [
+   "thirdPartyCannotInvalidatePendingEcdsaPermit",
+   "thirdPartyCannotInvalidatePending1271Permit"
+  ],
+  "owner_can_cancel_outstanding_permit": [
+   "ownerCanCancelOutstandingPermit"
+  ],
+  "permit_1271_strict_magic_value": [
+   "permit1271StrictMagicValueNon65",
+   "permit1271StrictMagicValueBadEcdsa"
+  ],
+  "permit_1271_cannot_change_state": [
+   "permitOnlyWritesNonceAndAllowance"
+  ],
+  "permit_1271_fallback_for_contract_owners": [
+   "permit1271FallbackForNon65Signature",
+   "permit1271FallbackForNonRecoveringSignature"
+  ],
+  "permit_zero_owner_and_zero_recovery_never_authorise": [
+   "permitZeroOwnerAlwaysReverts",
+   "zeroRecoveryNeverAuthorises"
+  ],
+  "permit_digest_binds_all_fields": [
+   "permitDigestBindsAllFields"
+  ],
+  "permit_codeless_owner_requires_ecdsa": [
+   "codelessOwnerRejectsNon65Signature",
+   "codelessOwnerNeedsEcdsaRecovery"
+  ],
+  "domain_separator_chain_dependent": [
+   "domainSeparatorRecomputedOffDeploymentChain",
+   "ecdsaSignatureBoundToChain",
+   "permitValidEcdsaAlwaysSucceeds"
+  ],
+  "nonce_changes_only_via_successful_permit": [
+   "nonceChangesOnlyViaPermit",
+   "permitOnlyWritesNonceAndAllowance"
+  ],
+  "permit_failure_atomic": [
+   "permitFailureAtomic"
+  ],
+  "permit_vrs_overload_equivalence": [
+   "permitOverloadsEquivalent"
+  ],
+  "permit_caller_independent": [
+   "permitCallerIndependent"
+  ],
+  "permit_valid_ecdsa_always_succeeds": [
+   "permitValidEcdsaAlwaysSucceeds"
+  ],
+  "permit_deadline_inclusive_boundary": [
+   "permitExpiredReverts",
+   "permitAtDeadlineNotExpired"
+  ],
+  "permit_owner_self_contract_rejected": [
+   "permitSelfOwnerRejected"
+  ],
+  "permit_allowance_equivalent_to_approve_and_usable": [
+   "permitOnlyWritesNonceAndAllowance",
+   "permitEqualsOwnerApprovePlusNonce",
+   "permitAllowanceUsableByTransferFrom",
+   "permitAllowanceUsableByRedeem",
+   "permitAllowanceUsableByWithdraw"
+  ]
+ },
+ "skipped": {},
+ "narrower": {},
+ "expected_to_fail": {
+  "permit1271NonceViewMatchesDigestNonce": {
+   "reason": "finding",
+   "detail": "Finding (design-level, low impact). permit executes `nonce = nonces[owner]++` (SavingsDai.sol:400) before _isValidSignature's STATICCALL to owner.isValidSignature (line 381), so while the wallet runs nonces(owner) == n+1 but the digest is over n. Final run counterexample (part 1): nonces[wallet] = 7113 before the call, digest built over 7113, SavingsDai.nonces[wallet] read during the EIP-1271 query = 7114. Any submitter, no role; the wallet only reads SavingsDai views. The allowance view is consistent (permit1271AllowanceViewIsPrePermit VERIFIED)."
+  }
+ },
+ "requires_invariants": [],
+ "assumptions_proven_elsewhere": [
+  "construction-and-immutable-dependencies.spec:cachedDomainSeparatorIsDomainHash (used as a bare require in requireCachedSeparator)"
+ ],
+ "final_run": {
+  "parts": [
+   "https://app.certora.com/orgs/certora/jobs/25890e3e-11cb-406f-bd80-2270059878f8/report",
+   "https://app.certora.com/orgs/certora/jobs/0aaa212e-a8a1-426b-903c-13a11f739c70/report",
+   "https://app.certora.com/orgs/certora/jobs/0bfb3f1b-0065-4b28-8e76-c07bc52cfc54/report"
+  ]
+ }
+}

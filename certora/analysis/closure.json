@@ -1,0 +1,15 @@
+{
+  "main_contract": "src/SavingsDai.sol:SavingsDai",
+  "scene": ["src/SavingsDai.sol:SavingsDai"],
+  "decision": "Only SavingsDai is in the verification setup. Its only external callees are Maker's Pot, Vat, DaiJoin and DAI, reached through interfaces declared in SavingsDai.sol. The repository's only implementations are test mocks under src/test/mocks; PotMock differs from Maker's Pot (no drip(), has setYield()), so they are not faithful and are excluded. The Maker contracts are modelled in CVL (ghost state + summaries) following their real source, as trusted dependencies per the design document.",
+  "erc20": ["DAI is a standard ERC-20 (Maker Dai) modelled in CVL rather than via a dummy mock, so its balance of SavingsDai and of users can be tracked by ghosts."],
+  "proxies": [],
+  "erc7201": [],
+  "external_sources": {
+    "Pot": {"source": "https://github.com/makerdao/dss", "file": "src/pot.sol", "commit": "fa4f6630afb0624d04a003e920b0d71a00331d98", "local": "certora/.external-src/dss", "version_note": "master HEAD; the deployed MCD_POT is this code (solc 0.5.12)"},
+    "Vat": {"source": "https://github.com/makerdao/dss", "file": "src/vat.sol", "commit": "fa4f6630afb0624d04a003e920b0d71a00331d98", "local": "certora/.external-src/dss"},
+    "DaiJoin": {"source": "https://github.com/makerdao/dss", "file": "src/join.sol", "commit": "fa4f6630afb0624d04a003e920b0d71a00331d98", "local": "certora/.external-src/dss"},
+    "DAI": {"source": "https://github.com/makerdao/dss", "file": "src/dai.sol", "commit": "fa4f6630afb0624d04a003e920b0d71a00331d98", "local": "certora/.external-src/dss"},
+    "IERC1271 signer": {"source": null, "note": "arbitrary user contract wallet; no implementation exists"}
+  }
+}

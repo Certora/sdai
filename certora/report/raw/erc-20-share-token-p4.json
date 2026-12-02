@@ -1,0 +1,1699 @@
+{
+ "job_id": "https://app.certora.com/orgs/certora/jobs/20c846bc-8ef0-4479-a228-bce8a11fefad/report",
+ "job_status": "SUCCEEDED",
+ "rules": {
+  "approveSetsExactValue": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "envfreeFuncsStaticCheck": {
+   "counts": {
+    "VERIFIED": 5
+   },
+   "leaves": []
+  },
+  "selfTransferFromNeutral": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "selfTransferFromNeutralAnyFrom": {
+   "counts": {
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "VIOLATED",
+     "assert": "transferFrom(from, from, v) within the b..."
+    }
+   ]
+  },
+  "selfTransferNeutral": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "transferFromByOwnerEqualsTransfer": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "transferFromExactEffects": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "transferFromInsufficientBalanceReverts": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "transferFromInvalidRecipientReverts": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "transferFromLiveness": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "transferInsufficientBalanceReverts": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "transferInvalidRecipientReverts": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "transferLiveness": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "zeroValueTransferAllowed": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "zeroValueTransferFromAllowed": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  }
+ },
+ "counterexamples": [
+  {
+   "rule": "selfTransferFromNeutralAnyFrom",
+   "method": null,
+   "output_file": "rule_output_19.json",
+   "counterexample": "<counterexample><assert>transferFrom(from, from, v) within the b...</assert><source>certora/specs/erc-20-share-token.spec:1122</source><message>selfTransferFromNeutralAnyFrom()</message><child><message>rule parameters setup</message></child><child><message>Immutable link SavingsDai:dai=DummyERC20Impl, SavingsDai</message></child><child><message>requireInvariant noSharesAtZeroOrVault()</message></child><child><message>s = e.msg.sender</message></child><child><message>require e.msg.value == 0</message></child><child><message>require to_mathint(v) <= to_mathint(SavingsDai.balanceOf(from))</message><child><message>SavingsDai.balanceOf('SavingsDai') \u21aa '0'</message><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '2^255'</message></child><child><message>Apply hook load v := SavingsDai.balanceOf[KEY address a]</message><child><message>With parameters:</message><child><message>a = 0xa180</message></child><child><message>v = 0x0</message></child></child><child><message>Ghost read: sumOfBalances \u21aa '8'</message></child><child><message>sumOfBalances >= to_mathint(v) \u21aa 'true'</message><child><message>sumOfBalances \u21aa '8'</message></child><child><message>to_mathint(v) \u21aa '0'</message></child></child></child><child><message>Load from SavingsDai.balanceOf['SavingsDai'] \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>to_mathint(v) <= to_mathint(SavingsDai.balanceOf(from)) \u21aa 'true'</message><child><message>to_mathint(v) \u21aa '0'</message></child><child><message>to_mathint(SavingsDai.balanceOf(from)) \u21aa '0'</message></child></child></child><child><message>A = SavingsDai.allowance(from, s)</message><child><message>SavingsDai.allowance('SavingsDai', '0x4300') \u21aa '2^254'</message><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '2^255'</message></child><child><message>Load from SavingsDai.allowance['SavingsDai']['0x4300'] \u21aa '2^254'</message></child><child><message>Return</message></child></child></child><child><message>require s == from || A == max_uint256 || A >= to_mathint(v)</message><child><message>s == from || A == max_uint256 || A >= to_mathint(v) \u21aa 'true'</message><child><message>s == from \u21aa 'false'</message><child><message>s \u21aa '0x4300'</message></child><child><message>from \u21aa 'SavingsDai'</message></child></child><child><message>A == max_uint256 \u21aa 'false'</message><child><message>A \u21aa '2^254'</message></child><child><message>max_uint256</message></child></child><child><message>A >= to_mathint(v) \u21aa 'true'</message><child><message>A \u21aa '2^254'</message></child><child><message>to_mathint(v) \u21aa '0'</message></child></child></child></child><child><message>bX = SavingsDai.balanceOf(x)</message><child><message>SavingsDai.balanceOf('0x8200') \u21aa '4'</message><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '2^255'</message></child><child><message>Apply hook load v := SavingsDai.balanceOf[KEY address a]</message><child><message>With parameters:</message><child><message>a = 0x8200</message></child><child><message>v = 0x4</message></child></child><child><message>Ghost read: sumOfBalances \u21aa '8'</message></child><child><message>sumOfBalances >= to_mathint(v) \u21aa 'true'</message><child><message>sumOfBalances \u21aa '8'</message></child><child><message>to_mathint(v) \u21aa '4'</message></child></child></child><child><message>Load from SavingsDai.balanceOf['0x8200'] \u21aa '4'</message></child><child><message>Return</message></child></child></child><child><message>ts = SavingsDai.totalSupply()</message><child><message>SavingsDai.totalSupply() \u21aa '15'</message><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '2^255'</message></child><child><message>Load from SavingsDai.totalSupply \u21aa '15'</message></child><child><message>Return</message></child></child></child><child><message>SavingsDai.transferFrom@withrevert(e, from, from, v)</message><child><message>SavingsDai.transferFrom(from='SavingsDai', to='SavingsDai', value='0') \u21aa '...'</message><child><message>sender: '0x4300'; receiver: 'SavingsDai'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '2^255'</message></child><child><message>Store at: sender.balance \u21aa '2^255'</message></child><child><message>Load from: receiver.balance \u21aa '2^255'</message></child><child><message>Store at: receiver.balance \u21aa '2^255'</message></child></child><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '2^255'</message></child><child><message>Why did this call revert?</message><child><message>true</message></child></child><child><message>Revert</message></child></child></child><child><message>assert !(lastReverted)</message></child></counterexample>"
+  }
+ ],
+ "report": {
+  "job_url": "https://app.certora.com/orgs/certora/jobs/20c846bc-8ef0-4479-a228-bce8a11fefad/report",
+  "duration": 42.391,
+  "job_status": "SUCCEEDED",
+  "calls": {
+   "unresolved": [],
+   "resolved": []
+  },
+  "rules": {
+   "timeout": [],
+   "error": [],
+   "violated": [
+    {
+     "rule_name": "selfTransferFromNeutralAnyFrom",
+     "method_name": null,
+     "rule_id": "selfTransferFromNeutralAnyFrom",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "selfTransferFromNeutralAnyFrom",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 8,
+     "output_files": [
+      "rule_output_19.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1122
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "selfTransferFromNeutralAnyFrom"
+     ]
+    },
+    {
+     "rule_name": "selfTransferFromNeutralAnyFrom",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "transferFrom(from, from, v) within the b...",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 41,
+     "output_files": [
+      "rule_output_19.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1132
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "selfTransferFromNeutralAnyFrom",
+      "transferFrom(from, from, v) within the b..."
+     ]
+    }
+   ],
+   "verified": [
+    {
+     "rule_name": "approveSetsExactValue",
+     "method_name": null,
+     "rule_id": "approveSetsExactValue",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "approveSetsExactValue",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 7,
+     "output_files": [
+      "rule_output_15.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1194
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "approveSetsExactValue"
+     ]
+    },
+    {
+     "rule_name": "approveSetsExactValue",
+     "method_name": null,
+     "rule_id": "approveSetsExactValue-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 29,
+     "output_files": [
+      "rule_output_29.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1194
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "approveSetsExactValue",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "approveSetsExactValue",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule approveSetsExactVa...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 45,
+     "output_files": [
+      "rule_output_29.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1194
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "approveSetsExactValue",
+      "rule_not_vacuous",
+      "sanity check for rule approveSetsExactVa..."
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "envfreeFuncsStaticCheck",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 9,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": null,
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-nonces(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "nonces(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 16,
+     "output_files": [
+      "rule_output_1.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 21
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "nonces(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-balanceOf(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "balanceOf(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 17,
+     "output_files": [
+      "rule_output_2.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 19
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "balanceOf(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-allowance(address,address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "allowance(address,address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 18,
+     "output_files": [
+      "rule_output_4.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 20
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "allowance(address,address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-totalSupply()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "totalSupply()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 19,
+     "output_files": [
+      "rule_output_3.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 22
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "totalSupply()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-maxRedeem(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "maxRedeem(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 20,
+     "output_files": [
+      "rule_output_5.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 23
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "maxRedeem(address)"
+     ]
+    },
+    {
+     "rule_name": "selfTransferFromNeutral",
+     "method_name": null,
+     "rule_id": "selfTransferFromNeutral",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "selfTransferFromNeutral",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 14,
+     "output_files": [
+      "rule_output_17.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1095
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "selfTransferFromNeutral"
+     ]
+    },
+    {
+     "rule_name": "selfTransferFromNeutral",
+     "method_name": null,
+     "rule_id": "selfTransferFromNeutral-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 32,
+     "output_files": [
+      "rule_output_30.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1095
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "selfTransferFromNeutral",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "selfTransferFromNeutral",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule selfTransferFromNe...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 46,
+     "output_files": [
+      "rule_output_30.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1095
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "selfTransferFromNeutral",
+      "rule_not_vacuous",
+      "sanity check for rule selfTransferFromNe..."
+     ]
+    },
+    {
+     "rule_name": "selfTransferNeutral",
+     "method_name": null,
+     "rule_id": "selfTransferNeutral",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "selfTransferNeutral",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 12,
+     "output_files": [
+      "rule_output_14.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1081
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "selfTransferNeutral"
+     ]
+    },
+    {
+     "rule_name": "selfTransferNeutral",
+     "method_name": null,
+     "rule_id": "selfTransferNeutral-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 28,
+     "output_files": [
+      "rule_output_28.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1081
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "selfTransferNeutral",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "selfTransferNeutral",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule selfTransferNeutra...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 44,
+     "output_files": [
+      "rule_output_28.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1081
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "selfTransferNeutral",
+      "rule_not_vacuous",
+      "sanity check for rule selfTransferNeutra..."
+     ]
+    },
+    {
+     "rule_name": "transferFromByOwnerEqualsTransfer",
+     "method_name": null,
+     "rule_id": "transferFromByOwnerEqualsTransfer",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "transferFromByOwnerEqualsTransfer",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 3,
+     "output_files": [
+      "rule_output_16.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1259
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferFromByOwnerEqualsTransfer"
+     ]
+    },
+    {
+     "rule_name": "transferFromByOwnerEqualsTransfer",
+     "method_name": null,
+     "rule_id": "transferFromByOwnerEqualsTransfer-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 34,
+     "output_files": [
+      "rule_output_31.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1259
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "warning",
+       "message": "Detected one overflow in counter example 0: SavingsDai.sol:184:13 : Unsigned overflow: Add(R150:bv256 tacCalldatabufCANON3@3:bv256) : [115792089237316195423570985008687907853269984665640564039457584007913129639935, 217] -> 115792089237316195423570985008687907853269984665640564039457584007913129640152 (width = 256)"
+      }
+     ],
+     "rule_context": [
+      "transferFromByOwnerEqualsTransfer",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "transferFromByOwnerEqualsTransfer",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule transferFromByOwne...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 47,
+     "output_files": [
+      "rule_output_31.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1259
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferFromByOwnerEqualsTransfer",
+      "rule_not_vacuous",
+      "sanity check for rule transferFromByOwne..."
+     ]
+    },
+    {
+     "rule_name": "transferFromExactEffects",
+     "method_name": null,
+     "rule_id": "transferFromExactEffects",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "transferFromExactEffects",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 5,
+     "output_files": [
+      "rule_output_18.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1057
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferFromExactEffects"
+     ]
+    },
+    {
+     "rule_name": "transferFromExactEffects",
+     "method_name": null,
+     "rule_id": "transferFromExactEffects-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 33,
+     "output_files": [
+      "rule_output_32.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1057
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferFromExactEffects",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "transferFromExactEffects",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule transferFromExactE...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 48,
+     "output_files": [
+      "rule_output_32.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1057
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferFromExactEffects",
+      "rule_not_vacuous",
+      "sanity check for rule transferFromExactE..."
+     ]
+    },
+    {
+     "rule_name": "transferFromInsufficientBalanceReverts",
+     "method_name": null,
+     "rule_id": "transferFromInsufficientBalanceReverts",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "transferFromInsufficientBalanceReverts",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 2,
+     "output_files": [
+      "rule_output_11.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1152
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferFromInsufficientBalanceReverts"
+     ]
+    },
+    {
+     "rule_name": "transferFromInsufficientBalanceReverts",
+     "method_name": null,
+     "rule_id": "transferFromInsufficientBalanceReverts-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 25,
+     "output_files": [
+      "rule_output_23.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1152
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferFromInsufficientBalanceReverts",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "transferFromInsufficientBalanceReverts",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule transferFromInsuff...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 40,
+     "output_files": [
+      "rule_output_23.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1152
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferFromInsufficientBalanceReverts",
+      "rule_not_vacuous",
+      "sanity check for rule transferFromInsuff..."
+     ]
+    },
+    {
+     "rule_name": "transferFromInvalidRecipientReverts",
+     "method_name": null,
+     "rule_id": "transferFromInvalidRecipientReverts",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "transferFromInvalidRecipientReverts",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 4,
+     "output_files": [
+      "rule_output_12.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1246
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferFromInvalidRecipientReverts"
+     ]
+    },
+    {
+     "rule_name": "transferFromInvalidRecipientReverts",
+     "method_name": null,
+     "rule_id": "transferFromInvalidRecipientReverts-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 26,
+     "output_files": [
+      "rule_output_24.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1246
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferFromInvalidRecipientReverts",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "transferFromInvalidRecipientReverts",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule transferFromInvali...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 38,
+     "output_files": [
+      "rule_output_24.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1246
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferFromInvalidRecipientReverts",
+      "rule_not_vacuous",
+      "sanity check for rule transferFromInvali..."
+     ]
+    },
+    {
+     "rule_name": "transferFromLiveness",
+     "method_name": null,
+     "rule_id": "transferFromLiveness",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "transferFromLiveness",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 10,
+     "output_files": [
+      "rule_output_6.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1222
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferFromLiveness"
+     ]
+    },
+    {
+     "rule_name": "transferFromLiveness",
+     "method_name": null,
+     "rule_id": "transferFromLiveness-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 24,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1222
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "warning",
+       "message": "Detected one overflow in counter example 0: SavingsDai.sol:184:13 : Unsigned overflow: Add(R110:bv256 tacCalldatabufCANON3@3:bv256) : [3012, 115792089237316195423570985008687907853269984665640564039457584007913129637289] -> 115792089237316195423570985008687907853269984665640564039457584007913129640301 (width = 256)"
+      }
+     ],
+     "rule_context": [
+      "transferFromLiveness",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "transferFromLiveness",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule transferFromLivene...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 39,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1222
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferFromLiveness",
+      "rule_not_vacuous",
+      "sanity check for rule transferFromLivene..."
+     ]
+    },
+    {
+     "rule_name": "transferInsufficientBalanceReverts",
+     "method_name": null,
+     "rule_id": "transferInsufficientBalanceReverts",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "transferInsufficientBalanceReverts",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 6,
+     "output_files": [
+      "rule_output_7.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1143
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferInsufficientBalanceReverts"
+     ]
+    },
+    {
+     "rule_name": "transferInsufficientBalanceReverts",
+     "method_name": null,
+     "rule_id": "transferInsufficientBalanceReverts-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 23,
+     "output_files": [
+      "rule_output_22.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1143
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferInsufficientBalanceReverts",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "transferInsufficientBalanceReverts",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule transferInsufficie...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 35,
+     "output_files": [
+      "rule_output_22.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1143
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferInsufficientBalanceReverts",
+      "rule_not_vacuous",
+      "sanity check for rule transferInsufficie..."
+     ]
+    },
+    {
+     "rule_name": "transferInvalidRecipientReverts",
+     "method_name": null,
+     "rule_id": "transferInvalidRecipientReverts",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "transferInvalidRecipientReverts",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 15,
+     "output_files": [
+      "rule_output_10.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1237
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferInvalidRecipientReverts"
+     ]
+    },
+    {
+     "rule_name": "transferInvalidRecipientReverts",
+     "method_name": null,
+     "rule_id": "transferInvalidRecipientReverts-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 21,
+     "output_files": [
+      "rule_output_21.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1237
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferInvalidRecipientReverts",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "transferInvalidRecipientReverts",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule transferInvalidRec...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 36,
+     "output_files": [
+      "rule_output_21.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1237
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferInvalidRecipientReverts",
+      "rule_not_vacuous",
+      "sanity check for rule transferInvalidRec..."
+     ]
+    },
+    {
+     "rule_name": "transferLiveness",
+     "method_name": null,
+     "rule_id": "transferLiveness",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "transferLiveness",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 13,
+     "output_files": [
+      "rule_output_8.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1213
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferLiveness"
+     ]
+    },
+    {
+     "rule_name": "transferLiveness",
+     "method_name": null,
+     "rule_id": "transferLiveness-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 22,
+     "output_files": [
+      "rule_output_20.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1213
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferLiveness",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "transferLiveness",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule transferLiveness s...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 37,
+     "output_files": [
+      "rule_output_20.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1213
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "transferLiveness",
+      "rule_not_vacuous",
+      "sanity check for rule transferLiveness s..."
+     ]
+    },
+    {
+     "rule_name": "zeroValueTransferAllowed",
+     "method_name": null,
+     "rule_id": "zeroValueTransferAllowed",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "zeroValueTransferAllowed",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 1,
+     "output_files": [
+      "rule_output_9.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1285
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "zeroValueTransferAllowed"
+     ]
+    },
+    {
+     "rule_name": "zeroValueTransferAllowed",
+     "method_name": null,
+     "rule_id": "zeroValueTransferAllowed-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 27,
+     "output_files": [
+      "rule_output_26.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1285
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "zeroValueTransferAllowed",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "zeroValueTransferAllowed",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule zeroValueTransferA...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 42,
+     "output_files": [
+      "rule_output_26.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1285
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "zeroValueTransferAllowed",
+      "rule_not_vacuous",
+      "sanity check for rule zeroValueTransferA..."
+     ]
+    },
+    {
+     "rule_name": "zeroValueTransferFromAllowed",
+     "method_name": null,
+     "rule_id": "zeroValueTransferFromAllowed",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "zeroValueTransferFromAllowed",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 11,
+     "output_files": [
+      "rule_output_13.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1296
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "zeroValueTransferFromAllowed"
+     ]
+    },
+    {
+     "rule_name": "zeroValueTransferFromAllowed",
+     "method_name": null,
+     "rule_id": "zeroValueTransferFromAllowed-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 30,
+     "output_files": [
+      "rule_output_27.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1296
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "zeroValueTransferFromAllowed",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "zeroValueTransferFromAllowed",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule zeroValueTransferF...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 43,
+     "output_files": [
+      "rule_output_27.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "line": 1296
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "zeroValueTransferFromAllowed",
+      "rule_not_vacuous",
+      "sanity check for rule zeroValueTransferF..."
+     ]
+    }
+   ],
+   "other": []
+  },
+  "alerts_by_type": {
+   "CVL": [
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:222:5: redeem is called with `@withrevert`, it's return values [assets1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 222,
+       "col": 5
+      },
+      "end": {
+       "line": 222,
+       "col": 56
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:298"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:249:5: redeem is called with `@withrevert`, it's return values [assets1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 249,
+       "col": 5
+      },
+      "end": {
+       "line": 249,
+       "col": 56
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:307"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:281:5: maxWithdraw is called with `@withrevert`, it's return values [m1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 281,
+       "col": 5
+      },
+      "end": {
+       "line": 281,
+       "col": 47
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:311"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:309:5: maxWithdraw is called with `@withrevert`, it's return values [m1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 309,
+       "col": 5
+      },
+      "end": {
+       "line": 309,
+       "col": 47
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:316"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:526:5: redeem is called with `@withrevert`, it's return values [assetsA] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 526,
+       "col": 5
+      },
+      "end": {
+       "line": 526,
+       "col": 54
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:323"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:532:5: redeem is called with `@withrevert`, it's return values [assetsB] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 532,
+       "col": 5
+      },
+      "end": {
+       "line": 532,
+       "col": 54
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:327"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:614:5: increaseAllowance is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 614,
+       "col": 5
+      },
+      "end": {
+       "line": 614,
+       "col": 55
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:332"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:634:5: decreaseAllowance is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 634,
+       "col": 5
+      },
+      "end": {
+       "line": 634,
+       "col": 55
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:337"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:852:5: withdraw is called with `@withrevert`, it's return values [shares] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 852,
+       "col": 5
+      },
+      "end": {
+       "line": 852,
+       "col": 63
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:343"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:934:5: withdraw is called with `@withrevert`, it's return values [sh] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 934,
+       "col": 5
+      },
+      "end": {
+       "line": 934,
+       "col": 55
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:347"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:1002:5: convertToAssets is called with `@withrevert`, it's return values [cA1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 1002,
+       "col": 5
+      },
+      "end": {
+       "line": 1002,
+       "col": 52
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:352"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:1003:5: convertToShares is called with `@withrevert`, it's return values [cS1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 1003,
+       "col": 5
+      },
+      "end": {
+       "line": 1003,
+       "col": 52
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:356"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:1004:5: previewDeposit is called with `@withrevert`, it's return values [pD1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 1004,
+       "col": 5
+      },
+      "end": {
+       "line": 1004,
+       "col": 51
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:360"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:1005:5: previewMint is called with `@withrevert`, it's return values [pM1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 1005,
+       "col": 5
+      },
+      "end": {
+       "line": 1005,
+       "col": 48
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:364"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:1006:5: previewWithdraw is called with `@withrevert`, it's return values [pW1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 1006,
+       "col": 5
+      },
+      "end": {
+       "line": 1006,
+       "col": 52
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:369"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:1007:5: previewRedeem is called with `@withrevert`, it's return values [pR1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 1007,
+       "col": 5
+      },
+      "end": {
+       "line": 1007,
+       "col": 50
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:373"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:1009:5: maxWithdraw is called with `@withrevert`, it's return values [mW1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 1009,
+       "col": 5
+      },
+      "end": {
+       "line": 1009,
+       "col": 48
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:377"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-20-share-token.spec:1029:5: totalAssets is called with `@withrevert`, it's return values [t1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-20-share-token.spec",
+      "start": {
+       "line": 1029,
+       "col": 5
+      },
+      "end": {
+       "line": 1029,
+       "col": 44
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:09:17:384"
+    }
+   ]
+  }
+ }
+}

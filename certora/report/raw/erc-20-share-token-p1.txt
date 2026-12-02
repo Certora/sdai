@@ -1,0 +1,12 @@
+job SUCCEEDED
+envfreeFuncsStaticCheck	VERIFIED 5
+rateViewsUnchangedByAnyOperation	VERIFIED 40
+receivedSharesFullyRedeemable	VERIFIED 1
+receivedSharesRedeemLikeOriginalHolder	VERIFIED 1
+thirdPartyCannotBlockOrDevalueRedeem	VERIFIED 40
+thirdPartyCannotBlockOrDevalueWithdraw	VERIFIED 40
+thirdPartyCannotBlockTransfer	VERIFIED 40
+thirdPartyCannotBlockTransferFrom	VERIFIED 40
+thirdPartyMakerStepCannotBlockOrDevalueRedeem	VERIFIED 1
+thirdPartyMakerStepCannotBlockOrDevalueWithdraw	VERIFIED 1
+thirdPartyMakerStepCannotBlockTransfers	VERIFIED 1

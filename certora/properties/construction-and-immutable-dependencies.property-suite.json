@@ -1,0 +1,98 @@
+{
+ "component": {
+  "name": "Construction and immutable dependencies",
+  "description": "Deployment of the vault: derivation of the Vat and DAI from DaiJoin, the Vat authorisations and DAI approval granted at construction, the immutable dependency addresses and the EIP-712 domain cached at deployment."
+ },
+ "properties": [
+  {
+   "id": "mismatched_pot_or_zero_dependency_deployment",
+   "sort": "attack_vector",
+   "description": "The constructor does not check that _pot is non-zero, canonical, or operates on the same Vat as daiJoin.vat(). Property: after a successful deployment, pot != address(0), daiJoin != address(0), and pot.vat() == vat(). A deployment with mismatched dependencies must not be able to accept deposits that later become unredeemable, and its hope() grants must not authorise a wrong address over the vault's internal DAI. (Involves: Construction and immutable dependencies, Pot, DaiJoin, Vat.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "fresh_deployment_full_lifecycle_reachable",
+   "sort": "safety_property",
+   "description": "Start from the state right after a successful construction with canonical dependencies and chi >= RAY. A user who approved SavingsDai for a DAI can successfully call deposit(a, user). The user can then successfully call redeem(balanceOf[user], user, user). No further setup or privileged action is needed. (Involves: Construction and immutable dependencies, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, DaiJoin, Pot, Vat, Dai.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "vault_never_grants_dai_or_vat_authority_to_others",
+   "sort": "safety_property",
+   "description": "No post-deployment entry point calls dai.approve, vat.hope or vat.nope (or any equivalent). The only approved DAI spender is daiJoin, and the only Vat-authorised addresses are daiJoin and pot. Those authorisations are never revoked, and no caller can make the vault grant authority over its ERC-20 DAI or internal Vat DAI to any other address. (Involves: Construction and immutable dependencies, Vat, Dai.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "external_calls_only_to_immutable_dependencies",
+   "sort": "safety_property",
+   "description": "Every state-changing external call SavingsDai makes after deployment targets one of the immutable dependencies: dai (transferFrom), daiJoin (join, exit) or pot (drip, join, exit). The only other external call is the read-only staticcall to the permit owner for EIP-1271. No caller-supplied address ever receives a state-changing call. (Involves: SavingsDai, DaiJoin, Pot, Dai, EIP-1271 contract wallet.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "entry_pulls_exact_caller_dai_and_strands_none",
+   "sort": "safety_property",
+   "description": "A successful deposit/mint (all overloads) decreases msg.sender's DAI balance by exactly the computed assets: the argument for deposit, the returned amount for mint. daiJoin.join pulls exactly those assets, so SavingsDai's ERC-20 DAI balance after the call equals its balance before. Pre-existing or unsolicited DAI held by the vault can never be pulled by join or extracted by any caller through any entry point beyond what their burned shares are worth. (Involves: ERC-4626 deposit and mint, Construction and immutable dependencies, Dai, DaiJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "pie_supply_and_maker_state_change_only_via_vault_operations",
+   "sort": "safety_property",
+   "description": "totalSupply, pot.pie(SavingsDai) and vat.dai(SavingsDai) change only inside deposit/mint and withdraw/redeem. On deposit/mint, totalSupply and pie each increase by exactly the minted shares. On withdraw/redeem, they each decrease by exactly the burned shares. transfer, transferFrom, approve, increaseAllowance, decreaseAllowance, both permit overloads and all views leave these values and DAI balances unchanged. The ledger functions make no external calls at all, so moving shares never triggers drip, join or exit. (Involves: ERC-20 share token, Construction and immutable dependencies, Pot, Vat, Dai, DaiJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "constructor_derives_vat_and_dai_and_asset_from_daijoin",
+   "sort": "safety_property",
+   "description": "After the constructor runs with (_daiJoin, _pot), the following all hold: daiJoin() == _daiJoin, pot() == _pot, vat() == DaiJoin(_daiJoin).vat() and dai() == DaiJoin(_daiJoin).dai(), both read at deployment. asset() always returns address(dai). This is the same token that deposit/mint pull via dai.transferFrom and that withdraw/redeem deliver via daiJoin.exit. (Involves: Construction and immutable dependencies, DaiJoin, Dai.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "constructor_hopes_daijoin_and_pot",
+   "sort": "safety_property",
+   "description": "A successful construction calls vat.hope(daiJoin) and vat.hope(pot) on the Vat derived from daiJoin. After deployment, vat.can(SavingsDai, daiJoin) and vat.can(SavingsDai, pot) are both granted, so later Pot.join/exit and DaiJoin.exit can move the vault's internal Vat DAI. (Involves: Construction and immutable dependencies, Vat, DaiJoin, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "vat_dust_exact_and_never_decreases",
+   "sort": "invariant",
+   "description": "vat.dai(SavingsDai) never decreases across any SavingsDai entry point. For a successful deposit or mint at rate chi, it increases by exactly assets*RAY - shares*chi, which is >= 0. Here DaiJoin.join credits SavingsDai itself with assets*RAY and pot.join takes exactly shares*chi. For a successful withdraw or redeem, it increases by exactly shares*chi - assets*RAY, which is >= 0. Every other operation leaves it unchanged. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Construction and immutable dependencies, Vat, DaiJoin, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "immutable_dependencies_never_change",
+   "sort": "invariant",
+   "description": "After construction, vat(), daiJoin(), dai(), pot() and deploymentChainId() keep exactly their constructor-set values. For every external function f, any caller and any arguments, each of these values is identical before and after f. (Involves: Construction and immutable dependencies, SavingsDai.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "no_privileged_role_exists",
+   "sort": "safety_property",
+   "description": "Take any two callers with identical relevant state. Every external function behaves identically for them, except for effects tied to msg.sender as owner or spender. No function succeeds only for a deployer or admin. No function can change dependency addresses, mint shares without a matching pot.join of the same amount, or burn a user's shares unless the caller is that user or has sufficient allowance. (Involves: SavingsDai, Construction and immutable dependencies.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "cached_domain_separator_matches_recomputation_on_deployment_chain",
+   "sort": "safety_property",
+   "description": "At construction, deploymentChainId == block.chainid. While block.chainid == deploymentChainId, DOMAIN_SEPARATOR() equals the EIP-712 domain hash for name 'Savings Dai', version '1', the current chainid and address(this). The cached and recomputed separators therefore agree. (Involves: Construction and immutable dependencies, EIP-2612 permit with EIP-1271.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_digest_uses_domain_separator_view",
+   "sort": "safety_property",
+   "description": "For every block.chainid, equal to deploymentChainId or not, the domain separator used in the permit digest equals DOMAIN_SEPARATOR() in the same state. The cached and recomputed separators are never mixed across the two paths. (Involves: EIP-2612 permit with EIP-1271, Construction and immutable dependencies.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "initial_state_is_empty",
+   "sort": "safety_property",
+   "description": "Immediately after construction, totalSupply == 0, every balanceOf, allowance and nonces entry is zero, and pot.pie(SavingsDai) == 0. The base cases of totalSupply == pot.pie(SavingsDai) and totalSupply == sum(balanceOf) therefore hold. (Involves: Construction and immutable dependencies, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "token_metadata_constant_and_matches_domain",
+   "sort": "safety_property",
+   "description": "The views always return name() == 'Savings Dai', symbol() == 'sDAI', version() == '1' and decimals() == 18. 18 equals the decimals of DAI. These values never change, and the same name and version are used in the EIP-712 domain. (Involves: ERC-20 share token, Construction and immutable dependencies, Dai.)",
+   "source": "property_generator"
+  }
+ ]
+}

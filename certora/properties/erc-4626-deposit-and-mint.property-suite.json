@@ -1,0 +1,86 @@
+{
+ "component": {
+  "name": "ERC-4626 deposit and mint",
+  "description": "Entry into the vault: deposit of an exact amount of DAI and mint of an exact number of shares (with referral overloads), pulling DAI from the caller, joining it through DaiJoin into the Pot and minting shares to the receiver."
+ },
+ "properties": [
+  {
+   "id": "same_block_operations_commute",
+   "sort": "safety_property",
+   "description": "Take two successful deposits/mints, or two successful withdraws/redeems for different owners, by different callers in the same block. Either order gives each caller the same shares or assets and produces the same final balances, totalSupply and pie. The drip performed by the first call gives neither call an advantage. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "zero_share_deposit_does_not_corrupt_accounting",
+   "sort": "attack_vector",
+   "description": "A deposit with assets*RAY < chi pulls assets but mints zero shares. Such a deposit must keep totalSupply == pie. Its value stays as Vat dust and does not increase any holder's redeemable value. No code path may assume that positive assets imply positive shares. (Involves: ERC-4626 deposit and mint, Vat, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "rate_used_equals_pot_chi_at_join",
+   "sort": "safety_property",
+   "description": "The chi that deposit and mint use to compute shares and assets equals pot.chi() at the moment pot.join(shares) executes. After a drip, pot.rho() == block.timestamp. The vault's computation and the Pot's shares*chi debit therefore use the same rate. The same holds for withdraw and redeem at pot.exit. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "supply_balance_and_pie_move_together",
+   "sort": "invariant",
+   "description": "totalSupply == pot.pie(SavingsDai) in every reachable state. A successful deposit or mint increases totalSupply, balanceOf[receiver] and pie each by exactly the shares, with no wraparound from the unchecked additions. A successful withdraw or redeem decreases totalSupply, balanceOf[owner] and pie each by exactly the burned shares, and pot.exit is called with exactly that amount. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, ERC-20 share token, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "pot_backing_covers_all_share_claims",
+   "sort": "invariant",
+   "description": "After every SavingsDai entry point, the DAI value held for the vault in the Pot covers all share claims at once: pot.pie(SavingsDai) * effectiveChi >= RAY * sum over all holders u of floor(balanceOf[u] * effectiveChi / RAY). Equivalently, sum_u convertToAssets(balanceOf[u]) <= totalAssets() <= pot.pie(SavingsDai) * effectiveChi / RAY. In particular totalSupply == pot.pie(SavingsDai) after every deposit, mint, withdraw, redeem, transfer, approve and permit, so every holder could redeem its full balance simultaneously. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, ERC-20 share token, Rate projection and conversions, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "payer_is_msg_sender",
+   "sort": "safety_property",
+   "description": "deposit and mint pull DAI only from msg.sender. They never pull from the receiver or any other address, even if that address approved SavingsDai. A receiver different from msg.sender pays nothing. (Involves: ERC-4626 deposit and mint, Dai.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "vault_operation_locality",
+   "sort": "safety_property",
+   "description": "In SavingsDai storage, deposit and mint change only balanceOf[receiver] and totalSupply. withdraw and redeem change only balanceOf[owner], totalSupply and, when delegated, allowance[owner][msg.sender]. No other balance (including the receiver's sDAI balance on exit), no other allowance and no nonce changes. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "entry_invalid_receiver_reverts_atomically",
+   "sort": "safety_property",
+   "description": "deposit and mint, all overloads, revert when receiver == address(0) or receiver == address(SavingsDai). After the revert, totalSupply, all balances, allowances, nonces, pot.pie(SavingsDai), vat.dai(SavingsDai) and the caller's DAI balance are unchanged. (Involves: ERC-4626 deposit and mint, Dai, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "referral_overloads_equivalent",
+   "sort": "safety_property",
+   "description": "For every referral value and from the same starting state, deposit(assets, receiver, referral) and mint(shares, receiver, referral) produce the same SavingsDai and Maker storage changes and the same return values as deposit(assets, receiver) and mint(shares, receiver). (Involves: ERC-4626 deposit and mint, Pot, Dai, DaiJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "deposit_liveness",
+   "sort": "safety_property",
+   "description": "deposit and mint succeed whenever all of the following hold: the receiver is valid; msg.sender has sufficient DAI balance and allowance for the computed assets; chi > 0; the Maker contracts are live; and the arithmetic does not overflow. The vault imposes no limit of its own, consistent with maxDeposit and maxMint returning max. (Involves: ERC-4626 deposit and mint, Dai, DaiJoin, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "zero_amount_operations_neutral",
+   "sort": "safety_property",
+   "description": "deposit(0, r) and mint(0, r) mint zero shares and pull zero DAI. withdraw(0, r, o) and redeem(0, r, o) by any caller for any owner burn nothing and send nothing. None of these consumes allowance, and totalSupply, balances, allowances and pie are unchanged, apart from a possible Pot rate refresh. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot, Dai.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "entry_rounding_loss_bounded",
+   "sort": "safety_property",
+   "description": "For deposit(assets), assets*RAY - shares*chi < chi, so the depositor loses less than one share's value. For mint(shares), assets*RAY - shares*chi < RAY, so the minter overpays by less than 1 wei of DAI. (Involves: ERC-4626 deposit and mint, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "rounding_favours_vault_with_bounded_loss",
+   "sort": "safety_property",
+   "description": "Every rounded conversion in a state-changing operation favours the vault and its remaining holders, and the caller's loss is under one unit at the current effectiveChi. deposit(a) mints shares s with s*chi <= a*RAY and a - floor(s*chi/RAY) < chi/RAY + 1. mint(s) pulls assets a with a*RAY >= s*chi and a - s*chi/RAY < 1. redeem(s) pays a with a*RAY <= s*chi and s*chi/RAY - a < 1. withdraw(a) burns s with s*chi >= a*RAY and s - a*RAY/chi < 1. A deposit minting zero shares, or a redeem paying zero assets, happens only for inputs below these bounds. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Rate projection and conversions.)",
+   "source": "property_generator"
+  }
+ ]
+}

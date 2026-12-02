@@ -1,0 +1,20 @@
+job SUCCEEDED
+convertToAssetsIsFloorOfValue	VERIFIED 1
+convertToSharesIsFloorOfValue	VERIFIED 1
+depositSharesAreFloorOfValue	VERIFIED 1
+envfreeFuncsStaticCheck	VERIFIED 3
+maxDepositMintRedeemNeverRevert	VERIFIED 1
+maxLimitsValues	VERIFIED 1
+mintChargesCeilOfValue	VERIFIED 1
+mintOfPositiveSharesChargesPositive	VERIFIED 1
+operationSuccessImpliesViewsSucceed	VERIFIED 1
+previewDepositRedeemEqualConversions	VERIFIED 1
+previewMintIsCeilOfValue	VERIFIED 1
+previewMintWithinOneOfConvertToAssets	VERIFIED 1
+previewWithdrawIsCeilOfValue	VERIFIED 1
+previewWithdrawWithinOneOfConvertToShares	VERIFIED 1
+redeemAssetsAreFloorOfValue	VERIFIED 1
+unitRateIdentity	VERIFIED 1
+viewsDoNotRevertUnderPremises	VERIFIED 1
+withdrawBurnsCeilOfValue	VERIFIED 1
+withdrawOfPositiveAssetsBurnsOrReverts	VERIFIED 1

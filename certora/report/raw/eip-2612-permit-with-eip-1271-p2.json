@@ -1,0 +1,1345 @@
+{
+ "job_id": "https://app.certora.com/orgs/certora/jobs/0aaa212e-a8a1-426b-903c-13a11f739c70/report",
+ "job_status": "SUCCEEDED",
+ "rules": {
+  "codelessOwnerNeedsEcdsaRecovery": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "codelessOwnerRejectsNon65Signature": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "domainSeparatorRecomputedOffDeploymentChain": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "ecdsaSignatureBoundToChain": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "envfreeFuncsStaticCheck": {
+   "counts": {
+    "VERIFIED": 9
+   },
+   "leaves": []
+  },
+  "permitAtDeadlineNotExpired": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "permitCallerIndependent": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "permitEqualsOwnerApprovePlusNonce": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "permitExpiredReverts": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "permitFailureAtomic": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "permitOverloadsEquivalent": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "permitSelfOwnerRejected": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "permitValidEcdsaAlwaysSucceeds": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  }
+ },
+ "counterexamples": [],
+ "report": {
+  "job_url": "https://app.certora.com/orgs/certora/jobs/0aaa212e-a8a1-426b-903c-13a11f739c70/report",
+  "duration": 58.83,
+  "job_status": "SUCCEEDED",
+  "calls": {
+   "unresolved": [],
+   "resolved": []
+  },
+  "rules": {
+   "timeout": [],
+   "error": [],
+   "violated": [],
+   "verified": [
+    {
+     "rule_name": "codelessOwnerNeedsEcdsaRecovery",
+     "method_name": null,
+     "rule_id": "codelessOwnerNeedsEcdsaRecovery",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "codelessOwnerNeedsEcdsaRecovery",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 8,
+     "output_files": [
+      "rule_output_12.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 9,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 584
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "codelessOwnerNeedsEcdsaRecovery"
+     ]
+    },
+    {
+     "rule_name": "codelessOwnerNeedsEcdsaRecovery",
+     "method_name": null,
+     "rule_id": "codelessOwnerNeedsEcdsaRecovery-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 25,
+     "output_files": [
+      "rule_output_24.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 584
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "codelessOwnerNeedsEcdsaRecovery",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "codelessOwnerNeedsEcdsaRecovery",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule codelessOwnerNeeds...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 37,
+     "output_files": [
+      "rule_output_24.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 584
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "codelessOwnerNeedsEcdsaRecovery",
+      "rule_not_vacuous",
+      "sanity check for rule codelessOwnerNeeds..."
+     ]
+    },
+    {
+     "rule_name": "codelessOwnerRejectsNon65Signature",
+     "method_name": null,
+     "rule_id": "codelessOwnerRejectsNon65Signature",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "codelessOwnerRejectsNon65Signature",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 11,
+     "output_files": [
+      "rule_output_11.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 576
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "codelessOwnerRejectsNon65Signature"
+     ]
+    },
+    {
+     "rule_name": "codelessOwnerRejectsNon65Signature",
+     "method_name": null,
+     "rule_id": "codelessOwnerRejectsNon65Signature-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 24,
+     "output_files": [
+      "rule_output_23.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 576
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "codelessOwnerRejectsNon65Signature",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "codelessOwnerRejectsNon65Signature",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule codelessOwnerRejec...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 36,
+     "output_files": [
+      "rule_output_23.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 576
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "codelessOwnerRejectsNon65Signature",
+      "rule_not_vacuous",
+      "sanity check for rule codelessOwnerRejec..."
+     ]
+    },
+    {
+     "rule_name": "domainSeparatorRecomputedOffDeploymentChain",
+     "method_name": null,
+     "rule_id": "domainSeparatorRecomputedOffDeploymentChain",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "domainSeparatorRecomputedOffDeploymentChain",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 10,
+     "output_files": [
+      "rule_output_10.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 598
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "domainSeparatorRecomputedOffDeploymentChain"
+     ]
+    },
+    {
+     "rule_name": "domainSeparatorRecomputedOffDeploymentChain",
+     "method_name": null,
+     "rule_id": "domainSeparatorRecomputedOffDeploymentChain-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 23,
+     "output_files": [
+      "rule_output_22.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 598
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "domainSeparatorRecomputedOffDeploymentChain",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "domainSeparatorRecomputedOffDeploymentChain",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule domainSeparatorRec...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 35,
+     "output_files": [
+      "rule_output_22.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 598
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "domainSeparatorRecomputedOffDeploymentChain",
+      "rule_not_vacuous",
+      "sanity check for rule domainSeparatorRec..."
+     ]
+    },
+    {
+     "rule_name": "ecdsaSignatureBoundToChain",
+     "method_name": null,
+     "rule_id": "ecdsaSignatureBoundToChain",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "ecdsaSignatureBoundToChain",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 13,
+     "output_files": [
+      "rule_output_13.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 11,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 607
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "ecdsaSignatureBoundToChain"
+     ]
+    },
+    {
+     "rule_name": "ecdsaSignatureBoundToChain",
+     "method_name": null,
+     "rule_id": "ecdsaSignatureBoundToChain-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 26,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 607
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "ecdsaSignatureBoundToChain",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "ecdsaSignatureBoundToChain",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule ecdsaSignatureBoun...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 38,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 607
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "ecdsaSignatureBoundToChain",
+      "rule_not_vacuous",
+      "sanity check for rule ecdsaSignatureBoun..."
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "envfreeFuncsStaticCheck",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 7,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": null,
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-PermitDigestHelper.digest(uint256,address,address,address,uint256,uint256,uint256)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "PermitDigestHelper.digest(uint256,address,address,address,uint256,uint256,uint256)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 14,
+     "output_files": [
+      "rule_output_4.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 40
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "PermitDigestHelper.digest(uint256,address,address,address,uint256,uint256,uint256)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-PermitDigestHelper.split(bytes)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "PermitDigestHelper.split(bytes)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 15,
+     "output_files": [
+      "rule_output_1.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 42
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "PermitDigestHelper.split(bytes)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-PermitDigestHelper.sigHash(bytes32,bytes32,uint8)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "PermitDigestHelper.sigHash(bytes32,bytes32,uint8)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 16,
+     "output_files": [
+      "rule_output_2.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 43
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "PermitDigestHelper.sigHash(bytes32,bytes32,uint8)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-PermitDigestHelper.domainSeparator(uint256,address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "PermitDigestHelper.domainSeparator(uint256,address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 17,
+     "output_files": [
+      "rule_output_3.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "PermitDigestHelper.domainSeparator(uint256,address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-nonces(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "nonces(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 18,
+     "output_files": [
+      "rule_output_8.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 34
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "nonces(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-deploymentChainId()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "deploymentChainId()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 19,
+     "output_files": [
+      "rule_output_5.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 38
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "deploymentChainId()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-balanceOf(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "balanceOf(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 20,
+     "output_files": [
+      "rule_output_7.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 36
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "balanceOf(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-allowance(address,address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "allowance(address,address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 21,
+     "output_files": [
+      "rule_output_6.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 35
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "allowance(address,address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-totalSupply()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "totalSupply()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 22,
+     "output_files": [
+      "rule_output_9.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 37
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "totalSupply()"
+     ]
+    },
+    {
+     "rule_name": "permitAtDeadlineNotExpired",
+     "method_name": null,
+     "rule_id": "permitAtDeadlineNotExpired",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "permitAtDeadlineNotExpired",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 1,
+     "output_files": [
+      "rule_output_16.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 13,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 761
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitAtDeadlineNotExpired"
+     ]
+    },
+    {
+     "rule_name": "permitAtDeadlineNotExpired",
+     "method_name": null,
+     "rule_id": "permitAtDeadlineNotExpired-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 29,
+     "output_files": [
+      "rule_output_29.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 761
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitAtDeadlineNotExpired",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "permitAtDeadlineNotExpired",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule permitAtDeadlineNo...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 42,
+     "output_files": [
+      "rule_output_29.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 761
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitAtDeadlineNotExpired",
+      "rule_not_vacuous",
+      "sanity check for rule permitAtDeadlineNo..."
+     ]
+    },
+    {
+     "rule_name": "permitCallerIndependent",
+     "method_name": null,
+     "rule_id": "permitCallerIndependent",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "permitCallerIndependent",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 5,
+     "output_files": [
+      "rule_output_21.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 19,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 694
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitCallerIndependent"
+     ]
+    },
+    {
+     "rule_name": "permitCallerIndependent",
+     "method_name": null,
+     "rule_id": "permitCallerIndependent-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 34,
+     "output_files": [
+      "rule_output_33.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 9,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 694
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitCallerIndependent",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "permitCallerIndependent",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule permitCallerIndepe...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 46,
+     "output_files": [
+      "rule_output_33.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 9,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 694
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitCallerIndependent",
+      "rule_not_vacuous",
+      "sanity check for rule permitCallerIndepe..."
+     ]
+    },
+    {
+     "rule_name": "permitEqualsOwnerApprovePlusNonce",
+     "method_name": null,
+     "rule_id": "permitEqualsOwnerApprovePlusNonce",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "permitEqualsOwnerApprovePlusNonce",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 2,
+     "output_files": [
+      "rule_output_20.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 14,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 806
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitEqualsOwnerApprovePlusNonce"
+     ]
+    },
+    {
+     "rule_name": "permitEqualsOwnerApprovePlusNonce",
+     "method_name": null,
+     "rule_id": "permitEqualsOwnerApprovePlusNonce-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 32,
+     "output_files": [
+      "rule_output_31.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 806
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitEqualsOwnerApprovePlusNonce",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "permitEqualsOwnerApprovePlusNonce",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule permitEqualsOwnerA...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 45,
+     "output_files": [
+      "rule_output_31.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 806
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitEqualsOwnerApprovePlusNonce",
+      "rule_not_vacuous",
+      "sanity check for rule permitEqualsOwnerA..."
+     ]
+    },
+    {
+     "rule_name": "permitExpiredReverts",
+     "method_name": null,
+     "rule_id": "permitExpiredReverts",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "permitExpiredReverts",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 6,
+     "output_files": [
+      "rule_output_14.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 10,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 751
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitExpiredReverts"
+     ]
+    },
+    {
+     "rule_name": "permitExpiredReverts",
+     "method_name": null,
+     "rule_id": "permitExpiredReverts-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 27,
+     "output_files": [
+      "rule_output_27.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 751
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitExpiredReverts",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "permitExpiredReverts",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule permitExpiredRever...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 39,
+     "output_files": [
+      "rule_output_27.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 751
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitExpiredReverts",
+      "rule_not_vacuous",
+      "sanity check for rule permitExpiredRever..."
+     ]
+    },
+    {
+     "rule_name": "permitFailureAtomic",
+     "method_name": null,
+     "rule_id": "permitFailureAtomic",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "permitFailureAtomic",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 4,
+     "output_files": [
+      "rule_output_19.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 13,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 638
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitFailureAtomic"
+     ]
+    },
+    {
+     "rule_name": "permitFailureAtomic",
+     "method_name": null,
+     "rule_id": "permitFailureAtomic-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 33,
+     "output_files": [
+      "rule_output_32.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 638
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitFailureAtomic",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "permitFailureAtomic",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule permitFailureAtomi...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 44,
+     "output_files": [
+      "rule_output_32.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 638
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitFailureAtomic",
+      "rule_not_vacuous",
+      "sanity check for rule permitFailureAtomi..."
+     ]
+    },
+    {
+     "rule_name": "permitOverloadsEquivalent",
+     "method_name": null,
+     "rule_id": "permitOverloadsEquivalent",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "permitOverloadsEquivalent",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 9,
+     "output_files": [
+      "rule_output_15.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 10,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 663
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitOverloadsEquivalent"
+     ]
+    },
+    {
+     "rule_name": "permitOverloadsEquivalent",
+     "method_name": null,
+     "rule_id": "permitOverloadsEquivalent-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 28,
+     "output_files": [
+      "rule_output_26.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 663
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitOverloadsEquivalent",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "permitOverloadsEquivalent",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule permitOverloadsEqu...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 40,
+     "output_files": [
+      "rule_output_26.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 663
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitOverloadsEquivalent",
+      "rule_not_vacuous",
+      "sanity check for rule permitOverloadsEqu..."
+     ]
+    },
+    {
+     "rule_name": "permitSelfOwnerRejected",
+     "method_name": null,
+     "rule_id": "permitSelfOwnerRejected",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "permitSelfOwnerRejected",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 3,
+     "output_files": [
+      "rule_output_17.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 12,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 781
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitSelfOwnerRejected"
+     ]
+    },
+    {
+     "rule_name": "permitSelfOwnerRejected",
+     "method_name": null,
+     "rule_id": "permitSelfOwnerRejected-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 30,
+     "output_files": [
+      "rule_output_28.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 781
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitSelfOwnerRejected",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "permitSelfOwnerRejected",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule permitSelfOwnerRej...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 41,
+     "output_files": [
+      "rule_output_28.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 781
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitSelfOwnerRejected",
+      "rule_not_vacuous",
+      "sanity check for rule permitSelfOwnerRej..."
+     ]
+    },
+    {
+     "rule_name": "permitValidEcdsaAlwaysSucceeds",
+     "method_name": null,
+     "rule_id": "permitValidEcdsaAlwaysSucceeds",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "permitValidEcdsaAlwaysSucceeds",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 12,
+     "output_files": [
+      "rule_output_18.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 13,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 726
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitValidEcdsaAlwaysSucceeds"
+     ]
+    },
+    {
+     "rule_name": "permitValidEcdsaAlwaysSucceeds",
+     "method_name": null,
+     "rule_id": "permitValidEcdsaAlwaysSucceeds-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 31,
+     "output_files": [
+      "rule_output_30.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 726
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitValidEcdsaAlwaysSucceeds",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "permitValidEcdsaAlwaysSucceeds",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule permitValidEcdsaAl...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 43,
+     "output_files": [
+      "rule_output_30.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "line": 726
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "permitValidEcdsaAlwaysSucceeds",
+      "rule_not_vacuous",
+      "sanity check for rule permitValidEcdsaAl..."
+     ]
+    }
+   ],
+   "other": []
+  },
+  "alerts_by_type": {
+   "CVL": [
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file eip-2612-permit-with-eip-1271.spec:881:5: withdraw is called with `@withrevert`, it's return values [shO] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "start": {
+       "line": 881,
+       "col": 5
+      },
+      "end": {
+       "line": 881,
+       "col": 68
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-19:35:13:534"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file eip-2612-permit-with-eip-1271.spec:883:5: withdraw is called with `@withrevert`, it's return values [shS] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/eip-2612-permit-with-eip-1271.spec",
+      "start": {
+       "line": 883,
+       "col": 5
+      },
+      "end": {
+       "line": 883,
+       "col": 74
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-19:35:13:543"
+    }
+   ],
+   "Memory Partitioning": [
+    {
+     "type": "Memory Partitioning",
+     "message": "Memory partitioning failed while analyzing contract Permit1271WalletMock, function isValidSignature(bytes32,bytes). No source code information given for the location. This can lead to longer running times. ",
+     "severity": "WARNING",
+     "jumpToDefinition": null,
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/prover/techniques/index.html",
+     "timeStamp": "02/12/2026-19:35:24:858"
+    }
+   ]
+  }
+ }
+}

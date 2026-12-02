@@ -1,0 +1,38 @@
+{
+ "component": {
+  "name": "Structural invariants",
+  "description": "Inductive facts about the vault's own state and the Maker state it controls that rule out infeasible starting states: share ledger sums, share/Pot correspondence, no shares at invalid addresses, and the vault's standing DAI approval and Vat authorisations."
+ },
+ "properties": [
+  {
+   "id": "total_supply_equals_sum_of_balances",
+   "sort": "invariant",
+   "description": "After construction and after every successful public call, totalSupply equals the sum of balanceOf over all addresses. Consequently, balanceOf[a] <= totalSupply for every a. This makes the unchecked additions in transfer/_mint and the unchecked totalSupply subtraction in _burn unable to wrap. (Involves: ERC-20 share token, SavingsDai.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "daijoin_dai_allowance_max_and_never_lowered",
+   "sort": "invariant",
+   "description": "dai.allowance(SavingsDai, daiJoin) == type(uint256).max holds right after successful construction. The constructor ignores the return value of approve, so deployment must not complete with a smaller allowance. The allowance then stays max after every SavingsDai operation: deposit, mint, withdraw, redeem, their overloads, transfers, approvals and permit. (Involves: Construction and immutable dependencies, Dai, DaiJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "no_shares_at_zero_or_vault_address",
+   "sort": "invariant",
+   "description": "In every reachable state, balanceOf[address(0)] == 0 and balanceOf[address(SavingsDai)] == 0, because deposit/mint and transfer/transferFrom reject both addresses as recipients. Consequently, transferFrom(address(0), to, v) and transferFrom(SavingsDai, to, v) with v > 0 always revert. No share, and therefore no Pot pie, is ever stranded at an address no owner can redeem from. (Involves: ERC-20 share token, Construction and immutable dependencies.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "total_supply_equals_vault_pie",
+   "sort": "invariant",
+   "description": "In every reachable state, totalSupply equals the Pot's normalized balance of SavingsDai, pot.pie(address(SavingsDai)).",
+   "source": "added"
+  },
+  {
+   "id": "vault_vat_authorisations_persist",
+   "sort": "invariant",
+   "description": "In every reachable state after construction, the Vat authorises daiJoin and pot to move SavingsDai's internal DAI (vat.can(SavingsDai, daiJoin) and vat.can(SavingsDai, pot) are set), since no entry point calls vat.nope.",
+   "source": "added"
+  }
+ ]
+}

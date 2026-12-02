@@ -1,0 +1,19 @@
+job SUCCEEDED
+assetIsDaiDerivedFromDaiJoin	VERIFIED 1
+cachedDomainSeparatorIsDomainHash	VERIFIED 14
+callHooksObserveDeposit	VERIFIED 1
+daiJoinApprovalStaysMax	VERIFIED 14
+deploymentChainIdIsConstructionChainId	VERIFIED 1
+domainSeparatorOnDeploymentChainIsDomainHash	VERIFIED 1
+envfreeFuncsStaticCheck	VERIFIED 20
+externalCallsOnlyToImmutableDependencies	VERIFIED 40
+immutableDependenciesNeverChange	VERIFIED 40
+initialStateIsEmpty	VERIFIED 1
+permitDigestCaptureReachableOffDeploymentChain	VERIFIED 1
+permitDigestCaptureReachableOnDeploymentChain	VERIFIED 1
+permitDigestUsesDomainSeparatorView	VERIFIED 1
+permitStaticcallOnlyToOwner	VERIFIED 1
+permitVrsStaticcallOnlyToOwner	VERIFIED 1
+tokenMetadataNeverChanges	VERIFIED 40
+tokenMetadataValues	VERIFIED 1
+viewsDoNotDependOnCaller	VERIFIED 27

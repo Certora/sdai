@@ -1,0 +1,7 @@
+job SUCCEEDED
+envfreeFuncsStaticCheck	VERIFIED 20
+freshDeploymentDepositLeavesRedeemReadyState	VERIFIED 1
+freshDeploymentDepositSucceeds	VERIFIED 1
+freshDeploymentRedeemSucceedsAfterDeposit	VERIFIED 1
+noPrivilegedCaller	VERIFIED 1
+vatDustExactAndNeverDecreases	VERIFIED 40

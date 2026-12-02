@@ -1,0 +1,2798 @@
+{
+ "job_id": "https://app.certora.com/orgs/certora/jobs/369373e4-17e7-4ea1-84aa-1d5d3257d177/report",
+ "job_status": "SUCCEEDED",
+ "rules": {
+  "envfreeFuncsStaticCheck": {
+   "counts": {
+    "VERIFIED": 3
+   },
+   "leaves": []
+  },
+  "roundTripConvertAssetsSharesAssets": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "roundTripConvertSharesAssetsShares": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "roundTripDepositThenRedeem": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "roundTripDepositThenWithdraw": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "roundTripMintThenRedeem": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "roundTripPreviewDepositAtMostPreviewWithdraw": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "roundTripPreviewDepositRedeem": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "roundTripPreviewRedeemAtMostPreviewMint": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "roundTripPreviewWithdrawOfRedeem": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "splitConvertToAssets": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "splitConvertToShares": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "splitDeposit": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "splitMint": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "splitPreviewMint": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "splitPreviewWithdraw": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "splitRedeem": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "splitWithdraw": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  }
+ },
+ "counterexamples": [],
+ "report": {
+  "job_url": "https://app.certora.com/orgs/certora/jobs/369373e4-17e7-4ea1-84aa-1d5d3257d177/report",
+  "duration": 67.742,
+  "job_status": "SUCCEEDED",
+  "calls": {
+   "unresolved": [],
+   "resolved": [
+    {
+     "caller": "SavingsDai.previewRedeem(uint256)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:285",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewMint(uint256)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:314",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewDeposit(uint256)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:279",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.convertToShares(uint256)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:279",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.convertToAssets(uint256)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:285",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewWithdraw(uint256)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:335",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:299",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.redeem(uint256,address,address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:355",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.mint(uint256,address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:320",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:341",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewRedeem(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:286",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewMint(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:315",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewDeposit(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:280",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.convertToShares(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:280",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.convertToAssets(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:286",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewWithdraw(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:336",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewRedeem(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:286",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewWithdraw(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:336",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:299",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.redeem(uint256,address,address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:355",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.mint(uint256,address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:320",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:341",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewRedeem(uint256)",
+     "callee": "[?].dsr()",
+     "call_site": "pot.dsr()",
+     "source_location": "src/SavingsDai.sol:286",
+     "function": "[?].dsr()",
+     "summary": "CVL/Ghost Function 'potDsr'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x487bf082",
+     "summary_application_reason": "declared at maker_model.spec:65:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewWithdraw(uint256)",
+     "callee": "[?].dsr()",
+     "call_site": "pot.dsr()",
+     "source_location": "src/SavingsDai.sol:336",
+     "function": "[?].dsr()",
+     "summary": "CVL/Ghost Function 'potDsr'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x487bf082",
+     "summary_application_reason": "declared at maker_model.spec:65:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address)",
+     "callee": "[?].join(address, uint256)",
+     "call_site": "daiJoin.join(address(this), assets)",
+     "source_location": "src/SavingsDai.sol:228",
+     "function": "[?].join(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinJoinCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x3b4da69f",
+     "summary_application_reason": "declared at maker_model.spec:76:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.mint(uint256,address)",
+     "callee": "[?].join(address, uint256)",
+     "call_site": "daiJoin.join(address(this), assets)",
+     "source_location": "src/SavingsDai.sol:228",
+     "function": "[?].join(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinJoinCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x3b4da69f",
+     "summary_application_reason": "declared at maker_model.spec:76:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address)",
+     "callee": "[?].join(uint256)",
+     "call_site": "pot.join(shares)",
+     "source_location": "src/SavingsDai.sol:229",
+     "function": "[?].join(uint256)",
+     "summary": "CVL/Ghost Function 'potJoinCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x49878f3",
+     "summary_application_reason": "declared at maker_model.spec:67:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.mint(uint256,address)",
+     "callee": "[?].join(uint256)",
+     "call_site": "pot.join(shares)",
+     "source_location": "src/SavingsDai.sol:229",
+     "function": "[?].join(uint256)",
+     "summary": "CVL/Ghost Function 'potJoinCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x49878f3",
+     "summary_application_reason": "declared at maker_model.spec:67:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.redeem(uint256,address,address)",
+     "callee": "[?].exit(uint256)",
+     "call_site": "pot.exit(shares)",
+     "source_location": "src/SavingsDai.sol:261",
+     "function": "[?].exit(uint256)",
+     "summary": "CVL/Ghost Function 'potExitCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x7f8661a1",
+     "summary_application_reason": "declared at maker_model.spec:68:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].exit(uint256)",
+     "call_site": "pot.exit(shares)",
+     "source_location": "src/SavingsDai.sol:261",
+     "function": "[?].exit(uint256)",
+     "summary": "CVL/Ghost Function 'potExitCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x7f8661a1",
+     "summary_application_reason": "declared at maker_model.spec:68:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.redeem(uint256,address,address)",
+     "callee": "[?].exit(address, uint256)",
+     "call_site": "daiJoin.exit(receiver, assets)",
+     "source_location": "src/SavingsDai.sol:262",
+     "function": "[?].exit(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinExitCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xef693bed",
+     "summary_application_reason": "declared at maker_model.spec:77:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].exit(address, uint256)",
+     "call_site": "daiJoin.exit(receiver, assets)",
+     "source_location": "src/SavingsDai.sol:262",
+     "function": "[?].exit(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinExitCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xef693bed",
+     "summary_application_reason": "declared at maker_model.spec:77:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    }
+   ]
+  },
+  "rules": {
+   "timeout": [],
+   "error": [],
+   "violated": [],
+   "verified": [
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "envfreeFuncsStaticCheck",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 44,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": null,
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-balanceOf(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "balanceOf(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 45,
+     "output_files": [
+      "rule_output_28.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 25
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "balanceOf(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-allowance(address,address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "allowance(address,address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 46,
+     "output_files": [
+      "rule_output_29.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 27
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "allowance(address,address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-totalSupply()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "totalSupply()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 47,
+     "output_files": [
+      "rule_output_30.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 26
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "totalSupply()"
+     ]
+    },
+    {
+     "rule_name": "roundTripConvertAssetsSharesAssets",
+     "method_name": null,
+     "rule_id": "roundTripConvertAssetsSharesAssets",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "roundTripConvertAssetsSharesAssets",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 4,
+     "output_files": [
+      "rule_output_6.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 10,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 464
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripConvertAssetsSharesAssets"
+     ]
+    },
+    {
+     "rule_name": "roundTripConvertAssetsSharesAssets",
+     "method_name": null,
+     "rule_id": "roundTripConvertAssetsSharesAssets-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 18,
+     "output_files": [
+      "rule_output_19.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 464
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripConvertAssetsSharesAssets",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "roundTripConvertAssetsSharesAssets",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule roundTripConvertAs...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 35,
+     "output_files": [
+      "rule_output_19.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 464
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripConvertAssetsSharesAssets",
+      "rule_not_vacuous",
+      "sanity check for rule roundTripConvertAs..."
+     ]
+    },
+    {
+     "rule_name": "roundTripConvertSharesAssetsShares",
+     "method_name": null,
+     "rule_id": "roundTripConvertSharesAssetsShares",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "roundTripConvertSharesAssetsShares",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 10,
+     "output_files": [
+      "rule_output_5.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 13,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 471
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripConvertSharesAssetsShares"
+     ]
+    },
+    {
+     "rule_name": "roundTripConvertSharesAssetsShares",
+     "method_name": null,
+     "rule_id": "roundTripConvertSharesAssetsShares-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 26,
+     "output_files": [
+      "rule_output_20.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 471
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripConvertSharesAssetsShares",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "roundTripConvertSharesAssetsShares",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule roundTripConvertSh...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 36,
+     "output_files": [
+      "rule_output_20.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 471
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripConvertSharesAssetsShares",
+      "rule_not_vacuous",
+      "sanity check for rule roundTripConvertSh..."
+     ]
+    },
+    {
+     "rule_name": "roundTripDepositThenRedeem",
+     "method_name": null,
+     "rule_id": "roundTripDepositThenRedeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "roundTripDepositThenRedeem",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 14,
+     "output_files": [
+      "rule_output_11.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 17,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 506
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripDepositThenRedeem"
+     ]
+    },
+    {
+     "rule_name": "roundTripDepositThenRedeem",
+     "method_name": null,
+     "rule_id": "roundTripDepositThenRedeem-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 23,
+     "output_files": [
+      "rule_output_23.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 506
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripDepositThenRedeem",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "roundTripDepositThenRedeem",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule roundTripDepositTh...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 49,
+     "output_files": [
+      "rule_output_23.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 506
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripDepositThenRedeem",
+      "rule_not_vacuous",
+      "sanity check for rule roundTripDepositTh..."
+     ]
+    },
+    {
+     "rule_name": "roundTripDepositThenWithdraw",
+     "method_name": null,
+     "rule_id": "roundTripDepositThenWithdraw",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "roundTripDepositThenWithdraw",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 39,
+     "output_files": [
+      "rule_output_33.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 9,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 522
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripDepositThenWithdraw"
+     ]
+    },
+    {
+     "rule_name": "roundTripDepositThenWithdraw",
+     "method_name": null,
+     "rule_id": "roundTripDepositThenWithdraw-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 40,
+     "output_files": [
+      "rule_output_36.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 522
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripDepositThenWithdraw",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "roundTripDepositThenWithdraw",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule roundTripDepositTh...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 52,
+     "output_files": [
+      "rule_output_36.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 522
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripDepositThenWithdraw",
+      "rule_not_vacuous",
+      "sanity check for rule roundTripDepositTh..."
+     ]
+    },
+    {
+     "rule_name": "roundTripMintThenRedeem",
+     "method_name": null,
+     "rule_id": "roundTripMintThenRedeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "roundTripMintThenRedeem",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 13,
+     "output_files": [
+      "rule_output_12.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 17,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 514
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripMintThenRedeem"
+     ]
+    },
+    {
+     "rule_name": "roundTripMintThenRedeem",
+     "method_name": null,
+     "rule_id": "roundTripMintThenRedeem-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 25,
+     "output_files": [
+      "rule_output_24.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 514
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "warning",
+       "message": "Detected one overflow in counter example 0: SavingsDai.sol:145:28 : Unsigned overflow: Sub(R115:bv256 0x1) : [0, 1] -> -1 (width = 256)"
+      }
+     ],
+     "rule_context": [
+      "roundTripMintThenRedeem",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "roundTripMintThenRedeem",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule roundTripMintThenR...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 50,
+     "output_files": [
+      "rule_output_24.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 514
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripMintThenRedeem",
+      "rule_not_vacuous",
+      "sanity check for rule roundTripMintThenR..."
+     ]
+    },
+    {
+     "rule_name": "roundTripPreviewDepositAtMostPreviewWithdraw",
+     "method_name": null,
+     "rule_id": "roundTripPreviewDepositAtMostPreviewWithdraw",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "roundTripPreviewDepositAtMostPreviewWithdraw",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 6,
+     "output_files": [
+      "rule_output_3.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 13,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 499
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripPreviewDepositAtMostPreviewWithdraw"
+     ]
+    },
+    {
+     "rule_name": "roundTripPreviewDepositAtMostPreviewWithdraw",
+     "method_name": null,
+     "rule_id": "roundTripPreviewDepositAtMostPreviewWithdraw-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 17,
+     "output_files": [
+      "rule_output_21.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 499
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripPreviewDepositAtMostPreviewWithdraw",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "roundTripPreviewDepositAtMostPreviewWithdraw",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule roundTripPreviewDe...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 37,
+     "output_files": [
+      "rule_output_21.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 499
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripPreviewDepositAtMostPreviewWithdraw",
+      "rule_not_vacuous",
+      "sanity check for rule roundTripPreviewDe..."
+     ]
+    },
+    {
+     "rule_name": "roundTripPreviewDepositRedeem",
+     "method_name": null,
+     "rule_id": "roundTripPreviewDepositRedeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "roundTripPreviewDepositRedeem",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 2,
+     "output_files": [
+      "rule_output_2.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 10,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 478
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripPreviewDepositRedeem"
+     ]
+    },
+    {
+     "rule_name": "roundTripPreviewDepositRedeem",
+     "method_name": null,
+     "rule_id": "roundTripPreviewDepositRedeem-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 19,
+     "output_files": [
+      "rule_output_17.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 478
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripPreviewDepositRedeem",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "roundTripPreviewDepositRedeem",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule roundTripPreviewDe...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 34,
+     "output_files": [
+      "rule_output_17.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 478
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripPreviewDepositRedeem",
+      "rule_not_vacuous",
+      "sanity check for rule roundTripPreviewDe..."
+     ]
+    },
+    {
+     "rule_name": "roundTripPreviewRedeemAtMostPreviewMint",
+     "method_name": null,
+     "rule_id": "roundTripPreviewRedeemAtMostPreviewMint",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "roundTripPreviewRedeemAtMostPreviewMint",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 15,
+     "output_files": [
+      "rule_output_1.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 10,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 485
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripPreviewRedeemAtMostPreviewMint"
+     ]
+    },
+    {
+     "rule_name": "roundTripPreviewRedeemAtMostPreviewMint",
+     "method_name": null,
+     "rule_id": "roundTripPreviewRedeemAtMostPreviewMint-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 21,
+     "output_files": [
+      "rule_output_18.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 485
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripPreviewRedeemAtMostPreviewMint",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "roundTripPreviewRedeemAtMostPreviewMint",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule roundTripPreviewRe...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 33,
+     "output_files": [
+      "rule_output_18.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 485
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripPreviewRedeemAtMostPreviewMint",
+      "rule_not_vacuous",
+      "sanity check for rule roundTripPreviewRe..."
+     ]
+    },
+    {
+     "rule_name": "roundTripPreviewWithdrawOfRedeem",
+     "method_name": null,
+     "rule_id": "roundTripPreviewWithdrawOfRedeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "roundTripPreviewWithdrawOfRedeem",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 9,
+     "output_files": [
+      "rule_output_4.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 14,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 492
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripPreviewWithdrawOfRedeem"
+     ]
+    },
+    {
+     "rule_name": "roundTripPreviewWithdrawOfRedeem",
+     "method_name": null,
+     "rule_id": "roundTripPreviewWithdrawOfRedeem-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 20,
+     "output_files": [
+      "rule_output_22.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 492
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripPreviewWithdrawOfRedeem",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "roundTripPreviewWithdrawOfRedeem",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule roundTripPreviewWi...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 38,
+     "output_files": [
+      "rule_output_22.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 492
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "roundTripPreviewWithdrawOfRedeem",
+      "rule_not_vacuous",
+      "sanity check for rule roundTripPreviewWi..."
+     ]
+    },
+    {
+     "rule_name": "splitConvertToAssets",
+     "method_name": null,
+     "rule_id": "splitConvertToAssets",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "splitConvertToAssets",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 8,
+     "output_files": [
+      "rule_output_9.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 16,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 382
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitConvertToAssets"
+     ]
+    },
+    {
+     "rule_name": "splitConvertToAssets",
+     "method_name": null,
+     "rule_id": "splitConvertToAssets-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 28,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 382
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitConvertToAssets",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "splitConvertToAssets",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule splitConvertToAsse...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 41,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 382
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitConvertToAssets",
+      "rule_not_vacuous",
+      "sanity check for rule splitConvertToAsse..."
+     ]
+    },
+    {
+     "rule_name": "splitConvertToShares",
+     "method_name": null,
+     "rule_id": "splitConvertToShares",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "splitConvertToShares",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 1,
+     "output_files": [
+      "rule_output_7.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 16,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 391
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitConvertToShares"
+     ]
+    },
+    {
+     "rule_name": "splitConvertToShares",
+     "method_name": null,
+     "rule_id": "splitConvertToShares-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 24,
+     "output_files": [
+      "rule_output_26.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 391
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitConvertToShares",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "splitConvertToShares",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule splitConvertToShar...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 42,
+     "output_files": [
+      "rule_output_26.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 391
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitConvertToShares",
+      "rule_not_vacuous",
+      "sanity check for rule splitConvertToShar..."
+     ]
+    },
+    {
+     "rule_name": "splitDeposit",
+     "method_name": null,
+     "rule_id": "splitDeposit",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "splitDeposit",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 16,
+     "output_files": [
+      "rule_output_15.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 24,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 418
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitDeposit"
+     ]
+    },
+    {
+     "rule_name": "splitDeposit",
+     "method_name": null,
+     "rule_id": "splitDeposit-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 32,
+     "output_files": [
+      "rule_output_34.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 418
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitDeposit",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "splitDeposit",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule splitDeposit succe...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 54,
+     "output_files": [
+      "rule_output_34.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 418
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitDeposit",
+      "rule_not_vacuous",
+      "sanity check for rule splitDeposit succe..."
+     ]
+    },
+    {
+     "rule_name": "splitMint",
+     "method_name": null,
+     "rule_id": "splitMint",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "splitMint",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 3,
+     "output_files": [
+      "rule_output_16.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 24,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 428
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitMint"
+     ]
+    },
+    {
+     "rule_name": "splitMint",
+     "method_name": null,
+     "rule_id": "splitMint-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 30,
+     "output_files": [
+      "rule_output_35.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 428
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "warning",
+       "message": "Detected 3 overflows in counter example 0. First one is: SavingsDai.sol:145:28 : Unsigned overflow: Sub(R167:bv256 0x1) : [0, 1] -> -1 (width = 256)"
+      }
+     ],
+     "rule_context": [
+      "splitMint",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "splitMint",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule splitMint succeede...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 53,
+     "output_files": [
+      "rule_output_35.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 428
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitMint",
+      "rule_not_vacuous",
+      "sanity check for rule splitMint succeede..."
+     ]
+    },
+    {
+     "rule_name": "splitPreviewMint",
+     "method_name": null,
+     "rule_id": "splitPreviewMint",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "splitPreviewMint",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 11,
+     "output_files": [
+      "rule_output_8.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 16,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 400
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitPreviewMint"
+     ]
+    },
+    {
+     "rule_name": "splitPreviewMint",
+     "method_name": null,
+     "rule_id": "splitPreviewMint-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 22,
+     "output_files": [
+      "rule_output_27.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 400
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "warning",
+       "message": "Detected one overflow in counter example 0: SavingsDai.sol:145:28 : Unsigned overflow: Sub(R149:bv256 0x1) : [0, 1] -> -1 (width = 256)"
+      }
+     ],
+     "rule_context": [
+      "splitPreviewMint",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "splitPreviewMint",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule splitPreviewMint s...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 43,
+     "output_files": [
+      "rule_output_27.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 400
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitPreviewMint",
+      "rule_not_vacuous",
+      "sanity check for rule splitPreviewMint s..."
+     ]
+    },
+    {
+     "rule_name": "splitPreviewWithdraw",
+     "method_name": null,
+     "rule_id": "splitPreviewWithdraw",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "splitPreviewWithdraw",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 7,
+     "output_files": [
+      "rule_output_10.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 16,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 409
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitPreviewWithdraw"
+     ]
+    },
+    {
+     "rule_name": "splitPreviewWithdraw",
+     "method_name": null,
+     "rule_id": "splitPreviewWithdraw-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 27,
+     "output_files": [
+      "rule_output_31.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 409
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitPreviewWithdraw",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "splitPreviewWithdraw",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule splitPreviewWithdr...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 48,
+     "output_files": [
+      "rule_output_31.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 409
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitPreviewWithdraw",
+      "rule_not_vacuous",
+      "sanity check for rule splitPreviewWithdr..."
+     ]
+    },
+    {
+     "rule_name": "splitRedeem",
+     "method_name": null,
+     "rule_id": "splitRedeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "splitRedeem",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 5,
+     "output_files": [
+      "rule_output_13.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 21,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 448
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitRedeem"
+     ]
+    },
+    {
+     "rule_name": "splitRedeem",
+     "method_name": null,
+     "rule_id": "splitRedeem-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 29,
+     "output_files": [
+      "rule_output_32.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 448
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitRedeem",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "splitRedeem",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule splitRedeem succee...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 51,
+     "output_files": [
+      "rule_output_32.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 448
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitRedeem",
+      "rule_not_vacuous",
+      "sanity check for rule splitRedeem succee..."
+     ]
+    },
+    {
+     "rule_name": "splitWithdraw",
+     "method_name": null,
+     "rule_id": "splitWithdraw",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "splitWithdraw",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 12,
+     "output_files": [
+      "rule_output_14.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 28,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 438
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitWithdraw"
+     ]
+    },
+    {
+     "rule_name": "splitWithdraw",
+     "method_name": null,
+     "rule_id": "splitWithdraw-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 31,
+     "output_files": [
+      "rule_output_37.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 438
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitWithdraw",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "splitWithdraw",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule splitWithdraw succ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 55,
+     "output_files": [
+      "rule_output_37.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "line": 438
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "splitWithdraw",
+      "rule_not_vacuous",
+      "sanity check for rule splitWithdraw succ..."
+     ]
+    }
+   ],
+   "other": []
+  },
+  "alerts_by_type": {
+   "CVL": [
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:288:5: viewAt is called with `@withrevert`, it's return values [v1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 288,
+       "col": 5
+      },
+      "end": {
+       "line": 288,
+       "col": 51
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:34:987"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:294:5: viewAt is called with `@withrevert`, it's return values [v2] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 294,
+       "col": 5
+      },
+      "end": {
+       "line": 294,
+       "col": 51
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:34:996"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:329:5: entryCall is called with `@withrevert`, it's return values [out2] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 329,
+       "col": 5
+      },
+      "end": {
+       "line": 329,
+       "col": 71
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:001"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:368:5: exitCall is called with `@withrevert`, it's return values [out2] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 368,
+       "col": 5
+      },
+      "end": {
+       "line": 368,
+       "col": 75
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:006"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:525:5: withdraw is called with `@withrevert`, it's return values [burned] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 525,
+       "col": 5
+      },
+      "end": {
+       "line": 525,
+       "col": 75
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:011"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:712:5: entryCall is called with `@withrevert`, it's return values [out1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 712,
+       "col": 5
+      },
+      "end": {
+       "line": 712,
+       "col": 65
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:021"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:715:5: entryCall is called with `@withrevert`, it's return values [out2] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 715,
+       "col": 5
+      },
+      "end": {
+       "line": 715,
+       "col": 65
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:026"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:799:5: viewAt is called with `@withrevert`, it's return values [v1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 799,
+       "col": 5
+      },
+      "end": {
+       "line": 799,
+       "col": 51
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:031"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:805:5: viewAt is called with `@withrevert`, it's return values [v2] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 805,
+       "col": 5
+      },
+      "end": {
+       "line": 805,
+       "col": 51
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:036"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:894:5: convertToAssets is called with `@withrevert`, it's return values [viewChi] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 894,
+       "col": 5
+      },
+      "end": {
+       "line": 894,
+       "col": 69
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:042"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:925:5: convertToAssets is called with `@withrevert`, it's return values [viewChi] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 925,
+       "col": 5
+      },
+      "end": {
+       "line": 925,
+       "col": 69
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:047"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:956:5: convertToAssets is called with `@withrevert`, it's return values [viewChi] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 956,
+       "col": 5
+      },
+      "end": {
+       "line": 956,
+       "col": 69
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:051"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:982:5: viewAt is called with `@withrevert`, it's return values [v1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 982,
+       "col": 5
+      },
+      "end": {
+       "line": 982,
+       "col": 51
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:056"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:988:5: viewAt is called with `@withrevert`, it's return values [v2] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 988,
+       "col": 5
+      },
+      "end": {
+       "line": 988,
+       "col": 51
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:060"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1166:5: withdraw is called with `@withrevert`, it's return values [s] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1166,
+       "col": 5
+      },
+      "end": {
+       "line": 1166,
+       "col": 65
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:065"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1227:5: previewWithdraw is called with `@withrevert`, it's return values [p] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1227,
+       "col": 5
+      },
+      "end": {
+       "line": 1227,
+       "col": 50
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:069"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1273:5: maxRedeem is called with `@withrevert`, it's return values [m] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1273,
+       "col": 5
+      },
+      "end": {
+       "line": 1273,
+       "col": 48
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:074"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1282:5: maxWithdraw is called with `@withrevert`, it's return values [m] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1282,
+       "col": 5
+      },
+      "end": {
+       "line": 1282,
+       "col": 50
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:078"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1297:5: totalAssets is called with `@withrevert`, it's return values [ta] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1297,
+       "col": 5
+      },
+      "end": {
+       "line": 1297,
+       "col": 44
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:082"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1299:5: convertToAssets is called with `@withrevert`, it's return values [ca] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1299,
+       "col": 5
+      },
+      "end": {
+       "line": 1299,
+       "col": 56
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:086"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1414:5: convertToShares is called with `@withrevert`, it's return values [cs] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1414,
+       "col": 5
+      },
+      "end": {
+       "line": 1414,
+       "col": 51
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:091"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1416:5: convertToAssets is called with `@withrevert`, it's return values [ca] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1416,
+       "col": 5
+      },
+      "end": {
+       "line": 1416,
+       "col": 51
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:095"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1418:5: previewMint is called with `@withrevert`, it's return values [pm] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1418,
+       "col": 5
+      },
+      "end": {
+       "line": 1418,
+       "col": 47
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:100"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1420:5: previewWithdraw is called with `@withrevert`, it's return values [pw] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1420,
+       "col": 5
+      },
+      "end": {
+       "line": 1420,
+       "col": 51
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:104"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1422:5: totalAssets is called with `@withrevert`, it's return values [ta] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1422,
+       "col": 5
+      },
+      "end": {
+       "line": 1422,
+       "col": 44
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:108"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1455:5: previewDeposit is called with `@withrevert`, it's return values [pd] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1455,
+       "col": 5
+      },
+      "end": {
+       "line": 1455,
+       "col": 50
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:114"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1457:5: convertToShares is called with `@withrevert`, it's return values [cs] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1457,
+       "col": 5
+      },
+      "end": {
+       "line": 1457,
+       "col": 51
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:118"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1459:5: previewRedeem is called with `@withrevert`, it's return values [pr] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1459,
+       "col": 5
+      },
+      "end": {
+       "line": 1459,
+       "col": 49
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:122"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1461:5: convertToAssets is called with `@withrevert`, it's return values [ca] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1461,
+       "col": 5
+      },
+      "end": {
+       "line": 1461,
+       "col": 51
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:126"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1474:5: maxDeposit is called with `@withrevert`, it's return values [md] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1474,
+       "col": 5
+      },
+      "end": {
+       "line": 1474,
+       "col": 46
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:130"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1476:5: maxMint is called with `@withrevert`, it's return values [mm] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1476,
+       "col": 5
+      },
+      "end": {
+       "line": 1476,
+       "col": 43
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:134"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1478:5: maxRedeem is called with `@withrevert`, it's return values [mr] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1478,
+       "col": 5
+      },
+      "end": {
+       "line": 1478,
+       "col": 45
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:138"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1480:5: maxWithdraw is called with `@withrevert`, it's return values [mw] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1480,
+       "col": 5
+      },
+      "end": {
+       "line": 1480,
+       "col": 47
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:142"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file rate-projection-and-conversions.spec:1482:5: convertToAssets is called with `@withrevert`, it's return values [cw] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/rate-projection-and-conversions.spec",
+      "start": {
+       "line": 1482,
+       "col": 5
+      },
+      "end": {
+       "line": 1482,
+       "col": 53
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:15:35:146"
+    }
+   ]
+  }
+ }
+}

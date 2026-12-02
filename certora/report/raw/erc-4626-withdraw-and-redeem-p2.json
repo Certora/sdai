@@ -1,0 +1,1104 @@
+{
+ "job_id": "https://app.certora.com/orgs/certora/jobs/4d2bb362-5f1d-484c-a356-dae32fcc8c93/report",
+ "job_status": "SUCCEEDED",
+ "rules": {
+  "envfreeFuncsStaticCheck": {
+   "counts": {
+    "VERIFIED": 4
+   },
+   "leaves": []
+  },
+  "redeemAllSurvivesEndCage": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "redeemAllSurvivesShutdown": {
+   "counts": {
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "VIOLATED",
+     "assert": "redeem(balanceOf[owner]) must succeed af..."
+    }
+   ]
+  },
+  "redeemIndependentOfCaller": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "residualAfterMaxWithdrawIsClearedByRedeem": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "withdrawIndependentOfCaller": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "withdrawMaxSurvivesEndCage": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "withdrawMaxSurvivesShutdown": {
+   "counts": {
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "VIOLATED",
+     "assert": "withdraw(maxWithdraw(owner)) must succee..."
+    }
+   ]
+  }
+ },
+ "counterexamples": [
+  {
+   "rule": "redeemAllSurvivesShutdown",
+   "method": null,
+   "output_file": "rule_output_6.json",
+   "counterexample": "<counterexample><assert>redeem(balanceOf[owner]) must succeed af...</assert><source>certora/specs/erc-4626-withdraw-and-redeem.spec:224</source><message>redeemAllSurvivesShutdown()</message><child><message>rule parameters setup</message></child><child><message>Immutable link SavingsDai:dai=DummyERC20Impl, SavingsDai</message></child><child><message>requireExitLivenessFacts(e, owner, receiver)</message><child><message>requireExitLivenessFacts(owner='0x402', receiver='0x401')</message><child><message>require currentContract.pot != currentContract.daiJoin && currentContract.pot != currentContract.dai && currentContract.pot != currentContract.vat && currentContract.daiJoin != currentContract.dai && currentContract.daiJoin != currentContract.vat && currentContract.dai != currentContract.vat && currentContract.pot != currentContract && currentContract.daiJoin != currentContract && currentContract.dai != currentContract && currentContract.vat != currentContract && currentContract.pot != 0 && currentContract.daiJoin != 0 && currentContract.dai != 0 && currentContract.vat != 0</message></child><child><message>requireInvariant totalSupplyIsSumOfBalances()</message></child><child><message>requireInvariant totalSupplyEqualsVaultPie()</message></child><child><message>requireInvariant vaultVatAuthorisationsPersist()</message></child><child><message>require e.msg.value == 0</message></child><child><message>require to_mathint(e.block.timestamp) >= to_mathint(potRho)</message><child><message>Ghost read: potRho \u21aa '2'</message></child><child><message>to_mathint(e.block.timestamp) >= to_mathint(potRho) \u21aa 'true'</message><child><message>to_mathint(e.block.timestamp) \u21aa '3'</message></child><child><message>to_mathint(potRho) \u21aa '2'</message></child></child></child><child><message>require to_mathint(potChi) >= 10^27</message><child><message>Ghost read: potChi \u21aa '0x33b2e3c9fd0803ce8000001'</message></child></child><child><message>require to_mathint(potPieTotal) >= to_mathint(potPie[currentContract])</message><child><message>Ghost read: potPieTotal \u21aa '5'</message></child><child><message>Ghost read: potPie['9'] \u21aa '5'</message></child><child><message>to_mathint(potPieTotal) >= to_mathint(potPie[currentContract]) \u21aa 'true'</message><child><message>to_mathint(potPieTotal) \u21aa '5'</message></child><child><message>to_mathint(potPie[currentContract]) \u21aa '5'</message></child></child></child><child><message>require to_mathint(vatDai[currentContract.pot]) >= potPieTotal * potChi</message><child><message>Ghost read: ... \u21aa '0x1027e72f1f12813088000006'</message></child><child><message>Ghost read: potPieTotal \u21aa '5'</message></child><child><message>Ghost read: potChi \u21aa '0x33b2e3c9fd0803ce8000001'</message></child><child><message>to_mathint(vatDai[currentContract.pot]) >= potPieTotal * potChi \u21aa 'true'</message><child><message>to_mathint(vatDai[currentContract.pot]) \u21aa '0x1027e72f1f12813088000006'</message></child><child><message>potPieTotal * potChi \u21aa '0x1027e72f1f12813088000005'</message><child><message>potPieTotal \u21aa '5'</message></child><child><message>potChi \u21aa '0x33b2e3c9fd0803ce8000001'</message></child></child></child></child><child><message>require vatDai[currentContract.pot] + vatDai[currentContract] + vatDai[currentContract.daiJoin] <= max_uint256</message><child><message>Ghost read: ... \u21aa '0x1027e72f1f12813088000006'</message></child><child><message>Ghost read: vatDai['9'] \u21aa '0'</message></child><child><message>Ghost read: ... \u21aa '0xcecb8f27f4200f3a0000000'</message></child></child><child><message>require daiSupply * 10^27 <= to_mathint(vatDai[currentContract.daiJoin])</message><child><message>Ghost read: daiSupply \u21aa '4'</message></child><child><message>Ghost read: ... \u21aa '0xcecb8f27f4200f3a0000000'</message></child><child><message>daiSupply * 10^27 <= to_mathint(vatDai[currentContract.daiJoin]) \u21aa 'true'</message><child><message>daiSupply * 10^27 \u21aa '0xcecb8f27f4200f3a0000000'</message><child><message>daiSupply \u21aa '4'</message></child><child><message>10^27</message></child></child><child><message>to_mathint(vatDai[currentContract.daiJoin]) \u21aa '0xcecb8f27f4200f3a0000000'</message></child></child></child><child><message>require daiBal[receiver] <= daiSupply</message><child><message>Ghost read: daiBal['0x401'] \u21aa '0'</message></child><child><message>Ghost read: daiSupply \u21aa '4'</message></child><child><message>daiBal[receiver] <= daiSupply \u21aa 'true'</message><child><message>daiBal[receiver] \u21aa '0'</message></child><child><message>daiSupply \u21aa '4'</message></child></child></child></child></child><child><message>require potDsr == require_uint256(10^27)</message><child><message>Ghost read: potDsr \u21aa '0x33b2e3c9fd0803ce8000000'</message></child></child><child><message>require !(daiJoinLive)</message><child><message>Ghost read: daiJoinLive \u21aa 'false'</message></child></child><child><message>requireRpowOfOneIsOne(e)</message><child><message>requireRpowOfOneIsOne()</message><child><message>Ghost read: potRho \u21aa '2'</message></child><child><message>if (to_mathint(e.block.timestamp) > to_mathint(potRho))</message><child><message>to_mathint(e.block.timestamp) > to_mathint(potRho) \u21aa 'true'</message><child><message>to_mathint(e.block.timestamp) \u21aa '3'</message></child><child><message>to_mathint(potRho) \u21aa '2'</message></child></child><child><message>THEN branch</message><child><message>require to_mathint(rpowG(require_uint256(10^27), require_uint256(e.block.timestamp - potRho))) == 10^27</message><child><message>Ghost read: potRho \u21aa '2'</message></child><child><message>Ghost read: rpowG('0x33b2e3c9fd0803ce8000000', '1') \u21aa '0x33b2e3c9fd0803ce8000000'</message></child></child></child></child></child></child><child><message>require to_mathint(potChi) * 10^27 <= max_uint256</message><child><message>Ghost read: potChi \u21aa '0x33b2e3c9fd0803ce8000001'</message></child></child><child><message>bal = SavingsDai.balanceOf(owner)</message><child><message>SavingsDai.balanceOf('0x402') \u21aa '5'</message><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '1'</message></child><child><message>Apply hook load v := SavingsDai.balanceOf[KEY address a]</message><child><message>With parameters:</message><child><message>a = 0x402</message></child><child><message>v = 0x5</message></child></child><child><message>Ghost read: sumOfBalances \u21aa '5'</message></child><child><message>sumOfBalances >= to_mathint(v) \u21aa 'true'</message><child><message>sumOfBalances \u21aa '5'</message></child><child><message>to_mathint(v) \u21aa '5'</message></child></child></child><child><message>Load from SavingsDai.balanceOf['0x402'] \u21aa '5'</message></child><child><message>Return</message></child></child></child><child><message>require e.msg.sender == owner || SavingsDai.allowance(owner, e.msg.sender) >= bal</message><child><message>SavingsDai.allowance('0x402', '0x405') \u21aa 'MAX_UINT256'</message><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '1'</message></child><child><message>Load from SavingsDai.allowance['0x402']['0x405'] \u21aa 'MAX_UINT256'</message></child><child><message>Return</message></child></child><child><message>SavingsDai.allowance(owner, e.msg.sender) >= bal \u21aa 'true'</message><child><message>SavingsDai.allowance(owner, e.msg.sender) \u21aa '2^256 - 1'</message></child><child><message>bal \u21aa '5'</message></child></child></child><child><message>chiNow = effectiveChiCVL(e.block.timestamp)</message><child><message>effectiveChiCVL(t='3') \u21aa '0x33b2e3c9fd0803ce8000001'</message><child><message>Ghost read: potRho \u21aa '2'</message></child><child><message>if (t <= potRho)</message><child><message>t <= potRho \u21aa 'false'</message><child><message>t \u21aa '3'</message></child><child><message>potRho \u21aa '2'</message></child></child><child><message>ELSE branch</message></child></child><child><message>Ghost read: potDsr \u21aa '0x33b2e3c9fd0803ce8000000'</message></child><child><message>Ghost read: potRho \u21aa '2'</message></child><child><message>Ghost read: rpowG('0x33b2e3c9fd0803ce8000000', '1') \u21aa '0x33b2e3c9fd0803ce8000000'</message></child><child><message>Ghost read: potChi \u21aa '0x33b2e3c9fd0803ce8000001'</message></child><child><message>assertNot 10^27 == 0</message><child><message>10^27 == 0 \u21aa 'false'</message><child><message>10^27</message></child><child><message>0</message></child></child></child><child><message>return rpowG(potDsr, require_uint256(t - potRho)) * potChi / 10^27</message><child><message>rpowG(potDsr, require_uint256(t - potRho)) * potChi / 10^27 \u21aa '0x33b2e3c9fd0803ce8000001'</message><child><message>rpowG(potDsr, require_uint256(t - potRho)) * potChi \u21aa '0xa70c3c40a64e6c51999090ea124ba3210803ce8000000'</message><child><message>rpowG(potDsr, require_uint256(t - potRho)) \u21aa '0x33b2e3c9fd0803ce8000000'</message></child><child><message>potChi \u21aa '0x33b2e3c9fd0803ce8000001'</message></child></child><child><message>10^27</message></child></child></child></child></child><child><message>recvBefore = daiBal[receiver]</message><child><message>Ghost read: daiBal['0x401'] \u21aa '0'</message></child></child><child><message>assets = SavingsDai.redeem@withrevert(e, bal, receiver, owner)</message><child><message>SavingsDai.redeem(shares='5', receiver='0x401', owner='0x402') \u21aa '...'</message><child><message>sender: '0x405'; receiver: 'SavingsDai'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '2^255'</message></child><child><message>Store at: sender.balance \u21aa '2^255'</message></child><child><message>Load from: receiver.balance \u21aa '2^255'</message></child><child><message>Store at: receiver.balance \u21aa '2^255'</message></child></child><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '1'</message></child><child><message>/* SavingsDai.sol: 355: */ pot.rho(): potRho summary @ maker_model.spec:64:34()</message><child><message>Ghost read: potRho \u21aa '2'</message></child></child><child><message>/* SavingsDai.sol: 355: */ pot.drip(): potDripCVL(e) summary @ maker_model.spec:66:48()</message><child><message>potDripCVL() \u21aa '0x33b2e3c9fd0803ce8000001'</message><child><message>Ghost read: potRho \u21aa '2'</message></child><child><message>if (e.block.timestamp < potRho)</message><child><message>e.block.timestamp < potRho \u21aa 'false'</message><child><message>e.block.timestamp \u21aa '3'</message></child><child><message>potRho \u21aa '2'</message></child></child><child><message>ELSE branch</message></child></child><child><message>r = rpowG(potDsr, require_uint256(e.block.timestamp - potRho))</message><child><message>Ghost read: potDsr \u21aa '0x33b2e3c9fd0803ce8000000'</message></child><child><message>Ghost read: potRho \u21aa '2'</message></child><child><message>Ghost read: rpowG('0x33b2e3c9fd0803ce8000000', '1') \u21aa '0x33b2e3c9fd0803ce8000000'</message></child></child><child><message>prod = mulOrRevert(r, potChi)</message><child><message>mulOrRevert(x='0x33b2e3c9fd0803ce8000000', y='0x33b2e3c9fd0803ce8000001') \u21aa '0xa70c3c40a64e6c51999090ea124ba3210803ce8000000'</message><child><message>Ghost read: potChi \u21aa '0x33b2e3c9fd0803ce8000001'</message></child><child><message>if (x * y > max_uint256)</message><child><message>x * y > max_uint256 \u21aa 'false'</message><child><message>x * y \u21aa '0xa70c3c40a64e6c51999090ea124ba3210803ce8000000'</message><child><message>x \u21aa '0x33b2e3c9fd0803ce8000000'</message></child><child><message>y \u21aa '0x33b2e3c9fd0803ce8000001'</message></child></child><child><message>max_uint256</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x * y)</message></child></child></child><child><message>tmp = require_uint256(prod / 10^27)</message><child><message>assertNot 10^27 == 0</message><child><message>10^27 == 0 \u21aa 'false'</message><child><message>10^27</message></child><child><message>0</message></child></child></child></child><child><message>chiDelta = subOrRevert(tmp, potChi)</message><child><message>subOrRevert(x='0x33b2e3c9fd0803ce8000001', y='0x33b2e3c9fd0803ce8000001') \u21aa '0'</message><child><message>Ghost read: potChi \u21aa '0x33b2e3c9fd0803ce8000001'</message></child><child><message>if (x < y)</message><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x - y)</message></child></child></child><child><message>potChi = tmp</message><child><message>Ghost assignment: potChi = '0x33b2e3c9fd0803ce8000001'</message></child></child><child><message>potRho = require_uint256(e.block.timestamp)</message><child><message>Ghost assignment: potRho = '3'</message></child></child><child><message>rad = mulOrRevert(potPieTotal, chiDelta)</message><child><message>mulOrRevert(x='5', y='0') \u21aa '0'</message><child><message>Ghost read: potPieTotal \u21aa '5'</message></child><child><message>if (x * y > max_uint256)</message><child><message>x * y > max_uint256 \u21aa 'false'</message><child><message>x * y \u21aa '0'</message><child><message>x \u21aa '5'</message></child><child><message>y \u21aa '0'</message></child></child><child><message>max_uint256</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x * y)</message></child></child></child><child><message>vatDai[potAddress()] = addOrRevert(vatDai[potAddress()], rad)</message><child><message>addOrRevert(x='0x1027e72f1f12813088000006', y='0') \u21aa '0x1027e72f1f12813088000006'</message><child><message>potAddress() \u21aa '0xa'</message><child><message>return currentContract.pot</message><child><message>currentContract.pot \u21aa '10'</message></child></child></child><child><message>Ghost read: vatDai['0xa'] \u21aa '0x1027e72f1f12813088000006'</message></child><child><message>if (x + y > max_uint256)</message><child><message>x + y > max_uint256 \u21aa 'false'</message><child><message>x + y \u21aa '0x1027e72f1f12813088000006'</message><child><message>x \u21aa '0x1027e72f1f12813088000006'</message></child><child><message>y \u21aa '0'</message></child></child><child><message>max_uint256</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x + y)</message></child></child><child><message>potAddress() \u21aa '0xa'</message><child><message>return currentContract.pot</message><child><message>currentContract.pot \u21aa '10'</message></child></child></child><child><message>Ghost assignment: vatDai['0xa'] = '0x1027e72f1f12813088000006'</message></child></child><child><message>return tmp</message><child><message>tmp \u21aa '0x33b2e3c9fd0803ce8000001'</message></child></child></child></child><child><message>Apply hook CALL(g, addr, value, argsOffset, argsLength, retOffset, retLength) returns rc</message><child><message>With parameters:</message><child><message>addr = 0xa</message></child><child><message>argsLength = 0x4</message></child><child><message>argsOffset = 0xa0</message></child><child><message>g = ?</message></child><child><message>pc = 0x2d81</message></child><child><message>rc = 0x1</message></child><child><message>retLength = 0x20</message></child><child><message>retOffset = 0xa0</message></child><child><message>selector = 0x9f678cca</message></child><child><message>value = 0x0</message></child></child><child><message>if (executingContract == currentContract && addr == currentContract.pot && selector == 0x7f8661a1)</message><child><message>executingContract == currentContract && addr == currentContract.pot && selector == 0x7f8661a1 \u21aa 'false'</message><child><message>executingContract == currentContract \u21aa 'true'</message><child><message>executingContract \u21aa 'SavingsDai'</message></child><child><message>currentContract \u21aa '9'</message></child></child><child><message>addr == currentContract.pot \u21aa 'true'</message></child><child><message>selector == 0x7f8661a1 \u21aa 'false'</message><child><message>selector \u21aa '2674363594'</message></child><child><message>0x7f8661a1</message></child></child></child><child><message>ELSE branch</message></child></child><child><message>if (executingContract == currentContract && addr == currentContract.daiJoin && selector == 0xef693bed)</message><child><message>executingContract == currentContract && addr == currentContract.daiJoin && selector == 0xef693bed \u21aa 'false'</message><child><message>executingContract == currentContract \u21aa 'true'</message><child><message>executingContract \u21aa 'SavingsDai'</message></child><child><message>currentContract \u21aa '9'</message></child></child><child><message>addr == currentContract.daiJoin \u21aa 'false'</message><child><message>addr \u21aa '10'</message></child><child><message>currentContract.daiJoin \u21aa '12'</message></child></child><child><message>selector == 0xef693bed \u21aa 'false'</message><child><message>selector \u21aa '2674363594'</message></child><child><message>0xef693bed</message></child></child></child><child><message>ELSE branch</message></child></child></child><child><message>chi  \u21aa  '0x33b2e3c9fd0803ce8000001'</message></child><child><message>assets  \u21aa  '5'</message></child><child><message>SavingsDai._burn(assets='5', shares='5', receiver='0x401', owner='0x402')</message><child><message>Apply hook load v := SavingsDai.balanceOf[KEY address a]</message><child><message>With parameters:</message><child><message>a = 0x402</message></child><child><message>v = 0x5</message></child></child><child><message>Ghost read: sumOfBalances \u21aa '5'</message></child></child><child><message>Load from SavingsDai.balanceOf['0x402'] \u21aa '5'</message></child><child><message>balance  \u21aa  '5'</message></child><child><message>Load from SavingsDai.allowance['0x402']['0x405'] \u21aa 'MAX_UINT256'</message></child><child><message>Apply hook store SavingsDai.balanceOf[KEY address a] := newV (old: oldV)</message><child><message>With parameters:</message><child><message>a = 0x402</message></child><child><message>newV = 0x0</message></child><child><message>oldV = 0x5</message></child></child><child><message>Ghost read: sumOfBalances \u21aa '5'</message></child><child><message>Ghost assignment: sumOfBalances = '0'</message></child></child><child><message>Store at SavingsDai.balanceOf['0x402'] \u21aa '0'</message></child><child><message>Load from SavingsDai.totalSupply \u21aa '5'</message></child><child><message>Store at SavingsDai.totalSupply \u21aa '0'</message></child><child><message>Load from SavingsDai.[raw storage address] '0xa' \u21aa '1'</message></child><child><message>/* SavingsDai.sol: 261: */ pot.exit(shares): potExitCVL(e,calledContract,wad) summary @ maker_model.spec:68:59()</message><child><message>potExitCVL(pot='0xa', wad='5')</message><child><message>usr = e.msg.sender</message></child><child><message>potPie[usr] = subOrRevert(potPie[usr], wad)</message><child><message>subOrRevert(x='5', y='5') \u21aa '0'</message><child><message>Ghost read: potPie['SavingsDai'] \u21aa '5'</message></child><child><message>if (x < y)</message><child><message>x < y \u21aa 'false'</message><child><message>x \u21aa '5'</message></child><child><message>y \u21aa '5'</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x - y)</message></child></child><child><message>Ghost assignment: potPie['SavingsDai'] = '0'</message></child></child><child><message>potPieTotal = subOrRevert(potPieTotal, wad)</message><child><message>subOrRevert(x='5', y='5') \u21aa '0'</message><child><message>Ghost read: potPieTotal \u21aa '5'</message></child><child><message>if (x < y)</message><child><message>x < y \u21aa 'false'</message><child><message>x \u21aa '5'</message></child><child><message>y \u21aa '5'</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x - y)</message></child></child><child><message>Ghost assignment: potPieTotal = '0'</message></child></child><child><message>vatMoveCVL(pot, pot, usr, mulOrRevert(potChi, wad))</message><child><message>vatMoveCVL(caller='0xa', src='0xa', dst='SavingsDai', rad='0x1027e72f1f12813088000005')</message><child><message>mulOrRevert(x='0x33b2e3c9fd0803ce8000001', y='5') \u21aa '0x1027e72f1f12813088000005'</message><child><message>Ghost read: potChi \u21aa '0x33b2e3c9fd0803ce8000001'</message></child><child><message>if (x * y > max_uint256)</message><child><message>x * y > max_uint256 \u21aa 'false'</message><child><message>x * y \u21aa '0x1027e72f1f12813088000005'</message><child><message>x \u21aa '0x33b2e3c9fd0803ce8000001'</message></child><child><message>y \u21aa '5'</message></child></child><child><message>max_uint256</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x * y)</message></child></child><child><message>Ghost read: vatCan['0xa']['0xa'] \u21aa 'false'</message></child><child><message>if (!((src == caller || vatCan[src][caller])))</message><child><message>!((src == caller || vatCan[src][caller])) \u21aa 'false'</message><child><message>src == caller || vatCan[src][caller] \u21aa 'true'</message><child><message>src == caller \u21aa 'true'</message><child><message>src \u21aa '0xa'</message></child><child><message>caller \u21aa '0xa'</message></child></child><child><message>vatCan[src][caller] \u21aa 'false'</message></child></child></child><child><message>ELSE branch</message></child></child><child><message>newSrc = subOrRevert(vatDai[src], rad)</message><child><message>subOrRevert(x='0x1027e72f1f12813088000006', y='0x1027e72f1f12813088000005') \u21aa '1'</message><child><message>Ghost read: vatDai['0xa'] \u21aa '0x1027e72f1f12813088000006'</message></child><child><message>if (x < y)</message><child><message>x < y \u21aa 'false'</message><child><message>x \u21aa '0x1027e72f1f12813088000006'</message></child><child><message>y \u21aa '0x1027e72f1f12813088000005'</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x - y)</message></child></child></child><child><message>vatDai[src] = newSrc</message><child><message>Ghost assignment: vatDai['0xa'] = '1'</message></child></child><child><message>newDst = addOrRevert(vatDai[dst], rad)</message><child><message>addOrRevert(x='0', y='0x1027e72f1f12813088000005') \u21aa '0x1027e72f1f12813088000005'</message><child><message>Ghost read: vatDai['SavingsDai'] \u21aa '0'</message></child><child><message>if (x + y > max_uint256)</message><child><message>x + y > max_uint256 \u21aa 'false'</message><child><message>x + y \u21aa '0x1027e72f1f12813088000005'</message><child><message>x \u21aa '0'</message></child><child><message>y \u21aa '0x1027e72f1f12813088000005'</message></child></child><child><message>max_uint256</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x + y)</message></child></child></child><child><message>vatDai[dst] = newDst</message><child><message>Ghost assignment: vatDai['SavingsDai'] = '0x1027e72f1f12813088000005'</message></child></child></child></child></child></child><child><message>Apply hook CALL(g, addr, value, argsOffset, argsLength, retOffset, retLength) returns rc</message><child><message>With parameters:</message><child><message>addr = 0xa</message></child><child><message>argsLength = 0x24</message></child><child><message>argsOffset = 0xc0</message></child><child><message>g = ?</message></child><child><message>pc = 0x41f5</message></child><child><message>rc = 0x1</message></child><child><message>retLength = 0x0</message></child><child><message>retOffset = 0xc0</message></child><child><message>selector = 0x7f8661a1</message></child><child><message>value = 0x0</message></child></child><child><message>if (executingContract == currentContract && addr == currentContract.pot && selector == 0x7f8661a1)</message><child><message>executingContract == currentContract && addr == currentContract.pot && selector == 0x7f8661a1 \u21aa 'true'</message><child><message>executingContract == currentContract \u21aa 'true'</message><child><message>executingContract \u21aa 'SavingsDai'</message></child><child><message>currentContract \u21aa '9'</message></child></child><child><message>addr == currentContract.pot \u21aa 'true'</message></child><child><message>selector == 0x7f8661a1 \u21aa 'true'</message><child><message>selector \u21aa '2139513249'</message></child><child><message>0x7f8661a1</message></child></child></child><child><message>THEN branch</message><child><message>Ghost read: potExitCalls \u21aa '-3'</message></child><child><message>Ghost assignment: potExitCalls = '-2'</message></child><child><message>Ghost read: ownerG \u21aa '0x406'</message></child><child><message>Load from SavingsDai.balanceOf['0x406'] \u21aa '14'</message></child><child><message>Ghost assignment: balAtPotExit = '14'</message></child><child><message>Load from SavingsDai.totalSupply \u21aa '0'</message></child><child><message>Ghost assignment: supplyAtPotExit = '0'</message></child><child><message>Ghost read: ownerG \u21aa '0x406'</message></child><child><message>Ghost read: spenderG \u21aa '0x407'</message></child><child><message>Load from SavingsDai.allowance['0x406']['0x407'] \u21aa '13'</message></child><child><message>Ghost assignment: allowAtPotExit = '13'</message></child><child><message>Ghost read: ownerG \u21aa '0x406'</message></child><child><message>SavingsDai.maxRedeem(owner='0x406') \u21aa '14'</message><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '1'</message></child><child><message>Load from SavingsDai.balanceOf['0x406'] \u21aa '14'</message></child><child><message>Return</message></child></child><child><message>Ghost assignment: maxRedeemAtPotExit = '14'</message></child></child></child><child><message>if (executingContract == currentContract && addr == currentContract.daiJoin && selector == 0xef693bed)</message><child><message>executingContract == currentContract && addr == currentContract.daiJoin && selector == 0xef693bed \u21aa 'false'</message><child><message>executingContract == currentContract \u21aa 'true'</message><child><message>executingContract \u21aa 'SavingsDai'</message></child><child><message>currentContract \u21aa '9'</message></child></child><child><message>addr == currentContract.daiJoin \u21aa 'false'</message><child><message>addr \u21aa '10'</message></child><child><message>currentContract.daiJoin \u21aa '12'</message></child></child><child><message>selector == 0xef693bed \u21aa 'false'</message><child><message>selector \u21aa '2139513249'</message></child><child><message>0xef693bed</message></child></child></child><child><message>ELSE branch</message></child></child></child><child><message>Load from SavingsDai.[raw storage address] '0xc' \u21aa '1'</message></child><child><message>/* SavingsDai.sol: 262: */ daiJoin.exit(receiver, assets): daiJoinExitCVL(e.msg.sender,calledContract,usr,wad) summary @ maker_model.spec:77:72()</message><child><message>daiJoinExitCVL(caller='SavingsDai', daiJoin='0xc', usr='0x401', wad='5')</message><child><message>Ghost read: daiJoinLive \u21aa 'false'</message></child><child><message>if (!(daiJoinLive))</message><child><message>!(daiJoinLive) \u21aa 'true'</message><child><message>daiJoinLive \u21aa 'false'</message></child></child><child><message>THEN branch</message><child><message>revert(\"DaiJoin/not-live\")</message><child><message>Why did this call revert?</message><child><message>See \\\"if (owner != msg.sender) {...}\\\" @ src/SavingsDai.sol: line 245</message><child><message>!(safe_math_narrow_bv256:bif(owner)==safe_math_narrow_bv256:bif(e.msg.sender))</message></child></child></child></child></child></child></child></child><child><message>Apply hook CALL(g, addr, value, argsOffset, argsLength, retOffset, retLength) returns rc</message><child><message>With parameters:</message><child><message>addr = 0xc</message></child><child><message>argsLength = 0x44</message></child><child><message>argsOffset = 0xc0</message></child><child><message>g = ?</message></child><child><message>pc = 0x4282</message></child><child><message>rc = 0x0</message></child><child><message>retLength = 0x0</message></child><child><message>retOffset = 0xc0</message></child><child><message>selector = 0xef693bed</message></child><child><message>value = 0x0</message></child></child><child><message>if (executingContract == currentContract && addr == currentContract.pot && selector == 0x7f8661a1)</message><child><message>executingContract == currentContract && addr == currentContract.pot && selector == 0x7f8661a1 \u21aa 'false'</message><child><message>executingContract == currentContract \u21aa 'true'</message><child><message>executingContract \u21aa 'SavingsDai'</message></child><child><message>currentContract \u21aa '9'</message></child></child><child><message>addr == currentContract.pot \u21aa 'false'</message><child><message>addr \u21aa '12'</message></child><child><message>currentContract.pot \u21aa '10'</message></child></child><child><message>selector == 0x7f8661a1 \u21aa 'false'</message><child><message>selector \u21aa '4016651245'</message></child><child><message>0x7f8661a1</message></child></child></child><child><message>ELSE branch</message></child></child><child><message>if (executingContract == currentContract && addr == currentContract.daiJoin && selector == 0xef693bed)</message><child><message>executingContract == currentContract && addr == currentContract.daiJoin && selector == 0xef693bed \u21aa 'true'</message><child><message>executingContract == currentContract \u21aa 'true'</message><child><message>executingContract \u21aa 'SavingsDai'</message></child><child><message>currentContract \u21aa '9'</message></child></child><child><message>addr == currentContract.daiJoin \u21aa 'true'</message></child><child><message>selector == 0xef693bed \u21aa 'true'</message><child><message>selector \u21aa '4016651245'</message></child><child><message>0xef693bed</message></child></child></child><child><message>THEN branch</message><child><message>Ghost read: joinExitCalls \u21aa '-7'</message></child><child><message>Ghost assignment: joinExitCalls = '-6'</message></child><child><message>Ghost read: ownerG \u21aa '0x406'</message></child><child><message>Load from SavingsDai.balanceOf['0x406'] \u21aa '14'</message></child><child><message>Ghost assignment: balAtJoinExit = '14'</message></child><child><message>Load from SavingsDai.totalSupply \u21aa '0'</message></child><child><message>Ghost assignment: supplyAtJoinExit = '0'</message></child><child><message>Ghost read: ownerG \u21aa '0x406'</message></child><child><message>Ghost read: spenderG \u21aa '0x407'</message></child><child><message>Load from SavingsDai.allowance['0x406']['0x407'] \u21aa '13'</message></child><child><message>Ghost assignment: allowAtJoinExit = '13'</message></child><child><message>Ghost read: ownerG \u21aa '0x406'</message></child><child><message>SavingsDai.maxRedeem(owner='0x406') \u21aa '14'</message><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '1'</message></child><child><message>Load from SavingsDai.balanceOf['0x406'] \u21aa '14'</message></child><child><message>Return</message></child></child><child><message>Ghost assignment: maxRedeemAtJoinExit = '14'</message></child><child><message>Ghost read: potPie['9'] \u21aa '0'</message></child><child><message>Ghost assignment: pieAtJoinExit = '0'</message></child></child></child></child><child><message>Why did this call revert?</message><child><message>See \\\"if (owner != msg.sender) {...}\\\" @ src/SavingsDai.sol: line 245</message><child><message>!(safe_math_narrow_bv256:bif(owner)==safe_math_narrow_bv256:bif(e.msg.sender))</message></child></child></child></child><child><message>Revert</message></child></child></child><child><message>reverted = lastReverted</message></child><child><message>assert !(reverted)</message><child><message>!(reverted) \u21aa 'false'</message><child><message>reverted \u21aa 'true'</message></child></child></child></counterexample>"
+  },
+  {
+   "rule": "withdrawMaxSurvivesShutdown",
+   "method": null,
+   "output_file": "rule_output_8.json",
+   "counterexample": "<counterexample><assert>withdraw(maxWithdraw(owner)) must succee...</assert><source>certora/specs/erc-4626-withdraw-and-redeem.spec:246</source><message>withdrawMaxSurvivesShutdown()</message><child><message>rule parameters setup</message></child><child><message>Immutable link SavingsDai:dai=DummyERC20Impl, SavingsDai</message></child><child><message>requireExitLivenessFacts(e, owner, receiver)</message><child><message>requireExitLivenessFacts(owner='0x4300', receiver='0x8200')</message><child><message>require currentContract.pot != currentContract.daiJoin && currentContract.pot != currentContract.dai && currentContract.pot != currentContract.vat && currentContract.daiJoin != currentContract.dai && currentContract.daiJoin != currentContract.vat && currentContract.dai != currentContract.vat && currentContract.pot != currentContract && currentContract.daiJoin != currentContract && currentContract.dai != currentContract && currentContract.vat != currentContract && currentContract.pot != 0 && currentContract.daiJoin != 0 && currentContract.dai != 0 && currentContract.vat != 0</message></child><child><message>requireInvariant totalSupplyIsSumOfBalances()</message></child><child><message>requireInvariant totalSupplyEqualsVaultPie()</message></child><child><message>requireInvariant vaultVatAuthorisationsPersist()</message></child><child><message>require e.msg.value == 0</message></child><child><message>require to_mathint(e.block.timestamp) >= to_mathint(potRho)</message><child><message>Ghost read: potRho \u21aa '4'</message></child><child><message>to_mathint(e.block.timestamp) >= to_mathint(potRho) \u21aa 'true'</message><child><message>to_mathint(e.block.timestamp) \u21aa '8'</message></child><child><message>to_mathint(potRho) \u21aa '4'</message></child></child></child><child><message>require to_mathint(potChi) >= 10^27</message><child><message>Ghost read: potChi \u21aa '0x800000001363156bbee3016d70000000'</message></child></child><child><message>require to_mathint(potPieTotal) >= to_mathint(potPie[currentContract])</message><child><message>Ghost read: potPieTotal \u21aa '2'</message></child><child><message>Ghost read: potPie['0x8000000000000000000000000000000000000079'] \u21aa '2'</message></child><child><message>to_mathint(potPieTotal) >= to_mathint(potPie[currentContract]) \u21aa 'true'</message><child><message>to_mathint(potPieTotal) \u21aa '2'</message></child><child><message>to_mathint(potPie[currentContract]) \u21aa '2'</message></child></child></child><child><message>require to_mathint(vatDai[currentContract.pot]) >= potPieTotal * potChi</message><child><message>Ghost read: ... \u21aa '0xdd62ed3e80000000000000000000000000000000000000000000000000000000'</message></child><child><message>Ghost read: potPieTotal \u21aa '2'</message></child><child><message>Ghost read: potChi \u21aa '0x800000001363156bbee3016d70000000'</message></child><child><message>to_mathint(vatDai[currentContract.pot]) >= potPieTotal * potChi \u21aa 'true'</message><child><message>to_mathint(vatDai[currentContract.pot]) \u21aa '0xdd62ed3e80000000000000000000000000000000000000000000000000000000'</message></child><child><message>potPieTotal * potChi \u21aa '0x10000000026c62ad77dc602dae0000000'</message><child><message>potPieTotal \u21aa '2'</message></child><child><message>potChi \u21aa '0x800000001363156bbee3016d70000000'</message></child></child></child></child><child><message>require vatDai[currentContract.pot] + vatDai[currentContract] + vatDai[currentContract.daiJoin] <= max_uint256</message><child><message>Ghost read: ... \u21aa '0xdd62ed3e80000000000000000000000000000000000000000000000000000000'</message></child><child><message>Ghost read: vatDai['0x8000000000000000000000000000000000000079'] \u21aa '0x114e8960bfffffffffffffffffffffffffffffffffffffffffffffffffffffff'</message></child><child><message>Ghost read: ... \u21aa '0x690a015e1914411bc01cfbc04cfe4c2ee98898d5d'</message></child></child><child><message>require daiSupply * 10^27 <= to_mathint(vatDai[currentContract.daiJoin])</message><child><message>Ghost read: daiSupply \u21aa '12'</message></child><child><message>Ghost read: ... \u21aa '0x690a015e1914411bc01cfbc04cfe4c2ee98898d5d'</message></child><child><message>daiSupply * 10^27 <= to_mathint(vatDai[currentContract.daiJoin]) \u21aa 'true'</message><child><message>daiSupply * 10^27 \u21aa '0x26c62ad77dc602dae0000000'</message><child><message>daiSupply \u21aa '12'</message></child><child><message>10^27</message></child></child><child><message>to_mathint(vatDai[currentContract.daiJoin]) \u21aa '0x690a015e1914411bc01cfbc04cfe4c2ee98898d5d'</message></child></child></child><child><message>require daiBal[receiver] <= daiSupply</message><child><message>Ghost read: daiBal['0x8200'] \u21aa '6'</message></child><child><message>Ghost read: daiSupply \u21aa '12'</message></child><child><message>daiBal[receiver] <= daiSupply \u21aa 'true'</message><child><message>daiBal[receiver] \u21aa '6'</message></child><child><message>daiSupply \u21aa '12'</message></child></child></child></child></child><child><message>require potDsr == require_uint256(10^27)</message><child><message>Ghost read: potDsr \u21aa '0x33b2e3c9fd0803ce8000000'</message></child></child><child><message>require !(daiJoinLive)</message><child><message>Ghost read: daiJoinLive \u21aa 'false'</message></child></child><child><message>requireRpowOfOneIsOne(e)</message><child><message>requireRpowOfOneIsOne()</message><child><message>Ghost read: potRho \u21aa '4'</message></child><child><message>if (to_mathint(e.block.timestamp) > to_mathint(potRho))</message><child><message>to_mathint(e.block.timestamp) > to_mathint(potRho) \u21aa 'true'</message><child><message>to_mathint(e.block.timestamp) \u21aa '8'</message></child><child><message>to_mathint(potRho) \u21aa '4'</message></child></child><child><message>THEN branch</message><child><message>require to_mathint(rpowG(require_uint256(10^27), require_uint256(e.block.timestamp - potRho))) == 10^27</message><child><message>Ghost read: potRho \u21aa '4'</message></child><child><message>Ghost read: rpowG('0x33b2e3c9fd0803ce8000000', '4') \u21aa '0x33b2e3c9fd0803ce8000000'</message></child></child></child></child></child></child><child><message>require to_mathint(potChi) * 10^27 <= max_uint256</message><child><message>Ghost read: potChi \u21aa '0x800000001363156bbee3016d70000000'</message></child></child><child><message>bal = SavingsDai.balanceOf(owner)</message><child><message>SavingsDai.balanceOf('0x4300') \u21aa '1'</message><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '2^255'</message></child><child><message>Apply hook load v := SavingsDai.balanceOf[KEY address a]</message><child><message>With parameters:</message><child><message>a = 0x4300</message></child><child><message>v = 0x1</message></child></child><child><message>Ghost read: sumOfBalances \u21aa '2'</message></child><child><message>sumOfBalances >= to_mathint(v) \u21aa 'true'</message><child><message>sumOfBalances \u21aa '2'</message></child><child><message>to_mathint(v) \u21aa '1'</message></child></child></child><child><message>Load from SavingsDai.balanceOf['0x4300'] \u21aa '1'</message></child><child><message>Return</message></child></child></child><child><message>require e.msg.sender == owner || SavingsDai.allowance(owner, e.msg.sender) >= bal</message><child><message>SavingsDai.allowance('0x4300', '0x6280') \u21aa '2'</message><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '2^255'</message></child><child><message>Load from SavingsDai.allowance['0x4300']['0x6280'] \u21aa '2'</message></child><child><message>Return</message></child></child><child><message>SavingsDai.allowance(owner, e.msg.sender) >= bal \u21aa 'true'</message><child><message>SavingsDai.allowance(owner, e.msg.sender) \u21aa '2'</message></child><child><message>bal \u21aa '1'</message></child></child></child><child><message>chiNow = effectiveChiCVL(e.block.timestamp)</message><child><message>effectiveChiCVL(t='8') \u21aa '0x800000001363156bbee3016d70000000'</message><child><message>Ghost read: potRho \u21aa '4'</message></child><child><message>if (t <= potRho)</message><child><message>t <= potRho \u21aa 'false'</message><child><message>t \u21aa '8'</message></child><child><message>potRho \u21aa '4'</message></child></child><child><message>ELSE branch</message></child></child><child><message>Ghost read: potDsr \u21aa '0x33b2e3c9fd0803ce8000000'</message></child><child><message>Ghost read: potRho \u21aa '4'</message></child><child><message>Ghost read: rpowG('0x33b2e3c9fd0803ce8000000', '4') \u21aa '0x33b2e3c9fd0803ce8000000'</message></child><child><message>Ghost read: potChi \u21aa '0x800000001363156bbee3016d70000000'</message></child><child><message>assertNot 10^27 == 0</message><child><message>10^27 == 0 \u21aa 'false'</message><child><message>10^27</message></child><child><message>0</message></child></child></child><child><message>return rpowG(potDsr, require_uint256(t - potRho)) * potChi / 10^27</message><child><message>rpowG(potDsr, require_uint256(t - potRho)) * potChi / 10^27 \u21aa '0x800000001363156bbee3016d70000000'</message><child><message>rpowG(potDsr, require_uint256(t - potRho)) * potChi \u21aa '0x19d971e5026e4b50c3e5d689e9996364463c6f16d80000000000000'</message><child><message>rpowG(potDsr, require_uint256(t - potRho)) \u21aa '0x33b2e3c9fd0803ce8000000'</message></child><child><message>potChi \u21aa '0x800000001363156bbee3016d70000000'</message></child></child><child><message>10^27</message></child></child></child></child></child><child><message>recvBefore = daiBal[receiver]</message><child><message>Ghost read: daiBal['0x8200'] \u21aa '6'</message></child></child><child><message>maxW = SavingsDai.maxWithdraw(e, owner)</message><child><message>SavingsDai.maxWithdraw(owner='0x4300') \u21aa '0x279d346dea'</message><child><message>sender: '0x6280'; receiver: 'SavingsDai'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '2^255'</message></child><child><message>Store at: sender.balance \u21aa '2^255'</message></child><child><message>Load from: receiver.balance \u21aa '2^255'</message></child><child><message>Store at: receiver.balance \u21aa '2^255'</message></child></child><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '2^255'</message></child><child><message>Apply hook load v := SavingsDai.balanceOf[KEY address a]</message><child><message>With parameters:</message><child><message>a = 0x4300</message></child><child><message>v = 0x1</message></child></child><child><message>Ghost read: sumOfBalances \u21aa '2'</message></child></child><child><message>Load from SavingsDai.balanceOf['0x4300'] \u21aa '1'</message></child><child><message>SavingsDai.convertToAssets(shares='1') \u21aa '0x279d346dea'</message><child><message>/* SavingsDai.sol: 285: */ pot.rho(): potRho summary @ maker_model.spec:64:34()</message><child><message>Ghost read: potRho \u21aa '4'</message></child></child><child><message>rho  \u21aa  '4'</message></child><child><message>/* SavingsDai.sol: 286: */ pot.chi(): potChi summary @ maker_model.spec:63:34()</message><child><message>Ghost read: potChi \u21aa '0x800000001363156bbee3016d70000000'</message></child></child><child><message>/* SavingsDai.sol: 286: */ pot.dsr(): potDsr summary @ maker_model.spec:65:34()</message><child><message>Ghost read: potDsr \u21aa '0x33b2e3c9fd0803ce8000000'</message></child></child><child><message>_rpow: rpowG(x, n) summary @ maker_model.spec:59:83() \u21aa '0x33b2e3c9fd0803ce8000000'</message><child><message>Ghost read: ... \u21aa '0x33b2e3c9fd0803ce8000000'</message></child></child><child><message>chi  \u21aa  '0x800000001363156bbee3016d70000000'</message></child></child><child><message>Return</message></child></child></child><child><message>SavingsDai.withdraw@withrevert(e, maxW, receiver, owner)</message><child><message>SavingsDai.withdraw(assets='0x279d346dea', receiver='0x8200', owner='0x4300') \u21aa '...'</message><child><message>sender: '0x6280'; receiver: 'SavingsDai'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '2^255'</message></child><child><message>Store at: sender.balance \u21aa '2^255'</message></child><child><message>Load from: receiver.balance \u21aa '2^255'</message></child><child><message>Store at: receiver.balance \u21aa '2^255'</message></child></child><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '2^255'</message></child><child><message>/* SavingsDai.sol: 341: */ pot.rho(): potRho summary @ maker_model.spec:64:34()</message><child><message>Ghost read: potRho \u21aa '4'</message></child></child><child><message>/* SavingsDai.sol: 341: */ pot.drip(): potDripCVL(e) summary @ maker_model.spec:66:48()</message><child><message>potDripCVL() \u21aa '0x800000001363156bbee3016d70000000'</message><child><message>Ghost read: potRho \u21aa '4'</message></child><child><message>if (e.block.timestamp < potRho)</message><child><message>e.block.timestamp < potRho \u21aa 'false'</message><child><message>e.block.timestamp \u21aa '8'</message></child><child><message>potRho \u21aa '4'</message></child></child><child><message>ELSE branch</message></child></child><child><message>r = rpowG(potDsr, require_uint256(e.block.timestamp - potRho))</message><child><message>Ghost read: potDsr \u21aa '0x33b2e3c9fd0803ce8000000'</message></child><child><message>Ghost read: potRho \u21aa '4'</message></child><child><message>Ghost read: rpowG('0x33b2e3c9fd0803ce8000000', '4') \u21aa '0x33b2e3c9fd0803ce8000000'</message></child></child><child><message>prod = mulOrRevert(r, potChi)</message><child><message>mulOrRevert(x='0x33b2e3c9fd0803ce8000000', y='0x800000001363156bbee3016d70000000') \u21aa '0x19d971e5026e4b50c3e5d689e9996364463c6f16d80000000000000'</message><child><message>Ghost read: potChi \u21aa '0x800000001363156bbee3016d70000000'</message></child><child><message>if (x * y > max_uint256)</message><child><message>x * y > max_uint256 \u21aa 'false'</message><child><message>x * y \u21aa '0x19d971e5026e4b50c3e5d689e9996364463c6f16d80000000000000'</message><child><message>x \u21aa '0x33b2e3c9fd0803ce8000000'</message></child><child><message>y \u21aa '0x800000001363156bbee3016d70000000'</message></child></child><child><message>max_uint256</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x * y)</message></child></child></child><child><message>tmp = require_uint256(prod / 10^27)</message><child><message>assertNot 10^27 == 0</message><child><message>10^27 == 0 \u21aa 'false'</message><child><message>10^27</message></child><child><message>0</message></child></child></child></child><child><message>chiDelta = subOrRevert(tmp, potChi)</message><child><message>subOrRevert(x='0x800000001363156bbee3016d70000000', y='0x800000001363156bbee3016d70000000') \u21aa '0'</message><child><message>Ghost read: potChi \u21aa '0x800000001363156bbee3016d70000000'</message></child><child><message>if (x < y)</message><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x - y)</message></child></child></child><child><message>potChi = tmp</message><child><message>Ghost assignment: potChi = '0x800000001363156bbee3016d70000000'</message></child></child><child><message>potRho = require_uint256(e.block.timestamp)</message><child><message>Ghost assignment: potRho = '8'</message></child></child><child><message>rad = mulOrRevert(potPieTotal, chiDelta)</message><child><message>mulOrRevert(x='2', y='0') \u21aa '0'</message><child><message>Ghost read: potPieTotal \u21aa '2'</message></child><child><message>if (x * y > max_uint256)</message><child><message>x * y > max_uint256 \u21aa 'false'</message><child><message>x * y \u21aa '0'</message><child><message>x \u21aa '2'</message></child><child><message>y \u21aa '0'</message></child></child><child><message>max_uint256</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x * y)</message></child></child></child><child><message>vatDai[potAddress()] = addOrRevert(vatDai[potAddress()], rad)</message><child><message>addOrRevert(x='0xdd62ed3e80000000000000000000000000000000000000000000000000000000', y='0') \u21aa '0xdd62ed3e80000000000000000000000000000000000000000000000000000000'</message><child><message>potAddress() \u21aa 'VatHopeMock'</message><child><message>return currentContract.pot</message><child><message>currentContract.pot \u21aa '0xc00000000000000000000000000000000000003c'</message></child></child></child><child><message>Ghost read: vatDai['VatHopeMock'] \u21aa '0xdd62ed3e80000000000000000000000000000000000000000000000000000000'</message></child><child><message>if (x + y > max_uint256)</message><child><message>x + y > max_uint256 \u21aa 'false'</message><child><message>x + y \u21aa '0xdd62ed3e80000000000000000000000000000000000000000000000000000000'</message><child><message>x \u21aa '0xdd62ed3e80000000000000000000000000000000000000000000000000000000'</message></child><child><message>y \u21aa '0'</message></child></child><child><message>max_uint256</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x + y)</message></child></child><child><message>potAddress() \u21aa 'VatHopeMock'</message><child><message>return currentContract.pot</message><child><message>currentContract.pot \u21aa '0xc00000000000000000000000000000000000003c'</message></child></child></child><child><message>Ghost assignment: vatDai['VatHopeMock'] = '0xdd62ed3e80000000000000000000000000000000000000000000000000000000'</message></child></child><child><message>return tmp</message><child><message>tmp \u21aa '0x800000001363156bbee3016d70000000'</message></child></child></child></child><child><message>Apply hook CALL(g, addr, value, argsOffset, argsLength, retOffset, retLength) returns rc</message><child><message>With parameters:</message><child><message>addr = 0xc00000000000000000000000000000000000003c</message></child><child><message>argsLength = 0x4</message></child><child><message>argsOffset = 0xa0</message></child><child><message>g = ?</message></child><child><message>pc = 0x2b44</message></child><child><message>rc = 0x1</message></child><child><message>retLength = 0x20</message></child><child><message>retOffset = 0xa0</message></child><child><message>selector = 0x9f678cca</message></child><child><message>value = 0x0</message></child></child><child><message>if (executingContract == currentContract && addr == currentContract.pot && selector == 0x7f8661a1)</message><child><message>executingContract == currentContract && addr == currentContract.pot && selector == 0x7f8661a1 \u21aa 'false'</message><child><message>executingContract == currentContract \u21aa 'true'</message><child><message>executingContract \u21aa 'SavingsDai'</message></child><child><message>currentContract \u21aa '0x8000000000000000000000000000000000000079'</message></child></child><child><message>addr == currentContract.pot \u21aa 'true'</message></child><child><message>selector == 0x7f8661a1 \u21aa 'false'</message><child><message>selector \u21aa '2674363594'</message></child><child><message>0x7f8661a1</message></child></child></child><child><message>ELSE branch</message></child></child><child><message>if (executingContract == currentContract && addr == currentContract.daiJoin && selector == 0xef693bed)</message><child><message>executingContract == currentContract && addr == currentContract.daiJoin && selector == 0xef693bed \u21aa 'false'</message><child><message>executingContract == currentContract \u21aa 'true'</message><child><message>executingContract \u21aa 'SavingsDai'</message></child><child><message>currentContract \u21aa '0x8000000000000000000000000000000000000079'</message></child></child><child><message>addr == currentContract.daiJoin \u21aa 'false'</message><child><message>addr \u21aa '0xc00000000000000000000000000000000000003c'</message></child><child><message>currentContract.daiJoin \u21aa '0x200000000000000000000000000000000000005b'</message></child></child><child><message>selector == 0xef693bed \u21aa 'false'</message><child><message>selector \u21aa '2674363594'</message></child><child><message>0xef693bed</message></child></child></child><child><message>ELSE branch</message></child></child></child><child><message>chi  \u21aa  '0x800000001363156bbee3016d70000000'</message></child><child><message>SavingsDai._divup(x='0x8000000011def1bc99d6467410000000', y='0x800000001363156bbee3016d70000000') \u21aa '1'</message></child><child><message>shares  \u21aa  '1'</message></child><child><message>SavingsDai._burn(assets='0x279d346dea', shares='1', receiver='0x8200', owner='0x4300')</message><child><message>Apply hook load v := SavingsDai.balanceOf[KEY address a]</message><child><message>With parameters:</message><child><message>a = 0x4300</message></child><child><message>v = 0x1</message></child></child><child><message>Ghost read: sumOfBalances \u21aa '2'</message></child></child><child><message>Load from SavingsDai.balanceOf['0x4300'] \u21aa '1'</message></child><child><message>balance  \u21aa  '1'</message></child><child><message>Load from SavingsDai.allowance['0x4300']['0x6280'] \u21aa '2'</message></child><child><message>Store at SavingsDai.allowance['0x4300']['0x6280'] \u21aa '1'</message></child><child><message>Apply hook store SavingsDai.balanceOf[KEY address a] := newV (old: oldV)</message><child><message>With parameters:</message><child><message>a = 0x4300</message></child><child><message>newV = 0x0</message></child><child><message>oldV = 0x1</message></child></child><child><message>Ghost read: sumOfBalances \u21aa '2'</message></child><child><message>Ghost assignment: sumOfBalances = '1'</message></child></child><child><message>Store at SavingsDai.balanceOf['0x4300'] \u21aa '0'</message></child><child><message>Load from SavingsDai.totalSupply \u21aa '2'</message></child><child><message>Store at SavingsDai.totalSupply \u21aa '1'</message></child><child><message>Load from SavingsDai.[raw storage address] 'VatHopeMock' \u21aa '2^255'</message></child><child><message>/* SavingsDai.sol: 261: */ pot.exit(shares): potExitCVL(e,calledContract,wad) summary @ maker_model.spec:68:59()</message><child><message>potExitCVL(pot='VatHopeMock', wad='1')</message><child><message>usr = e.msg.sender</message></child><child><message>potPie[usr] = subOrRevert(potPie[usr], wad)</message><child><message>subOrRevert(x='2', y='1') \u21aa '1'</message><child><message>Ghost read: potPie['SavingsDai'] \u21aa '2'</message></child><child><message>if (x < y)</message><child><message>x < y \u21aa 'false'</message><child><message>x \u21aa '2'</message></child><child><message>y \u21aa '1'</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x - y)</message></child></child><child><message>Ghost assignment: potPie['SavingsDai'] = '1'</message></child></child><child><message>potPieTotal = subOrRevert(potPieTotal, wad)</message><child><message>subOrRevert(x='2', y='1') \u21aa '1'</message><child><message>Ghost read: potPieTotal \u21aa '2'</message></child><child><message>if (x < y)</message><child><message>x < y \u21aa 'false'</message><child><message>x \u21aa '2'</message></child><child><message>y \u21aa '1'</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x - y)</message></child></child><child><message>Ghost assignment: potPieTotal = '1'</message></child></child><child><message>vatMoveCVL(pot, pot, usr, mulOrRevert(potChi, wad))</message><child><message>vatMoveCVL(caller='VatHopeMock', src='VatHopeMock', dst='SavingsDai', rad='0x800000001363156bbee3016d70000000')</message><child><message>mulOrRevert(x='0x800000001363156bbee3016d70000000', y='1') \u21aa '0x800000001363156bbee3016d70000000'</message><child><message>Ghost read: potChi \u21aa '0x800000001363156bbee3016d70000000'</message></child><child><message>if (x * y > max_uint256)</message><child><message>x * y > max_uint256 \u21aa 'false'</message><child><message>x * y \u21aa '0x800000001363156bbee3016d70000000'</message><child><message>x \u21aa '0x800000001363156bbee3016d70000000'</message></child><child><message>y \u21aa '1'</message></child></child><child><message>max_uint256</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x * y)</message></child></child><child><message>Ghost read: vatCan['VatHopeMock']['VatHopeMock'] \u21aa 'false'</message></child><child><message>if (!((src == caller || vatCan[src][caller])))</message><child><message>!((src == caller || vatCan[src][caller])) \u21aa 'false'</message><child><message>src == caller || vatCan[src][caller] \u21aa 'true'</message><child><message>src == caller \u21aa 'true'</message><child><message>src \u21aa 'VatHopeMock'</message></child><child><message>caller \u21aa 'VatHopeMock'</message></child></child><child><message>vatCan[src][caller] \u21aa 'false'</message></child></child></child><child><message>ELSE branch</message></child></child><child><message>newSrc = subOrRevert(vatDai[src], rad)</message><child><message>subOrRevert(x='0xdd62ed3e80000000000000000000000000000000000000000000000000000000', y='0x800000001363156bbee3016d70000000') \u21aa '0xdd62ed3e7fffffffffffffffffffffff7fffffffec9cea94411cfe9290000000'</message><child><message>Ghost read: vatDai['VatHopeMock'] \u21aa '0xdd62ed3e80000000000000000000000000000000000000000000000000000000'</message></child><child><message>if (x < y)</message><child><message>x < y \u21aa 'false'</message><child><message>x \u21aa '0xdd62ed3e80000000000000000000000000000000000000000000000000000000'</message></child><child><message>y \u21aa '0x800000001363156bbee3016d70000000'</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x - y)</message></child></child></child><child><message>vatDai[src] = newSrc</message><child><message>Ghost assignment: vatDai['VatHopeMock'] = '0xdd62ed3e7fffffffffffffffffffffff7fffffffec9cea94411cfe9290000000'</message></child></child><child><message>newDst = addOrRevert(vatDai[dst], rad)</message><child><message>addOrRevert(x='0x114e8960bfffffffffffffffffffffffffffffffffffffffffffffffffffffff', y='0x800000001363156bbee3016d70000000') \u21aa '0x114e8960c00000000000000000000000800000001363156bbee3016d6fffffff'</message><child><message>Ghost read: vatDai['SavingsDai'] \u21aa '0x114e8960bfffffffffffffffffffffffffffffffffffffffffffffffffffffff'</message></child><child><message>if (x + y > max_uint256)</message><child><message>x + y > max_uint256 \u21aa 'false'</message><child><message>x + y \u21aa '0x114e8960c00000000000000000000000800000001363156bbee3016d6fffffff'</message><child><message>x \u21aa '0x114e8960bfffffffffffffffffffffffffffffffffffffffffffffffffffffff'</message></child><child><message>y \u21aa '0x800000001363156bbee3016d70000000'</message></child></child><child><message>max_uint256</message></child></child><child><message>ELSE branch</message></child></child><child><message>return require_uint256(x + y)</message></child></child></child><child><message>vatDai[dst] = newDst</message><child><message>Ghost assignment: vatDai['SavingsDai'] = '0x114e8960c00000000000000000000000800000001363156bbee3016d6fffffff'</message></child></child></child></child></child></child><child><message>Apply hook CALL(g, addr, value, argsOffset, argsLength, retOffset, retLength) returns rc</message><child><message>With parameters:</message><child><message>addr = 0xc00000000000000000000000000000000000003c</message></child><child><message>argsLength = 0x24</message></child><child><message>argsOffset = 0xc0</message></child><child><message>g = ?</message></child><child><message>pc = 0x41f5</message></child><child><message>rc = 0x1</message></child><child><message>retLength = 0x0</message></child><child><message>retOffset = 0xc0</message></child><child><message>selector = 0x7f8661a1</message></child><child><message>value = 0x0</message></child></child><child><message>if (executingContract == currentContract && addr == currentContract.pot && selector == 0x7f8661a1)</message><child><message>executingContract == currentContract && addr == currentContract.pot && selector == 0x7f8661a1 \u21aa 'true'</message><child><message>executingContract == currentContract \u21aa 'true'</message><child><message>executingContract \u21aa 'SavingsDai'</message></child><child><message>currentContract \u21aa '0x8000000000000000000000000000000000000079'</message></child></child><child><message>addr == currentContract.pot \u21aa 'true'</message></child><child><message>selector == 0x7f8661a1 \u21aa 'true'</message><child><message>selector \u21aa '2139513249'</message></child><child><message>0x7f8661a1</message></child></child></child><child><message>THEN branch</message><child><message>Ghost read: potExitCalls \u21aa '-3'</message></child><child><message>Ghost assignment: potExitCalls = '-2'</message></child><child><message>Ghost read: ownerG \u21aa '0xa180'</message></child><child><message>Load from SavingsDai.balanceOf['0xa180'] \u21aa '11'</message></child><child><message>Ghost assignment: balAtPotExit = '11'</message></child><child><message>Load from SavingsDai.totalSupply \u21aa '1'</message></child><child><message>Ghost assignment: supplyAtPotExit = '1'</message></child><child><message>Ghost read: ownerG \u21aa '0xa180'</message></child><child><message>Ghost read: spenderG \u21aa '0xe080'</message></child><child><message>Load from SavingsDai.allowance['0xa180']['0xe080'] \u21aa '13'</message></child><child><message>Ghost assignment: allowAtPotExit = '13'</message></child><child><message>Ghost read: ownerG \u21aa '0xa180'</message></child><child><message>SavingsDai.maxRedeem(owner='0xa180') \u21aa '11'</message><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '2^255'</message></child><child><message>Load from SavingsDai.balanceOf['0xa180'] \u21aa '11'</message></child><child><message>Return</message></child></child><child><message>Ghost assignment: maxRedeemAtPotExit = '11'</message></child></child></child><child><message>if (executingContract == currentContract && addr == currentContract.daiJoin && selector == 0xef693bed)</message><child><message>executingContract == currentContract && addr == currentContract.daiJoin && selector == 0xef693bed \u21aa 'false'</message><child><message>executingContract == currentContract \u21aa 'true'</message><child><message>executingContract \u21aa 'SavingsDai'</message></child><child><message>currentContract \u21aa '0x8000000000000000000000000000000000000079'</message></child></child><child><message>addr == currentContract.daiJoin \u21aa 'false'</message><child><message>addr \u21aa '0xc00000000000000000000000000000000000003c'</message></child><child><message>currentContract.daiJoin \u21aa '0x200000000000000000000000000000000000005b'</message></child></child><child><message>selector == 0xef693bed \u21aa 'false'</message><child><message>selector \u21aa '2139513249'</message></child><child><message>0xef693bed</message></child></child></child><child><message>ELSE branch</message></child></child></child><child><message>Load from SavingsDai.[raw storage address] '0x200000000000000000000000000000000000005b' \u21aa '2^255'</message></child><child><message>/* SavingsDai.sol: 262: */ daiJoin.exit(receiver, assets): daiJoinExitCVL(e.msg.sender,calledContract,usr,wad) summary @ maker_model.spec:77:72()</message><child><message>daiJoinExitCVL(caller='SavingsDai', daiJoin='0x200000000000000000000000000000000000005b', usr='0x8200', wad='0x279d346dea')</message><child><message>Ghost read: daiJoinLive \u21aa 'false'</message></child><child><message>if (!(daiJoinLive))</message><child><message>!(daiJoinLive) \u21aa 'true'</message><child><message>daiJoinLive \u21aa 'false'</message></child></child><child><message>THEN branch</message><child><message>revert(\"DaiJoin/not-live\")</message><child><message>Why did this call revert?</message><child><message>See \\\"if (owner != msg.sender) {...}\\\" @ src/SavingsDai.sol: line 245</message><child><message>!(safe_math_narrow_bv256:bif(owner)==safe_math_narrow_bv256:bif(e.msg.sender))</message></child></child></child></child></child></child></child></child><child><message>Apply hook CALL(g, addr, value, argsOffset, argsLength, retOffset, retLength) returns rc</message><child><message>With parameters:</message><child><message>addr = 0x200000000000000000000000000000000000005b</message></child><child><message>argsLength = 0x44</message></child><child><message>argsOffset = 0xc0</message></child><child><message>g = ?</message></child><child><message>pc = 0x4282</message></child><child><message>rc = 0x0</message></child><child><message>retLength = 0x0</message></child><child><message>retOffset = 0xc0</message></child><child><message>selector = 0xef693bed</message></child><child><message>value = 0x0</message></child></child><child><message>if (executingContract == currentContract && addr == currentContract.pot && selector == 0x7f8661a1)</message><child><message>executingContract == currentContract && addr == currentContract.pot && selector == 0x7f8661a1 \u21aa 'false'</message><child><message>executingContract == currentContract \u21aa 'true'</message><child><message>executingContract \u21aa 'SavingsDai'</message></child><child><message>currentContract \u21aa '0x8000000000000000000000000000000000000079'</message></child></child><child><message>addr == currentContract.pot \u21aa 'false'</message><child><message>addr \u21aa '0x200000000000000000000000000000000000005b'</message></child><child><message>currentContract.pot \u21aa '0xc00000000000000000000000000000000000003c'</message></child></child><child><message>selector == 0x7f8661a1 \u21aa 'false'</message><child><message>selector \u21aa '4016651245'</message></child><child><message>0x7f8661a1</message></child></child></child><child><message>ELSE branch</message></child></child><child><message>if (executingContract == currentContract && addr == currentContract.daiJoin && selector == 0xef693bed)</message><child><message>executingContract == currentContract && addr == currentContract.daiJoin && selector == 0xef693bed \u21aa 'true'</message><child><message>executingContract == currentContract \u21aa 'true'</message><child><message>executingContract \u21aa 'SavingsDai'</message></child><child><message>currentContract \u21aa '0x8000000000000000000000000000000000000079'</message></child></child><child><message>addr == currentContract.daiJoin \u21aa 'true'</message></child><child><message>selector == 0xef693bed \u21aa 'true'</message><child><message>selector \u21aa '4016651245'</message></child><child><message>0xef693bed</message></child></child></child><child><message>THEN branch</message><child><message>Ghost read: joinExitCalls \u21aa '-7'</message></child><child><message>Ghost assignment: joinExitCalls = '-6'</message></child><child><message>Ghost read: ownerG \u21aa '0xa180'</message></child><child><message>Load from SavingsDai.balanceOf['0xa180'] \u21aa '11'</message></child><child><message>Ghost assignment: balAtJoinExit = '11'</message></child><child><message>Load from SavingsDai.totalSupply \u21aa '1'</message></child><child><message>Ghost assignment: supplyAtJoinExit = '1'</message></child><child><message>Ghost read: ownerG \u21aa '0xa180'</message></child><child><message>Ghost read: spenderG \u21aa '0xe080'</message></child><child><message>Load from SavingsDai.allowance['0xa180']['0xe080'] \u21aa '13'</message></child><child><message>Ghost assignment: allowAtJoinExit = '13'</message></child><child><message>Ghost read: ownerG \u21aa '0xa180'</message></child><child><message>SavingsDai.maxRedeem(owner='0xa180') \u21aa '11'</message><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '2^255'</message></child><child><message>Load from SavingsDai.balanceOf['0xa180'] \u21aa '11'</message></child><child><message>Return</message></child></child><child><message>Ghost assignment: maxRedeemAtJoinExit = '11'</message></child><child><message>Ghost read: potPie['0x8000000000000000000000000000000000000079'] \u21aa '1'</message></child><child><message>Ghost assignment: pieAtJoinExit = '1'</message></child></child></child></child><child><message>Why did this call revert?</message><child><message>See \\\"if (owner != msg.sender) {...}\\\" @ src/SavingsDai.sol: line 245</message><child><message>!(safe_math_narrow_bv256:bif(owner)==safe_math_narrow_bv256:bif(e.msg.sender))</message></child></child></child></child><child><message>Revert</message></child></child></child><child><message>reverted = lastReverted</message></child><child><message>assert !(reverted)</message><child><message>!(reverted) \u21aa 'false'</message><child><message>reverted \u21aa 'true'</message></child></child></child></counterexample>"
+  }
+ ],
+ "report": {
+  "job_url": "https://app.certora.com/orgs/certora/jobs/4d2bb362-5f1d-484c-a356-dae32fcc8c93/report",
+  "duration": 59.494,
+  "job_status": "SUCCEEDED",
+  "calls": {
+   "unresolved": [],
+   "resolved": [
+    {
+     "caller": "SavingsDai.redeem(uint256,address,address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:355",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.maxWithdraw(address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:285",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:341",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.redeem(uint256,address,address)",
+     "callee": "[?].drip()",
+     "call_site": "pot.drip()",
+     "source_location": "src/SavingsDai.sol:355",
+     "function": "[?].drip()",
+     "summary": "CVL/Ghost Function 'potDripCVL(e)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x9f678cca",
+     "summary_application_reason": "declared at maker_model.spec:66:48; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].drip()",
+     "call_site": "pot.drip()",
+     "source_location": "src/SavingsDai.sol:341",
+     "function": "[?].drip()",
+     "summary": "CVL/Ghost Function 'potDripCVL(e)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x9f678cca",
+     "summary_application_reason": "declared at maker_model.spec:66:48; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.redeem(uint256,address,address)",
+     "callee": "[?].exit(uint256)",
+     "call_site": "pot.exit(shares)",
+     "source_location": "src/SavingsDai.sol:261",
+     "function": "[?].exit(uint256)",
+     "summary": "CVL/Ghost Function 'potExitCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x7f8661a1",
+     "summary_application_reason": "declared at maker_model.spec:68:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].exit(uint256)",
+     "call_site": "pot.exit(shares)",
+     "source_location": "src/SavingsDai.sol:261",
+     "function": "[?].exit(uint256)",
+     "summary": "CVL/Ghost Function 'potExitCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x7f8661a1",
+     "summary_application_reason": "declared at maker_model.spec:68:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.redeem(uint256,address,address)",
+     "callee": "[?].exit(address, uint256)",
+     "call_site": "daiJoin.exit(receiver, assets)",
+     "source_location": "src/SavingsDai.sol:262",
+     "function": "[?].exit(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinExitCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xef693bed",
+     "summary_application_reason": "declared at maker_model.spec:77:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].exit(address, uint256)",
+     "call_site": "daiJoin.exit(receiver, assets)",
+     "source_location": "src/SavingsDai.sol:262",
+     "function": "[?].exit(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinExitCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xef693bed",
+     "summary_application_reason": "declared at maker_model.spec:77:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.maxWithdraw(address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:286",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.redeem(uint256,address,address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:355",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.maxWithdraw(address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:286",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:341",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.maxWithdraw(address)",
+     "callee": "[?].dsr()",
+     "call_site": "pot.dsr()",
+     "source_location": "src/SavingsDai.sol:286",
+     "function": "[?].dsr()",
+     "summary": "CVL/Ghost Function 'potDsr'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x487bf082",
+     "summary_application_reason": "declared at maker_model.spec:65:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    }
+   ]
+  },
+  "rules": {
+   "timeout": [],
+   "error": [],
+   "violated": [
+    {
+     "rule_name": "redeemAllSurvivesShutdown",
+     "method_name": null,
+     "rule_id": "redeemAllSurvivesShutdown",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "redeemAllSurvivesShutdown",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 5,
+     "output_files": [
+      "rule_output_6.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 10,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 224
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "redeemAllSurvivesShutdown"
+     ]
+    },
+    {
+     "rule_name": "redeemAllSurvivesShutdown",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "redeem(balanceOf[owner]) must succeed af...",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 20,
+     "output_files": [
+      "rule_output_6.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 10,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 240
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "redeemAllSurvivesShutdown",
+      "redeem(balanceOf[owner]) must succeed af..."
+     ]
+    },
+    {
+     "rule_name": "withdrawMaxSurvivesShutdown",
+     "method_name": null,
+     "rule_id": "withdrawMaxSurvivesShutdown",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "withdrawMaxSurvivesShutdown",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 3,
+     "output_files": [
+      "rule_output_8.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 12,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 246
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "withdrawMaxSurvivesShutdown"
+     ]
+    },
+    {
+     "rule_name": "withdrawMaxSurvivesShutdown",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "withdraw(maxWithdraw(owner)) must succee...",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 21,
+     "output_files": [
+      "rule_output_8.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 12,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 263
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "withdrawMaxSurvivesShutdown",
+      "withdraw(maxWithdraw(owner)) must succee..."
+     ]
+    }
+   ],
+   "verified": [
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "envfreeFuncsStaticCheck",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 2,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": null,
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-balanceOf(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "balanceOf(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 9,
+     "output_files": [
+      "rule_output_2.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 16
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "balanceOf(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-allowance(address,address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "allowance(address,address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 10,
+     "output_files": [
+      "rule_output_4.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 18
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "allowance(address,address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-totalSupply()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "totalSupply()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 11,
+     "output_files": [
+      "rule_output_3.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 17
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "totalSupply()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-maxRedeem(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "maxRedeem(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 12,
+     "output_files": [
+      "rule_output_1.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 19
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "maxRedeem(address)"
+     ]
+    },
+    {
+     "rule_name": "redeemAllSurvivesEndCage",
+     "method_name": null,
+     "rule_id": "redeemAllSurvivesEndCage",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "redeemAllSurvivesEndCage",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 4,
+     "output_files": [
+      "rule_output_5.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 14,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 271
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "redeemAllSurvivesEndCage"
+     ]
+    },
+    {
+     "rule_name": "redeemAllSurvivesEndCage",
+     "method_name": null,
+     "rule_id": "redeemAllSurvivesEndCage-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 14,
+     "output_files": [
+      "rule_output_12.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 271
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "redeemAllSurvivesEndCage",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "redeemAllSurvivesEndCage",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule redeemAllSurvivesE...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 22,
+     "output_files": [
+      "rule_output_12.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 271
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "redeemAllSurvivesEndCage",
+      "rule_not_vacuous",
+      "sanity check for rule redeemAllSurvivesE..."
+     ]
+    },
+    {
+     "rule_name": "redeemIndependentOfCaller",
+     "method_name": null,
+     "rule_id": "redeemIndependentOfCaller",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "redeemIndependentOfCaller",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 6,
+     "output_files": [
+      "rule_output_10.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 18,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 428
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "redeemIndependentOfCaller"
+     ]
+    },
+    {
+     "rule_name": "redeemIndependentOfCaller",
+     "method_name": null,
+     "rule_id": "redeemIndependentOfCaller-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 18,
+     "output_files": [
+      "rule_output_14.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 428
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "redeemIndependentOfCaller",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "redeemIndependentOfCaller",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule redeemIndependentO...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 24,
+     "output_files": [
+      "rule_output_14.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 428
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "redeemIndependentOfCaller",
+      "rule_not_vacuous",
+      "sanity check for rule redeemIndependentO..."
+     ]
+    },
+    {
+     "rule_name": "residualAfterMaxWithdrawIsClearedByRedeem",
+     "method_name": null,
+     "rule_id": "residualAfterMaxWithdrawIsClearedByRedeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "residualAfterMaxWithdrawIsClearedByRedeem",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 8,
+     "output_files": [
+      "rule_output_11.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 20,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 159
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "residualAfterMaxWithdrawIsClearedByRedeem"
+     ]
+    },
+    {
+     "rule_name": "residualAfterMaxWithdrawIsClearedByRedeem",
+     "method_name": null,
+     "rule_id": "residualAfterMaxWithdrawIsClearedByRedeem-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 19,
+     "output_files": [
+      "rule_output_16.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 159
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "residualAfterMaxWithdrawIsClearedByRedeem",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "residualAfterMaxWithdrawIsClearedByRedeem",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule residualAfterMaxWi...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 26,
+     "output_files": [
+      "rule_output_16.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 159
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "residualAfterMaxWithdrawIsClearedByRedeem",
+      "rule_not_vacuous",
+      "sanity check for rule residualAfterMaxWi..."
+     ]
+    },
+    {
+     "rule_name": "withdrawIndependentOfCaller",
+     "method_name": null,
+     "rule_id": "withdrawIndependentOfCaller",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "withdrawIndependentOfCaller",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 7,
+     "output_files": [
+      "rule_output_9.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 19,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 391
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "withdrawIndependentOfCaller"
+     ]
+    },
+    {
+     "rule_name": "withdrawIndependentOfCaller",
+     "method_name": null,
+     "rule_id": "withdrawIndependentOfCaller-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 17,
+     "output_files": [
+      "rule_output_15.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 391
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "withdrawIndependentOfCaller",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "withdrawIndependentOfCaller",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule withdrawIndependen...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 25,
+     "output_files": [
+      "rule_output_15.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 391
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "withdrawIndependentOfCaller",
+      "rule_not_vacuous",
+      "sanity check for rule withdrawIndependen..."
+     ]
+    },
+    {
+     "rule_name": "withdrawMaxSurvivesEndCage",
+     "method_name": null,
+     "rule_id": "withdrawMaxSurvivesEndCage",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "withdrawMaxSurvivesEndCage",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 1,
+     "output_files": [
+      "rule_output_7.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 16,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 293
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "withdrawMaxSurvivesEndCage"
+     ]
+    },
+    {
+     "rule_name": "withdrawMaxSurvivesEndCage",
+     "method_name": null,
+     "rule_id": "withdrawMaxSurvivesEndCage-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 15,
+     "output_files": [
+      "rule_output_13.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 293
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "withdrawMaxSurvivesEndCage",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "withdrawMaxSurvivesEndCage",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule withdrawMaxSurvive...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 23,
+     "output_files": [
+      "rule_output_13.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "line": 293
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "withdrawMaxSurvivesEndCage",
+      "rule_not_vacuous",
+      "sanity check for rule withdrawMaxSurvive..."
+     ]
+    }
+   ],
+   "other": []
+  },
+  "alerts_by_type": {
+   "CVL": [
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-withdraw-and-redeem.spec:237:5: redeem is called with `@withrevert`, it's return values [assets] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "start": {
+       "line": 237,
+       "col": 5
+      },
+      "end": {
+       "line": 237,
+       "col": 65
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:638"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-withdraw-and-redeem.spec:284:5: redeem is called with `@withrevert`, it's return values [assets] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "start": {
+       "line": 284,
+       "col": 5
+      },
+      "end": {
+       "line": 284,
+       "col": 65
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:646"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-withdraw-and-redeem.spec:378:5: redeem is called with `@withrevert`, it's return values [assets] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "start": {
+       "line": 378,
+       "col": 5
+      },
+      "end": {
+       "line": 378,
+       "col": 68
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:651"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-withdraw-and-redeem.spec:401:5: withdraw is called with `@withrevert`, it's return values [sharesO] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "start": {
+       "line": 401,
+       "col": 5
+      },
+      "end": {
+       "line": 401,
+       "col": 80
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:656"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-withdraw-and-redeem.spec:407:5: withdraw is called with `@withrevert`, it's return values [sharesS] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "start": {
+       "line": 407,
+       "col": 5
+      },
+      "end": {
+       "line": 407,
+       "col": 80
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:661"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-withdraw-and-redeem.spec:438:5: redeem is called with `@withrevert`, it's return values [assetsO] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "start": {
+       "line": 438,
+       "col": 5
+      },
+      "end": {
+       "line": 438,
+       "col": 78
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:665"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-withdraw-and-redeem.spec:444:5: redeem is called with `@withrevert`, it's return values [assetsS] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-withdraw-and-redeem.spec",
+      "start": {
+       "line": 444,
+       "col": 5
+      },
+      "end": {
+       "line": 444,
+       "col": 78
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:670"
+    }
+   ]
+  }
+ }
+}

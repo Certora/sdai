@@ -1,0 +1,27 @@
+{
+ "id": "eb898247-5c19-4c40-847e-106ca8f01fc3",
+ "result": {
+  "available": false
+ },
+ "source": {
+  "commit_sha": "64bdcb24009fb4c858e8058c452ffa1bfba57027",
+  "repository_url": "https://github.com/Certora/sdai"
+ },
+ "status": "queued",
+ "billing": {
+  "status": "reserved",
+  "charged_usd": null,
+  "reserved_usd": "198.8040"
+ },
+ "failure": null,
+ "delivery": null,
+ "progress": null,
+ "run_type": "auto_prover",
+ "created_at": "2026-12-02T15:09:14.222Z",
+ "model_mode": null,
+ "started_at": null,
+ "cancellable": true,
+ "completed_at": null,
+ "dashboard_url": "https://app.certora.com/orgs/certora/run?report=eb898247-5c19-4c40-847e-106ca8f01fc3&reportApp=auto-prover",
+ "client_reference": "propgen-sdai-64bdcb24009fb4c858e8058c452ffa1bfba57027-SavingsDai"
+}

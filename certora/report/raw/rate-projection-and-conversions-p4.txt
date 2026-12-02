@@ -1,0 +1,19 @@
+job SUCCEEDED
+envfreeFuncsStaticCheck	VERIFIED 3
+roundTripConvertAssetsSharesAssets	VERIFIED 1
+roundTripConvertSharesAssetsShares	VERIFIED 1
+roundTripDepositThenRedeem	VERIFIED 1
+roundTripDepositThenWithdraw	VERIFIED 1
+roundTripMintThenRedeem	VERIFIED 1
+roundTripPreviewDepositAtMostPreviewWithdraw	VERIFIED 1
+roundTripPreviewDepositRedeem	VERIFIED 1
+roundTripPreviewRedeemAtMostPreviewMint	VERIFIED 1
+roundTripPreviewWithdrawOfRedeem	VERIFIED 1
+splitConvertToAssets	VERIFIED 1
+splitConvertToShares	VERIFIED 1
+splitDeposit	VERIFIED 1
+splitMint	VERIFIED 1
+splitPreviewMint	VERIFIED 1
+splitPreviewWithdraw	VERIFIED 1
+splitRedeem	VERIFIED 1
+splitWithdraw	VERIFIED 1

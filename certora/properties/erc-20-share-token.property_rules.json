@@ -1,0 +1,138 @@
+{
+ "property_rules": {
+  "third_party_cannot_block_or_devalue_exit": [
+   "thirdPartyCannotBlockOrDevalueRedeem",
+   "thirdPartyMakerStepCannotBlockOrDevalueRedeem",
+   "thirdPartyCannotBlockOrDevalueWithdraw",
+   "thirdPartyMakerStepCannotBlockOrDevalueWithdraw",
+   "thirdPartyCannotBlockTransfer",
+   "thirdPartyCannotBlockTransferFrom",
+   "thirdPartyMakerStepCannotBlockTransfers",
+   "incomingTransferKeepsOwnerAllowancesAndNonces"
+  ],
+  "allowance_overwrite_frontrun_double_spend": [
+   "frontrunApproveConsumesExactlyAllowanceInForce",
+   "frontrunPermitConsumesExactlyAllowanceInForce",
+   "decreaseAllowanceCannotBeRaced",
+   "decreaseAllowanceRevertsAfterPartialSpend"
+  ],
+  "delegated_spend_bounded_by_allowance_across_calls": [
+   "spenderCallMovesAtMostAllowanceConsumed",
+   "twoSpendsBoundedByAllowance",
+   "allowanceChangesOnlyByOwnerOrSpending"
+  ],
+  "received_shares_fully_redeemable": [
+   "receivedSharesRedeemLikeOriginalHolder",
+   "receivedSharesFullyRedeemable"
+  ],
+  "owner_can_always_revoke_allowance": [
+   "revokeNeverReverts",
+   "revokedSpenderCannotSpendUntilGrant"
+  ],
+  "increase_decrease_allowance_exact": [
+   "increaseAllowanceExact",
+   "decreaseAllowanceExact",
+   "increaseThenDecreaseRestores",
+   "decreaseThenIncreaseRestores"
+  ],
+  "split_transfer_additive": [
+   "splitTransferAdditive",
+   "splitTransferFromAdditive"
+  ],
+  "independent_transfers_commute": [
+   "independentTransfersCommute"
+  ],
+  "exit_limits_follow_own_balance_only": [
+   "viewsIndependentOfSender",
+   "exitLimitsDependOnlyOnOwnBalance",
+   "transferUpdatesExitLimitsExactly"
+  ],
+  "infinite_allowance_sentinel_exact": [
+   "decreasedInfiniteAllowanceIsFinite",
+   "increaseToMaxBecomesInfinite",
+   "delegatedTransferFromAllowance",
+   "delegatedWithdrawAllowance",
+   "delegatedRedeemAllowance"
+  ],
+  "allowance_changed_only_by_owner_or_spending": [
+   "allowanceChangesOnlyByOwnerOrSpending"
+  ],
+  "balance_decrease_requires_owner_or_allowance": [
+   "allowanceChangesOnlyByOwnerOrSpending",
+   "balanceDecreaseRequiresOwnerOrAllowance"
+  ],
+  "exchange_rate_independent_of_user_operations": [
+   "rateViewsUnchangedByAnyOperation",
+   "totalAssetsUnchangedByLedgerOps"
+  ],
+  "transfer_and_transferFrom_move_exact_value": [
+   "transferExactEffects",
+   "transferFromExactEffects"
+  ],
+  "self_transfer_neutral": [
+   "selfTransferNeutral",
+   "selfTransferFromNeutral",
+   "selfTransferFromNeutralAnyFrom"
+  ],
+  "insufficient_balance_reverts_atomically": [
+   "transferInsufficientBalanceReverts",
+   "transferFromInsufficientBalanceReverts",
+   "redeemInsufficientBalanceReverts",
+   "withdrawInsufficientBalanceReverts",
+   "withdrawNeverDebitsMoreThanBalance"
+  ],
+  "delegated_allowance_consumption_rules": [
+   "delegatedTransferFromAllowance",
+   "delegatedWithdrawAllowance",
+   "delegatedRedeemAllowance",
+   "ownerSpendIgnoresAllowance",
+   "transferFromAndRedeemAllowanceChecksAgree",
+   "transferFromAndWithdrawAllowanceChecksAgree"
+  ],
+  "approve_sets_exact_value": [
+   "approveSetsExactValue"
+  ],
+  "share_transfer_liveness": [
+   "transferLiveness",
+   "transferFromLiveness"
+  ],
+  "transfer_invalid_recipient_reverts": [
+   "transferInvalidRecipientReverts",
+   "transferFromInvalidRecipientReverts"
+  ],
+  "transferFrom_by_owner_equals_transfer": [
+   "transferFromByOwnerEqualsTransfer"
+  ],
+  "zero_value_transfer_allowed": [
+   "zeroValueTransferAllowed",
+   "zeroValueTransferFromAllowed"
+  ]
+ },
+ "skipped": {},
+ "narrower": {},
+ "expected_to_fail": {
+  "decreaseAllowanceRevertsAfterPartialSpend": {
+   "reason": "finding",
+   "detail": "Literal third sentence of allowance_overwrite_frontrun_double_spend. VIOLATED in https://app.certora.com/orgs/certora/jobs/7cd8ae66-b3e4-415e-a693-907708985e20/report: o grants s allowance A=146 (finite); s (no role) calls transferFrom(o, to, 3), consuming sh=3; o calls decreaseAllowance(s, A-B=138) with B=8, which succeeds (143 >= 138) and leaves 5 = B - sh instead of reverting. SavingsDai.decreaseAllowance (l.209-220) reverts only when allowed < subtractedValue, i.e. only when sh > B. No external contract involved (transferFrom touches no Maker state). Mitigating evidence for severity: decreaseAllowanceCannotBeRaced (VERIFIED) shows spent + still-spendable <= max(A, B) in every case, so the spender cannot obtain A + B; likely informational."
+  },
+  "selfTransferFromNeutralAnyFrom": {
+   "reason": "finding",
+   "detail": "Full-premise version of self_transfer_neutral for transferFrom (no validRecipient(from) require). VIOLATED in https://app.certora.com/orgs/certora/jobs/20c846bc-8ef0-4479-a228-bce8a11fefad/report: any caller s (no role) calls transferFrom(SavingsDai, SavingsDai, 0) with v=0 <= balanceOf[SavingsDai]=0 and the allowance check satisfied (v=0); it reverts with SavingsDai/invalid-address (l.167), since to == address(this). The same holds for from = address(0). No external contract involved. This is a conflict between the property's wording and transfer_invalid_recipient_reverts (which requires that revert); informational. The narrower selfTransferFromNeutral (from a valid recipient) is VERIFIED."
+  }
+ },
+ "requires_invariants": [
+  "invariants.spec:totalSupplyIsSumOfBalances",
+  "invariants.spec:totalSupplyEqualsVaultPie",
+  "invariants.spec:vaultVatAuthorisationsPersist",
+  "invariants.spec:vaultDaiAllowanceToDaiJoinIsMax",
+  "invariants.spec:noSharesAtZeroOrVault"
+ ],
+ "final_run": {
+  "parts": [
+   "https://app.certora.com/orgs/certora/jobs/88e7179b-26f1-4000-9d01-0cd3be5ed2f8/report",
+   "https://app.certora.com/orgs/certora/jobs/895190b4-df3b-468d-a27c-4e6a20f2f5f3/report",
+   "https://app.certora.com/orgs/certora/jobs/7cd8ae66-b3e4-415e-a693-907708985e20/report",
+   "https://app.certora.com/orgs/certora/jobs/20c846bc-8ef0-4479-a228-bce8a11fefad/report"
+  ]
+ }
+}

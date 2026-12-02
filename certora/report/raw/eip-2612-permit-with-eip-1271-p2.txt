@@ -1,0 +1,14 @@
+job SUCCEEDED
+codelessOwnerNeedsEcdsaRecovery	VERIFIED 1
+codelessOwnerRejectsNon65Signature	VERIFIED 1
+domainSeparatorRecomputedOffDeploymentChain	VERIFIED 1
+ecdsaSignatureBoundToChain	VERIFIED 1
+envfreeFuncsStaticCheck	VERIFIED 9
+permitAtDeadlineNotExpired	VERIFIED 1
+permitCallerIndependent	VERIFIED 1
+permitEqualsOwnerApprovePlusNonce	VERIFIED 1
+permitExpiredReverts	VERIFIED 1
+permitFailureAtomic	VERIFIED 1
+permitOverloadsEquivalent	VERIFIED 1
+permitSelfOwnerRejected	VERIFIED 1
+permitValidEcdsaAlwaysSucceeds	VERIFIED 1

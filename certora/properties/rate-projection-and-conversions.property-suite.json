@@ -1,0 +1,170 @@
+{
+ "component": {
+  "name": "Rate projection and conversions",
+  "description": "The view side of the vault: projection of the Pot rate to the current timestamp and the conversion, preview, limit and totalAssets functions derived from it."
+ },
+ "properties": [
+  {
+   "id": "donations_do_not_affect_pricing_or_liveness",
+   "sort": "attack_vector",
+   "description": "Sending ERC-20 DAI directly to SavingsDai, or moving Vat DAI to vat.dai(SavingsDai), changes none of the following: totalAssets, convertToShares, convertToAssets, any preview, the shares minted by deposit, the assets charged by mint, or the amounts computed by withdraw/redeem. Such a donation cannot make any of these entry points revert, and the donated balance is never paid out by them. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Dai, Vat.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "splitting_never_benefits_user",
+   "sort": "safety_property",
+   "description": "At the same chi, the following hold. convertToAssets(s1)+convertToAssets(s2) <= convertToAssets(s1+s2), and redeem(s1)+redeem(s2) pays <= redeem(s1+s2). convertToShares(a1)+convertToShares(a2) <= convertToShares(a1+a2), and deposit(a1)+deposit(a2) mints <= deposit(a1+a2). previewMint(s1)+previewMint(s2) >= previewMint(s1+s2), and the same holds for the mint actions. previewWithdraw(a1)+previewWithdraw(a2) >= previewWithdraw(a1+a2), and withdraw(a1)+withdraw(a2) burns >= withdraw(a1+a2). (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "round_trip_not_profitable",
+   "sort": "safety_property",
+   "description": "Assume no overflow and effectiveChi > 0, all in the same block. Then: convertToAssets(convertToShares(a)) <= a; convertToShares(convertToAssets(s)) <= s; previewRedeem(previewDeposit(a)) <= a; previewRedeem(s) <= previewMint(s); previewWithdraw(previewRedeem(s)) <= s; and previewDeposit(a) <= previewWithdraw(a). On the action side: deposit(a) followed by redeeming the received shares returns <= a; mint(s) followed by redeem(s) returns <= the assets paid; and deposit followed by withdraw(a) burns >= the shares minted, or reverts. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot, DaiJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "equivalent_entry_exit_paths_agree_within_one_rounding_step",
+   "sort": "safety_property",
+   "description": "Assume the same state and block, no overflow and effectiveChi > 0. Then previewMint(previewDeposit(a)) <= a: minting the shares a deposit gives never costs more than the deposit. previewDeposit(previewMint(s)) >= s. previewRedeem(previewWithdraw(a)) >= a: if withdraw(a) burns s shares, redeem(s) pays at least a. If redeem(s) pays a, then withdraw(a) burns at most s. Neither path yields more shares per DAI, or more DAI per share, than the other beyond one rounding step in the vault's favour. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "share_price_monotone_in_time",
+   "sort": "safety_property",
+   "description": "Assume pot.dsr() >= RAY and Pot state changes only through drip. Then, for fixed shares, convertToAssets(shares) at a later timestamp is >= its value earlier, effectiveChi(t) >= pot.chi(), and convertToShares(a) is non-increasing over time. Executed at a later timestamp, deposit(a) mints no more shares and mint(s) charges no fewer assets. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "max_deposit_mint_reflect_reverting_deposits",
+   "sort": "attack_vector",
+   "description": "Per ERC-4626, maxDeposit(r) and maxMint(r) must return 0 whenever deposit or mint to receiver r would revert for a vault-side or receiver reason. Property: if maxDeposit(r) > 0 (resp. maxMint(r) > 0), then some deposit(a, r) with 0 < a <= maxDeposit(r) (resp. mint(s, r)) does not revert for a vault-side or receiver restriction. In particular maxDeposit(address(0)), maxDeposit(SavingsDai), maxMint(address(0)) and maxMint(SavingsDai) must be 0. Both must also be 0 while DaiJoin is caged (live == 0), since every deposit and mint reverts then. The current unconditional type(uint256).max violates this. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, DaiJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "operations_use_rate_equal_to_drip_regardless_of_third_party_drip",
+   "sort": "safety_property",
+   "description": "At any timestamp, the effectiveChi computed by the views equals the chi that pot.drip() returns at that timestamp. Deposit, mint, withdraw and redeem always price with this current rate: they first drip if block.timestamp > pot.rho(), and otherwise read chi. A stale chi is never used. A third party calling pot.drip() earlier in the same block changes neither any view value nor the shares or assets any operation computes. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "effective_chi_definition",
+   "sort": "safety_property",
+   "description": "Every view (convertToShares, convertToAssets, totalAssets, previews, maxWithdraw) uses effectiveChi, defined as follows. If block.timestamp <= pot.rho(), effectiveChi == pot.chi(), with no dsr applied. Otherwise effectiveChi == floor(rpow(pot.dsr(), block.timestamp - pot.rho()) * pot.chi() / RAY), where rpow matches Maker's rounded RAY exponentiation: rpow(x,0) = RAY, rpow(x,1) = x, rpow(RAY,n) = RAY. In particular, dsr == RAY gives effectiveChi == chi. (Involves: Rate projection and conversions, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "view_and_operation_revert_consistency",
+   "sort": "safety_property",
+   "description": "For every Pot state (chi, rho, dsr) and timestamp, the view projection (convertToShares, convertToAssets, totalAssets, maxWithdraw, previews) succeeds if and only if the rate refresh in deposit/mint/withdraw/redeem (drip or chi read) succeeds. When both succeed they yield the same chi. No reachable rho gap or dsr makes one path overflow in rpow, or divide by a zero chi, while the other does not. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "share_value_continuous_across_dsr_change",
+   "sort": "safety_property",
+   "description": "Within a block where Maker governance changes pot.dsr (Pot.file requires rho == now, so drip runs first), the following return identical values immediately before and after the change: convertToAssets(x), convertToShares(x), totalAssets(), and every preview. Accrual over any interval (rho, t] uses only the dsr in force during that interval. A deposit, mint, withdraw or redeem executed just before or just after a dsr change in the same block is therefore priced at the same chi, giving no profit from sandwiching the change. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "no_operation_decreases_share_value",
+   "sort": "safety_property",
+   "description": "While pot.dsr >= RAY, for every fixed x, no call to any SavingsDai entry point by any actor decreases convertToAssets(x). This covers deposit, mint, withdraw, redeem (all overloads), transfer, transferFrom, approve, increase/decreaseAllowance, permit, and paths that trigger pot.drip. It holds both within one block and as block.timestamp advances. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "deposit_shares_never_exceed_asset_value",
+   "sort": "safety_property",
+   "description": "deposit(assets, receiver), all overloads, and convertToShares(assets) yield shares s with s*chi <= assets*RAY, where chi is the effectiveChi at the current timestamp. s is the largest such value, floor(assets*RAY/chi). Rounding always favours the vault, never the depositor. (Involves: ERC-4626 deposit and mint, Rate projection and conversions, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "redeem_assets_never_exceed_share_value",
+   "sort": "safety_property",
+   "description": "redeem(shares, receiver, owner) and convertToAssets(shares) yield assets a with a*RAY <= shares*chi, where chi is the effectiveChi at the current timestamp. a is the largest such value, floor(shares*chi/RAY). The receiver never gets more DAI than the burned shares are worth. (Involves: ERC-4626 withdraw and redeem, Rate projection and conversions, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "mint_charges_at_least_share_value",
+   "sort": "safety_property",
+   "description": "mint(shares, receiver), all overloads, and previewMint(shares) charge assets a with a*RAY >= shares*chi, where chi is the effectiveChi. a is the smallest such value, ceil(shares*chi/RAY). It follows that previewMint(s) >= convertToAssets(s), the difference is at most 1, and mint(s>0) with chi>0 never charges zero assets. (Involves: ERC-4626 deposit and mint, Rate projection and conversions, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "withdraw_burns_at_least_asset_value",
+   "sort": "safety_property",
+   "description": "withdraw(assets, receiver, owner) and previewWithdraw(assets) burn shares s with s*chi >= assets*RAY. s is the smallest such value, ceil(assets*RAY/chi). It follows that previewWithdraw(a) >= convertToShares(a), the difference is at most 1, and with chi > 0, withdraw(assets > 0) either reverts or burns at least one share. No positive DAI amount can leave the vault without burning shares. (Involves: ERC-4626 withdraw and redeem, Rate projection and conversions, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "operations_never_move_value_from_remaining_holders",
+   "sort": "safety_property",
+   "description": "In the same block, a successful deposit or mint that pulls A assets increases totalAssets() by at most A. A successful withdraw or redeem that sends A assets decreases totalAssets() by at least A. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot, Dai, DaiJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "max_exit_feasible_and_live",
+   "sort": "safety_property",
+   "description": "For every owner o, previewWithdraw(maxWithdraw(o)) <= balanceOf[o]. Provided Maker dependencies operate normally and nothing changes in the block, the owner's redeem(maxRedeem(o), r, o) and withdraw(maxWithdraw(o), r, o) never revert because of balance or SavingsDai arithmetic. A holder can always exit their full balance. (Involves: ERC-4626 withdraw and redeem, Rate projection and conversions, Pot, DaiJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "total_assets_definition",
+   "sort": "invariant",
+   "description": "In every state, totalAssets() == convertToAssets(totalSupply), which equals floor(totalSupply*effectiveChi/RAY). It depends only on totalSupply, the Pot's chi/rho/dsr and the timestamp. (Involves: Rate projection and conversions, ERC-20 share token, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "sum_of_holder_values_bounded_by_total_assets",
+   "sort": "invariant",
+   "description": "For any set of distinct owners, the sum of maxWithdraw over the set is <= totalAssets(). Independently floored per-account values never sum to more than the whole. (Involves: Rate projection and conversions, ERC-20 share token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "pricing_monotonic_in_input",
+   "sort": "safety_property",
+   "description": "For a fixed state and timestamp, the following are non-decreasing in their input amount: convertToShares, convertToAssets, previewMint, previewWithdraw, the deposit share output, the mint asset charge, the redeem asset output and the withdraw share burn. Each returns 0 for input 0. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "preview_equals_operation_result",
+   "sort": "safety_property",
+   "description": "With no intervening change to Pot state in the same transaction: deposit(a,r) returns previewDeposit(a); mint(s,r) pulls previewMint(s); withdraw(a,r,o) burns previewWithdraw(a); and redeem(s,r,o) returns previewRedeem(s). The same holds for the referral overloads. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "unit_rate_identity",
+   "sort": "safety_property",
+   "description": "When effectiveChi == RAY, the following all hold for every x: convertToShares(x) == convertToAssets(x) == previewMint(x) == previewWithdraw(x) == x. Also totalAssets() == totalSupply. (Involves: Rate projection and conversions, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "views_do_not_modify_state",
+   "sort": "invariant",
+   "description": "Calling totalAssets, convertToShares, convertToAssets, any preview* or any max* leaves all SavingsDai storage (totalSupply, balanceOf, allowance, nonces) and all Pot state (chi, rho, pie) unchanged. None of these views calls pot.drip(). (Involves: Rate projection and conversions, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "preview_deposit_redeem_equal_conversions",
+   "sort": "safety_property",
+   "description": "In the same state and block, previewDeposit(a) == convertToShares(a) and previewRedeem(s) == convertToAssets(s) for all inputs.",
+   "source": "property_generator"
+  },
+  {
+   "id": "max_limits_values",
+   "sort": "safety_property",
+   "description": "For every r, maxDeposit(r) == maxMint(r) == type(uint256).max. For every o, maxRedeem(o) == balanceOf[o] and maxWithdraw(o) == convertToAssets(balanceOf[o]). (Involves: Rate projection and conversions, ERC-20 share token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "views_do_not_revert_where_actions_work",
+   "sort": "safety_property",
+   "description": "maxDeposit, maxMint and maxRedeem never revert. totalAssets, convertToShares, convertToAssets, the previews and maxWithdraw do not revert whenever the Pot reads succeed, effectiveChi > 0, and none of rpow(dsr, t-rho)*chi, assets*RAY or shares*effectiveChi overflows. In particular, if deposit, mint, withdraw or redeem succeeds in a state, the corresponding preview and convert view in that pre-state does not revert. (Involves: Rate projection and conversions, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "max_exit_limits_tight",
+   "sort": "safety_property",
+   "description": "Assume effectiveChi > 0, no overflow, and no environment change in the block. Then previewWithdraw(maxWithdraw(o)+1) > balanceOf[o], and the owner's calls withdraw(maxWithdraw(o)+1, r, o) and redeem(maxRedeem(o)+1, r, o) revert. maxWithdraw and maxRedeem are exactly the largest achievable exits. (Involves: Rate projection and conversions, ERC-4626 withdraw and redeem, Pot.)",
+   "source": "property_generator"
+  }
+ ]
+}

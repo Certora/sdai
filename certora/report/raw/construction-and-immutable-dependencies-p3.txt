@@ -1,0 +1,8 @@
+job SUCCEEDED
+depositPullsExactCallerDai	VERIFIED 1
+envfreeFuncsStaticCheck	VERIFIED 20
+mintPullsExactCallerDai	VERIFIED 1
+sharesLeaveOnlyWithOwnerConsent	VERIFIED 40
+sharesMintedOnlyWithMatchingPotJoin	VERIFIED 40
+supplyAndPieChangeOnlyViaVaultOperations	VERIFIED 40
+vaultDaiBalanceNeverDecreases	VERIFIED 40

@@ -1,0 +1,11 @@
+job SUCCEEDED
+entryChangesOnlyReceiverBalanceAndSupply	VERIFIED 1
+entryInvalidReceiverRevertsAtomically	VERIFIED 1
+entryMovesSupplyBalanceAndPieByShares	VERIFIED 1
+exitChangesOnlyOwnerBalanceSupplyAndAllowance	VERIFIED 1
+exitMovesSupplyBalanceAndPieByShares	VERIFIED 1
+payerIsMsgSender	VERIFIED 1
+potBackingCoversAllShareClaims	VERIFIED 40
+supplyAndVaultPieChangeTogether	VERIFIED 40
+zeroAmountEntryIsNeutral	VERIFIED 1
+zeroAmountExitIsNeutral	VERIFIED 1

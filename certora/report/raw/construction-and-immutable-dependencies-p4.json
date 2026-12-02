@@ -1,0 +1,5414 @@
+{
+ "job_id": "https://app.certora.com/orgs/certora/jobs/413d17bf-2c24-45b1-9038-4c9c5dac4755/report",
+ "job_status": "SUCCEEDED",
+ "rules": {
+  "envfreeFuncsStaticCheck": {
+   "counts": {
+    "VERIFIED": 20
+   },
+   "leaves": []
+  },
+  "freshDeploymentDepositLeavesRedeemReadyState": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "freshDeploymentDepositSucceeds": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "freshDeploymentRedeemSucceedsAfterDeposit": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "noPrivilegedCaller": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "vatDustExactAndNeverDecreases": {
+   "counts": {
+    "VERIFIED": 40
+   },
+   "leaves": []
+  }
+ },
+ "counterexamples": [],
+ "report": {
+  "job_url": "https://app.certora.com/orgs/certora/jobs/413d17bf-2c24-45b1-9038-4c9c5dac4755/report",
+  "duration": 252.696,
+  "job_status": "SUCCEEDED",
+  "calls": {
+   "unresolved": [],
+   "resolved": [
+    {
+     "caller": "SavingsDai.redeem(uint256,address,address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:355",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:299",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.totalAssets()",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:285",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.mint(uint256,address,uint16)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:320",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address,uint16)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:299",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:341",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewDeposit(uint256)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:279",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewMint(uint256)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:314",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.convertToAssets(uint256)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:285",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.convertToShares(uint256)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:279",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewRedeem(uint256)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:285",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewWithdraw(uint256)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:335",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.maxWithdraw(address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:285",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.mint(uint256,address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:320",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.redeem(uint256,address,address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:355",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:299",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.totalAssets()",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:286",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.mint(uint256,address,uint16)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:320",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:341",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewDeposit(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:280",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewMint(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:315",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.convertToAssets(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:286",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.convertToShares(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:280",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewRedeem(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:286",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.previewWithdraw(uint256)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:336",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.maxWithdraw(address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:286",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.mint(uint256,address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:320",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.redeem(uint256,address,address)",
+     "callee": "[?].exit(uint256)",
+     "call_site": "pot.exit(shares)",
+     "source_location": "src/SavingsDai.sol:261",
+     "function": "[?].exit(uint256)",
+     "summary": "CVL/Ghost Function 'potExitCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x7f8661a1",
+     "summary_application_reason": "declared at maker_model.spec:68:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].exit(uint256)",
+     "call_site": "pot.exit(shares)",
+     "source_location": "src/SavingsDai.sol:261",
+     "function": "[?].exit(uint256)",
+     "summary": "CVL/Ghost Function 'potExitCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x7f8661a1",
+     "summary_application_reason": "declared at maker_model.spec:68:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.redeem(uint256,address,address)",
+     "callee": "[?].exit(address, uint256)",
+     "call_site": "daiJoin.exit(receiver, assets)",
+     "source_location": "src/SavingsDai.sol:262",
+     "function": "[?].exit(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinExitCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xef693bed",
+     "summary_application_reason": "declared at maker_model.spec:77:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].exit(address, uint256)",
+     "call_site": "daiJoin.exit(receiver, assets)",
+     "source_location": "src/SavingsDai.sol:262",
+     "function": "[?].exit(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinExitCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xef693bed",
+     "summary_application_reason": "declared at maker_model.spec:77:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address)",
+     "callee": "[?].join(address, uint256)",
+     "call_site": "daiJoin.join(address(this), assets)",
+     "source_location": "src/SavingsDai.sol:228",
+     "function": "[?].join(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinJoinCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x3b4da69f",
+     "summary_application_reason": "declared at maker_model.spec:76:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.mint(uint256,address,uint16)",
+     "callee": "[?].join(address, uint256)",
+     "call_site": "daiJoin.join(address(this), assets)",
+     "source_location": "src/SavingsDai.sol:228",
+     "function": "[?].join(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinJoinCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x3b4da69f",
+     "summary_application_reason": "declared at maker_model.spec:76:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address,uint16)",
+     "callee": "[?].join(address, uint256)",
+     "call_site": "daiJoin.join(address(this), assets)",
+     "source_location": "src/SavingsDai.sol:228",
+     "function": "[?].join(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinJoinCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x3b4da69f",
+     "summary_application_reason": "declared at maker_model.spec:76:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.mint(uint256,address)",
+     "callee": "[?].join(address, uint256)",
+     "call_site": "daiJoin.join(address(this), assets)",
+     "source_location": "src/SavingsDai.sol:228",
+     "function": "[?].join(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinJoinCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x3b4da69f",
+     "summary_application_reason": "declared at maker_model.spec:76:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address)",
+     "callee": "[?].join(uint256)",
+     "call_site": "pot.join(shares)",
+     "source_location": "src/SavingsDai.sol:229",
+     "function": "[?].join(uint256)",
+     "summary": "CVL/Ghost Function 'potJoinCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x49878f3",
+     "summary_application_reason": "declared at maker_model.spec:67:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.mint(uint256,address,uint16)",
+     "callee": "[?].join(uint256)",
+     "call_site": "pot.join(shares)",
+     "source_location": "src/SavingsDai.sol:229",
+     "function": "[?].join(uint256)",
+     "summary": "CVL/Ghost Function 'potJoinCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x49878f3",
+     "summary_application_reason": "declared at maker_model.spec:67:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address,uint16)",
+     "callee": "[?].join(uint256)",
+     "call_site": "pot.join(shares)",
+     "source_location": "src/SavingsDai.sol:229",
+     "function": "[?].join(uint256)",
+     "summary": "CVL/Ghost Function 'potJoinCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x49878f3",
+     "summary_application_reason": "declared at maker_model.spec:67:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.mint(uint256,address)",
+     "callee": "[?].join(uint256)",
+     "call_site": "pot.join(shares)",
+     "source_location": "src/SavingsDai.sol:229",
+     "function": "[?].join(uint256)",
+     "summary": "CVL/Ghost Function 'potJoinCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x49878f3",
+     "summary_application_reason": "declared at maker_model.spec:67:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "callee": "[?].isValidSignature(bytes32, bytes)",
+     "call_site": "signer.staticcall(abi.encodeWithSelector(IERC1271.isValidSignature.selector, digest, signature))",
+     "source_location": "src/SavingsDai.sol:381",
+     "function": "[?].isValidSignature(bytes32, bytes)",
+     "summary": "CVL/Ghost Function 'isValidSignatureCVL(calledContract,h,chainIdG,e.block.timestamp,e.tx.origin)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x1626ba7e",
+     "summary_application_reason": "declared at construction-and-immutable-dependencies.spec:60:9; applied to calls where no callee could be resolved",
+     "storage_path": null
+    },
+    {
+     "caller": "SavingsDai.permit(address,address,uint256,uint256,bytes)",
+     "callee": "[?].isValidSignature(bytes32, bytes)",
+     "call_site": "signer.staticcall(abi.encodeWithSelector(IERC1271.isValidSignature.selector, digest, signature))",
+     "source_location": "src/SavingsDai.sol:381",
+     "function": "[?].isValidSignature(bytes32, bytes)",
+     "summary": "CVL/Ghost Function 'isValidSignatureCVL(calledContract,h,chainIdG,e.block.timestamp,e.tx.origin)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x1626ba7e",
+     "summary_application_reason": "declared at construction-and-immutable-dependencies.spec:60:9; applied to calls where no callee could be resolved",
+     "storage_path": null
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address,uint16)",
+     "callee": "[?].drip()",
+     "call_site": "pot.drip()",
+     "source_location": "src/SavingsDai.sol:299",
+     "function": "[?].drip()",
+     "summary": "CVL/Ghost Function 'potDripCVL(e)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x9f678cca",
+     "summary_application_reason": "declared at maker_model.spec:66:48; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    }
+   ]
+  },
+  "rules": {
+   "timeout": [],
+   "error": [],
+   "violated": [],
+   "verified": [
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "envfreeFuncsStaticCheck",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 2,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": null,
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-DomainDigestHelper.symbolHash()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "DomainDigestHelper.symbolHash()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 7,
+     "output_files": [
+      "rule_output_8.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 52
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "DomainDigestHelper.symbolHash()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-DomainDigestHelper.domainSeparator(uint256,address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "DomainDigestHelper.domainSeparator(uint256,address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 8,
+     "output_files": [
+      "rule_output_1.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 47
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "DomainDigestHelper.domainSeparator(uint256,address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-DomainDigestHelper.nameHash()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "DomainDigestHelper.nameHash()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 9,
+     "output_files": [
+      "rule_output_10.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 50
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "DomainDigestHelper.nameHash()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-DomainDigestHelper.versionHash()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "DomainDigestHelper.versionHash()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 10,
+     "output_files": [
+      "rule_output_6.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 51
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "DomainDigestHelper.versionHash()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-DomainDigestHelper.digestWithSeparator(bytes32,address,address,uint256,uint256,uint256)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "DomainDigestHelper.digestWithSeparator(bytes32,address,address,uint256,uint256,uint256)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 11,
+     "output_files": [
+      "rule_output_4.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 48
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "DomainDigestHelper.digestWithSeparator(bytes32,address,address,uint256,uint256,uint256)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-DomainDigestHelper.hashOf(string)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "DomainDigestHelper.hashOf(string)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 12,
+     "output_files": [
+      "rule_output_5.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 49
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "DomainDigestHelper.hashOf(string)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-nonces(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "nonces(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 13,
+     "output_files": [
+      "rule_output_11.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 35
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "nonces(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-name()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "name()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 14,
+     "output_files": [
+      "rule_output_2.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 43
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "name()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-asset()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "asset()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 15,
+     "output_files": [
+      "rule_output_3.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "asset()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-balanceOf(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "balanceOf(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 16,
+     "output_files": [
+      "rule_output_7.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "balanceOf(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-deploymentChainId()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "deploymentChainId()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 17,
+     "output_files": [
+      "rule_output_9.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 40
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "deploymentChainId()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-daiJoin()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "daiJoin()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 18,
+     "output_files": [
+      "rule_output_17.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 37
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "daiJoin()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-pot()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "pot()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 19,
+     "output_files": [
+      "rule_output_14.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 39
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "pot()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-allowance(address,address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "allowance(address,address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 20,
+     "output_files": [
+      "rule_output_15.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 34
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "allowance(address,address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-symbol()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "symbol()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 21,
+     "output_files": [
+      "rule_output_18.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 44
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "symbol()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-vat()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "vat()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 22,
+     "output_files": [
+      "rule_output_12.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/maker_model.spec",
+      "line": 74
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "vat()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-totalSupply()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "totalSupply()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 23,
+     "output_files": [
+      "rule_output_16.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 32
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "totalSupply()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-decimals()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "decimals()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 24,
+     "output_files": [
+      "rule_output_13.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 42
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "decimals()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-dai()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "dai()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 25,
+     "output_files": [
+      "rule_output_19.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/maker_model.spec",
+      "line": 75
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "dai()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-version()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "version()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 26,
+     "output_files": [
+      "rule_output_20.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 45
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "version()"
+     ]
+    },
+    {
+     "rule_name": "freshDeploymentDepositLeavesRedeemReadyState",
+     "method_name": null,
+     "rule_id": "freshDeploymentDepositLeavesRedeemReadyState",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "freshDeploymentDepositLeavesRedeemReadyState",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 6,
+     "output_files": [
+      "rule_output_23.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 78,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 753
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "freshDeploymentDepositLeavesRedeemReadyState"
+     ]
+    },
+    {
+     "rule_name": "freshDeploymentDepositLeavesRedeemReadyState",
+     "method_name": null,
+     "rule_id": "freshDeploymentDepositLeavesRedeemReadyState-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 29,
+     "output_files": [
+      "rule_output_105.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 753
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "freshDeploymentDepositLeavesRedeemReadyState",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "freshDeploymentDepositLeavesRedeemReadyState",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule freshDeploymentDep...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 153,
+     "output_files": [
+      "rule_output_105.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 753
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "freshDeploymentDepositLeavesRedeemReadyState",
+      "rule_not_vacuous",
+      "sanity check for rule freshDeploymentDep..."
+     ]
+    },
+    {
+     "rule_name": "freshDeploymentDepositSucceeds",
+     "method_name": null,
+     "rule_id": "freshDeploymentDepositSucceeds",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "freshDeploymentDepositSucceeds",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 5,
+     "output_files": [
+      "rule_output_21.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 22,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 725
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "freshDeploymentDepositSucceeds"
+     ]
+    },
+    {
+     "rule_name": "freshDeploymentDepositSucceeds",
+     "method_name": null,
+     "rule_id": "freshDeploymentDepositSucceeds-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 27,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 11,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 725
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "freshDeploymentDepositSucceeds",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "freshDeploymentDepositSucceeds",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule freshDeploymentDep...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 54,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 11,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 725
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "freshDeploymentDepositSucceeds",
+      "rule_not_vacuous",
+      "sanity check for rule freshDeploymentDep..."
+     ]
+    },
+    {
+     "rule_name": "freshDeploymentRedeemSucceedsAfterDeposit",
+     "method_name": null,
+     "rule_id": "freshDeploymentRedeemSucceedsAfterDeposit",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "freshDeploymentRedeemSucceedsAfterDeposit",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 1,
+     "output_files": [
+      "rule_output_22.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 21,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 764
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "freshDeploymentRedeemSucceedsAfterDeposit"
+     ]
+    },
+    {
+     "rule_name": "freshDeploymentRedeemSucceedsAfterDeposit",
+     "method_name": null,
+     "rule_id": "freshDeploymentRedeemSucceedsAfterDeposit-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 28,
+     "output_files": [
+      "rule_output_24.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 10,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 764
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "freshDeploymentRedeemSucceedsAfterDeposit",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "freshDeploymentRedeemSucceedsAfterDeposit",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule freshDeploymentRed...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 52,
+     "output_files": [
+      "rule_output_24.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 10,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 764
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "freshDeploymentRedeemSucceedsAfterDeposit",
+      "rule_not_vacuous",
+      "sanity check for rule freshDeploymentRed..."
+     ]
+    },
+    {
+     "rule_name": "noPrivilegedCaller",
+     "method_name": null,
+     "rule_id": "noPrivilegedCaller",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "noPrivilegedCaller",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 4,
+     "output_files": [
+      "rule_output_26.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 143,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 555
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "noPrivilegedCaller"
+     ]
+    },
+    {
+     "rule_name": "noPrivilegedCaller",
+     "method_name": null,
+     "rule_id": "noPrivilegedCaller-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 30,
+     "output_files": [
+      "rule_output_108.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 36,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 555
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "noPrivilegedCaller",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "noPrivilegedCaller",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule noPrivilegedCaller...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 154,
+     "output_files": [
+      "rule_output_108.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 36,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 555
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "noPrivilegedCaller",
+      "rule_not_vacuous",
+      "sanity check for rule noPrivilegedCaller..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": null,
+     "rule_id": "vatDustExactAndNeverDecreases",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "vatDustExactAndNeverDecreases",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 3,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 24,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "rule_id": "vatDustExactAndNeverDecreases-permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "contract_name": "SavingsDai",
+     "method_only": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "assert_message": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 31,
+     "output_files": [
+      "rule_output_34.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 422
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "rule_id": "vatDustExactAndNeverDecreases-permit(address,address,uint256,uint256,uint8,bytes32,bytes32)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 73,
+     "output_files": [
+      "rule_output_48.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 124,
+     "output_files": [
+      "rule_output_48.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "permit(address,address,uint256,uint256,bytes)",
+     "rule_id": "vatDustExactAndNeverDecreases-permit(address,address,uint256,uint256,bytes)",
+     "contract_name": "SavingsDai",
+     "method_only": "permit(address,address,uint256,uint256,bytes)",
+     "assert_message": "permit(address,address,uint256,uint256,bytes)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 32,
+     "output_files": [
+      "rule_output_35.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 389
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "permit(address,address,uint256,uint256,bytes)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "permit(address,address,uint256,uint256,bytes)",
+     "rule_id": "vatDustExactAndNeverDecreases-permit(address,address,uint256,uint256,bytes)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "permit(address,address,uint256,uint256,bytes)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 74,
+     "output_files": [
+      "rule_output_49.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "permit(address,address,uint256,uint256,bytes)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "permit(address,address,uint256,uint256,bytes)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "permit(address,address,uint256,uint256,bytes)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 126,
+     "output_files": [
+      "rule_output_49.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "permit(address,address,uint256,uint256,bytes)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "approve(address,uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-approve(address,uint256)",
+     "contract_name": "SavingsDai",
+     "method_only": "approve(address,uint256)",
+     "assert_message": "approve(address,uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 33,
+     "output_files": [
+      "rule_output_27.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 192
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "approve(address,uint256)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "approve(address,uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-approve(address,uint256)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "approve(address,uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 75,
+     "output_files": [
+      "rule_output_38.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "approve(address,uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "approve(address,uint256)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "approve(address,uint256)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 114,
+     "output_files": [
+      "rule_output_38.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "approve(address,uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "transfer(address,uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-transfer(address,uint256)",
+     "contract_name": "SavingsDai",
+     "method_only": "transfer(address,uint256)",
+     "assert_message": "transfer(address,uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 34,
+     "output_files": [
+      "rule_output_33.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 151
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "transfer(address,uint256)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "transfer(address,uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-transfer(address,uint256)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "transfer(address,uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 76,
+     "output_files": [
+      "rule_output_43.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "transfer(address,uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "transfer(address,uint256)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "transfer(address,uint256)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 119,
+     "output_files": [
+      "rule_output_43.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "transfer(address,uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "decreaseAllowance(address,uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-decreaseAllowance(address,uint256)",
+     "contract_name": "SavingsDai",
+     "method_only": "decreaseAllowance(address,uint256)",
+     "assert_message": "decreaseAllowance(address,uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 35,
+     "output_files": [
+      "rule_output_28.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 209
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "decreaseAllowance(address,uint256)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "decreaseAllowance(address,uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-decreaseAllowance(address,uint256)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "decreaseAllowance(address,uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 77,
+     "output_files": [
+      "rule_output_42.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "decreaseAllowance(address,uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "decreaseAllowance(address,uint256)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "decreaseAllowance(address,uint256)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 118,
+     "output_files": [
+      "rule_output_42.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "decreaseAllowance(address,uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "increaseAllowance(address,uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-increaseAllowance(address,uint256)",
+     "contract_name": "SavingsDai",
+     "method_only": "increaseAllowance(address,uint256)",
+     "assert_message": "increaseAllowance(address,uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 36,
+     "output_files": [
+      "rule_output_32.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 200
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "increaseAllowance(address,uint256)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "increaseAllowance(address,uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-increaseAllowance(address,uint256)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "increaseAllowance(address,uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 78,
+     "output_files": [
+      "rule_output_39.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "increaseAllowance(address,uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "increaseAllowance(address,uint256)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "increaseAllowance(address,uint256)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 115,
+     "output_files": [
+      "rule_output_39.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "increaseAllowance(address,uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "mint(uint256,address,uint16)",
+     "rule_id": "vatDustExactAndNeverDecreases-mint(uint256,address,uint16)",
+     "contract_name": "SavingsDai",
+     "method_only": "mint(uint256,address,uint16)",
+     "assert_message": "mint(uint256,address,uint16)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 37,
+     "output_files": [
+      "rule_output_47.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 11,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 325
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "mint(uint256,address,uint16)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "mint(uint256,address,uint16)",
+     "rule_id": "vatDustExactAndNeverDecreases-mint(uint256,address,uint16)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "mint(uint256,address,uint16)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 79,
+     "output_files": [
+      "rule_output_82.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "warning",
+       "message": "Detected one overflow in counter example 0: SavingsDai.sol:145:28 : Unsigned overflow: Sub(R239:bv256 0x1) : [0, 1] -> -1 (width = 256)"
+      }
+     ],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "mint(uint256,address,uint16)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "mint(uint256,address,uint16)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "mint(uint256,address,uint16)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 137,
+     "output_files": [
+      "rule_output_82.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "mint(uint256,address,uint16)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "deposit(uint256,address,uint16)",
+     "rule_id": "vatDustExactAndNeverDecreases-deposit(uint256,address,uint16)",
+     "contract_name": "SavingsDai",
+     "method_only": "deposit(uint256,address,uint16)",
+     "assert_message": "deposit(uint256,address,uint16)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 38,
+     "output_files": [
+      "rule_output_46.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 12,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 304
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "deposit(uint256,address,uint16)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "deposit(uint256,address,uint16)",
+     "rule_id": "vatDustExactAndNeverDecreases-deposit(uint256,address,uint16)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "deposit(uint256,address,uint16)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 80,
+     "output_files": [
+      "rule_output_81.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "deposit(uint256,address,uint16)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "deposit(uint256,address,uint16)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "deposit(uint256,address,uint16)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 138,
+     "output_files": [
+      "rule_output_81.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "deposit(uint256,address,uint16)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "allowance(address,address)",
+     "rule_id": "vatDustExactAndNeverDecreases-allowance(address,address)",
+     "contract_name": "SavingsDai",
+     "method_only": "allowance(address,address)",
+     "assert_message": "allowance(address,address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 39,
+     "output_files": [
+      "rule_output_31.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 65
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "allowance(address,address)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "allowance(address,address)",
+     "rule_id": "vatDustExactAndNeverDecreases-allowance(address,address)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "allowance(address,address)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 81,
+     "output_files": [
+      "rule_output_41.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "allowance(address,address)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "allowance(address,address)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "allowance(address,address)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 117,
+     "output_files": [
+      "rule_output_41.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "allowance(address,address)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "withdraw(uint256,address,address)",
+     "rule_id": "vatDustExactAndNeverDecreases-withdraw(uint256,address,address)",
+     "contract_name": "SavingsDai",
+     "method_only": "withdraw(uint256,address,address)",
+     "assert_message": "withdraw(uint256,address,address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 40,
+     "output_files": [
+      "rule_output_45.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 12,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 340
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "withdraw(uint256,address,address)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "withdraw(uint256,address,address)",
+     "rule_id": "vatDustExactAndNeverDecreases-withdraw(uint256,address,address)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "withdraw(uint256,address,address)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 82,
+     "output_files": [
+      "rule_output_83.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "withdraw(uint256,address,address)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "withdraw(uint256,address,address)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "withdraw(uint256,address,address)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 140,
+     "output_files": [
+      "rule_output_83.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "withdraw(uint256,address,address)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "redeem(uint256,address,address)",
+     "rule_id": "vatDustExactAndNeverDecreases-redeem(uint256,address,address)",
+     "contract_name": "SavingsDai",
+     "method_only": "redeem(uint256,address,address)",
+     "assert_message": "redeem(uint256,address,address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 41,
+     "output_files": [
+      "rule_output_44.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 10,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 354
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "redeem(uint256,address,address)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "redeem(uint256,address,address)",
+     "rule_id": "vatDustExactAndNeverDecreases-redeem(uint256,address,address)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "redeem(uint256,address,address)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 83,
+     "output_files": [
+      "rule_output_80.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "redeem(uint256,address,address)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "redeem(uint256,address,address)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "redeem(uint256,address,address)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 133,
+     "output_files": [
+      "rule_output_80.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "redeem(uint256,address,address)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "totalAssets()",
+     "rule_id": "vatDustExactAndNeverDecreases-totalAssets()",
+     "contract_name": "SavingsDai",
+     "method_only": "totalAssets()",
+     "assert_message": "totalAssets()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 42,
+     "output_files": [
+      "rule_output_36.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 274
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "totalAssets()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "totalAssets()",
+     "rule_id": "vatDustExactAndNeverDecreases-totalAssets()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "totalAssets()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 84,
+     "output_files": [
+      "rule_output_50.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "totalAssets()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "totalAssets()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "totalAssets()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 127,
+     "output_files": [
+      "rule_output_50.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "totalAssets()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "dai()",
+     "rule_id": "vatDustExactAndNeverDecreases-dai()",
+     "contract_name": "SavingsDai",
+     "method_only": "dai()",
+     "assert_message": "dai()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 43,
+     "output_files": [
+      "rule_output_29.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 71
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "dai()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "dai()",
+     "rule_id": "vatDustExactAndNeverDecreases-dai()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "dai()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 85,
+     "output_files": [
+      "rule_output_40.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "dai()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "dai()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "dai()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 116,
+     "output_files": [
+      "rule_output_40.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "dai()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "deploymentChainId()",
+     "rule_id": "vatDustExactAndNeverDecreases-deploymentChainId()",
+     "contract_name": "SavingsDai",
+     "method_only": "deploymentChainId()",
+     "assert_message": "deploymentChainId()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 44,
+     "output_files": [
+      "rule_output_30.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 82
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "deploymentChainId()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "deploymentChainId()",
+     "rule_id": "vatDustExactAndNeverDecreases-deploymentChainId()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "deploymentChainId()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 86,
+     "output_files": [
+      "rule_output_37.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "deploymentChainId()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "deploymentChainId()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "deploymentChainId()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 113,
+     "output_files": [
+      "rule_output_37.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "deploymentChainId()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "daiJoin()",
+     "rule_id": "vatDustExactAndNeverDecreases-daiJoin()",
+     "contract_name": "SavingsDai",
+     "method_only": "daiJoin()",
+     "assert_message": "daiJoin()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 45,
+     "output_files": [
+      "rule_output_51.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "daiJoin()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "daiJoin()",
+     "rule_id": "vatDustExactAndNeverDecreases-daiJoin()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "daiJoin()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 87,
+     "output_files": [
+      "rule_output_56.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "daiJoin()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "daiJoin()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "daiJoin()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 120,
+     "output_files": [
+      "rule_output_56.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "daiJoin()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "symbol()",
+     "rule_id": "vatDustExactAndNeverDecreases-symbol()",
+     "contract_name": "SavingsDai",
+     "method_only": "symbol()",
+     "assert_message": "symbol()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 46,
+     "output_files": [
+      "rule_output_52.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 59
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "symbol()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "symbol()",
+     "rule_id": "vatDustExactAndNeverDecreases-symbol()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "symbol()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 88,
+     "output_files": [
+      "rule_output_58.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "symbol()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "symbol()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "symbol()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 122,
+     "output_files": [
+      "rule_output_58.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "symbol()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "version()",
+     "rule_id": "vatDustExactAndNeverDecreases-version()",
+     "contract_name": "SavingsDai",
+     "method_only": "version()",
+     "assert_message": "version()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 47,
+     "output_files": [
+      "rule_output_55.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 60
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "version()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "version()",
+     "rule_id": "vatDustExactAndNeverDecreases-version()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "version()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 89,
+     "output_files": [
+      "rule_output_60.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "version()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "version()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "version()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 125,
+     "output_files": [
+      "rule_output_60.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "version()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "pot()",
+     "rule_id": "vatDustExactAndNeverDecreases-pot()",
+     "contract_name": "SavingsDai",
+     "method_only": "pot()",
+     "assert_message": "pot()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 48,
+     "output_files": [
+      "rule_output_53.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 72
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "pot()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "pot()",
+     "rule_id": "vatDustExactAndNeverDecreases-pot()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "pot()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 90,
+     "output_files": [
+      "rule_output_57.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "pot()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "pot()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "pot()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 121,
+     "output_files": [
+      "rule_output_57.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "pot()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "asset()",
+     "rule_id": "vatDustExactAndNeverDecreases-asset()",
+     "contract_name": "SavingsDai",
+     "method_only": "asset()",
+     "assert_message": "asset()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 49,
+     "output_files": [
+      "rule_output_54.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 270
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "asset()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "asset()",
+     "rule_id": "vatDustExactAndNeverDecreases-asset()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "asset()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 91,
+     "output_files": [
+      "rule_output_59.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "asset()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "asset()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "asset()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 123,
+     "output_files": [
+      "rule_output_59.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "asset()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "vat()",
+     "rule_id": "vatDustExactAndNeverDecreases-vat()",
+     "contract_name": "SavingsDai",
+     "method_only": "vat()",
+     "assert_message": "vat()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 50,
+     "output_files": [
+      "rule_output_61.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 69
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "vat()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "vat()",
+     "rule_id": "vatDustExactAndNeverDecreases-vat()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "vat()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 92,
+     "output_files": [
+      "rule_output_67.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "vat()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "vat()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "vat()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 128,
+     "output_files": [
+      "rule_output_67.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "vat()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "DOMAIN_SEPARATOR()",
+     "rule_id": "vatDustExactAndNeverDecreases-DOMAIN_SEPARATOR()",
+     "contract_name": "SavingsDai",
+     "method_only": "DOMAIN_SEPARATOR()",
+     "assert_message": "DOMAIN_SEPARATOR()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 51,
+     "output_files": [
+      "rule_output_63.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 115
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "DOMAIN_SEPARATOR()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "DOMAIN_SEPARATOR()",
+     "rule_id": "vatDustExactAndNeverDecreases-DOMAIN_SEPARATOR()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "DOMAIN_SEPARATOR()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 93,
+     "output_files": [
+      "rule_output_70.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "DOMAIN_SEPARATOR()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "DOMAIN_SEPARATOR()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "DOMAIN_SEPARATOR()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 131,
+     "output_files": [
+      "rule_output_70.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "DOMAIN_SEPARATOR()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "decimals()",
+     "rule_id": "vatDustExactAndNeverDecreases-decimals()",
+     "contract_name": "SavingsDai",
+     "method_only": "decimals()",
+     "assert_message": "decimals()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 53,
+     "output_files": [
+      "rule_output_64.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 61
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "decimals()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "decimals()",
+     "rule_id": "vatDustExactAndNeverDecreases-decimals()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "decimals()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 94,
+     "output_files": [
+      "rule_output_68.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "decimals()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "decimals()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "decimals()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 129,
+     "output_files": [
+      "rule_output_68.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "decimals()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "PERMIT_TYPEHASH()",
+     "rule_id": "vatDustExactAndNeverDecreases-PERMIT_TYPEHASH()",
+     "contract_name": "SavingsDai",
+     "method_only": "PERMIT_TYPEHASH()",
+     "assert_message": "PERMIT_TYPEHASH()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 55,
+     "output_files": [
+      "rule_output_62.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 84
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "PERMIT_TYPEHASH()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "PERMIT_TYPEHASH()",
+     "rule_id": "vatDustExactAndNeverDecreases-PERMIT_TYPEHASH()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "PERMIT_TYPEHASH()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 95,
+     "output_files": [
+      "rule_output_69.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "PERMIT_TYPEHASH()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "PERMIT_TYPEHASH()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "PERMIT_TYPEHASH()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 130,
+     "output_files": [
+      "rule_output_69.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "PERMIT_TYPEHASH()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "totalSupply()",
+     "rule_id": "vatDustExactAndNeverDecreases-totalSupply()",
+     "contract_name": "SavingsDai",
+     "method_only": "totalSupply()",
+     "assert_message": "totalSupply()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 56,
+     "output_files": [
+      "rule_output_65.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 62
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "totalSupply()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "totalSupply()",
+     "rule_id": "vatDustExactAndNeverDecreases-totalSupply()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "totalSupply()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 96,
+     "output_files": [
+      "rule_output_71.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "totalSupply()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "totalSupply()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "totalSupply()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 132,
+     "output_files": [
+      "rule_output_71.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "totalSupply()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "name()",
+     "rule_id": "vatDustExactAndNeverDecreases-name()",
+     "contract_name": "SavingsDai",
+     "method_only": "name()",
+     "assert_message": "name()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 57,
+     "output_files": [
+      "rule_output_66.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 58
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "name()"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "name()",
+     "rule_id": "vatDustExactAndNeverDecreases-name()-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "name()",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 97,
+     "output_files": [
+      "rule_output_88.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "name()",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "name()",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "name()",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 134,
+     "output_files": [
+      "rule_output_88.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "name()",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "convertToAssets(uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-convertToAssets(uint256)",
+     "contract_name": "SavingsDai",
+     "method_only": "convertToAssets(uint256)",
+     "assert_message": "convertToAssets(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 58,
+     "output_files": [
+      "rule_output_76.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 284
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "convertToAssets(uint256)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "convertToAssets(uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-convertToAssets(uint256)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "convertToAssets(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 98,
+     "output_files": [
+      "rule_output_100.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "convertToAssets(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "convertToAssets(uint256)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "convertToAssets(uint256)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 146,
+     "output_files": [
+      "rule_output_100.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "convertToAssets(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "previewDeposit(uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-previewDeposit(uint256)",
+     "contract_name": "SavingsDai",
+     "method_only": "previewDeposit(uint256)",
+     "assert_message": "previewDeposit(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 59,
+     "output_files": [
+      "rule_output_73.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 294
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "previewDeposit(uint256)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "previewDeposit(uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-previewDeposit(uint256)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "previewDeposit(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 99,
+     "output_files": [
+      "rule_output_97.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "previewDeposit(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "previewDeposit(uint256)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "previewDeposit(uint256)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 143,
+     "output_files": [
+      "rule_output_97.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "previewDeposit(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "convertToShares(uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-convertToShares(uint256)",
+     "contract_name": "SavingsDai",
+     "method_only": "convertToShares(uint256)",
+     "assert_message": "convertToShares(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 60,
+     "output_files": [
+      "rule_output_77.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 278
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "convertToShares(uint256)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "convertToShares(uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-convertToShares(uint256)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "convertToShares(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 100,
+     "output_files": [
+      "rule_output_101.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "convertToShares(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "convertToShares(uint256)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "convertToShares(uint256)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 147,
+     "output_files": [
+      "rule_output_101.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "convertToShares(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "previewMint(uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-previewMint(uint256)",
+     "contract_name": "SavingsDai",
+     "method_only": "previewMint(uint256)",
+     "assert_message": "previewMint(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 61,
+     "output_files": [
+      "rule_output_74.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 313
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "previewMint(uint256)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "previewMint(uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-previewMint(uint256)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "previewMint(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 101,
+     "output_files": [
+      "rule_output_98.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "previewMint(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "previewMint(uint256)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "previewMint(uint256)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 144,
+     "output_files": [
+      "rule_output_98.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "previewMint(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "previewRedeem(uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-previewRedeem(uint256)",
+     "contract_name": "SavingsDai",
+     "method_only": "previewRedeem(uint256)",
+     "assert_message": "previewRedeem(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 62,
+     "output_files": [
+      "rule_output_78.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 350
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "previewRedeem(uint256)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "previewRedeem(uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-previewRedeem(uint256)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "previewRedeem(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 102,
+     "output_files": [
+      "rule_output_102.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "previewRedeem(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "previewRedeem(uint256)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "previewRedeem(uint256)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 148,
+     "output_files": [
+      "rule_output_102.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "previewRedeem(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "previewWithdraw(uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-previewWithdraw(uint256)",
+     "contract_name": "SavingsDai",
+     "method_only": "previewWithdraw(uint256)",
+     "assert_message": "previewWithdraw(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 63,
+     "output_files": [
+      "rule_output_84.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 334
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "previewWithdraw(uint256)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "previewWithdraw(uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-previewWithdraw(uint256)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "previewWithdraw(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 103,
+     "output_files": [
+      "rule_output_103.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "previewWithdraw(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "previewWithdraw(uint256)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "previewWithdraw(uint256)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 149,
+     "output_files": [
+      "rule_output_103.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "previewWithdraw(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "maxDeposit(address)",
+     "rule_id": "vatDustExactAndNeverDecreases-maxDeposit(address)",
+     "contract_name": "SavingsDai",
+     "method_only": "maxDeposit(address)",
+     "assert_message": "maxDeposit(address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 64,
+     "output_files": [
+      "rule_output_72.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 290
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "maxDeposit(address)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "maxDeposit(address)",
+     "rule_id": "vatDustExactAndNeverDecreases-maxDeposit(address)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "maxDeposit(address)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 104,
+     "output_files": [
+      "rule_output_90.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "maxDeposit(address)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "maxDeposit(address)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "maxDeposit(address)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 135,
+     "output_files": [
+      "rule_output_90.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "maxDeposit(address)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "maxRedeem(address)",
+     "rule_id": "vatDustExactAndNeverDecreases-maxRedeem(address)",
+     "contract_name": "SavingsDai",
+     "method_only": "maxRedeem(address)",
+     "assert_message": "maxRedeem(address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 65,
+     "output_files": [
+      "rule_output_75.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 346
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "maxRedeem(address)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "maxRedeem(address)",
+     "rule_id": "vatDustExactAndNeverDecreases-maxRedeem(address)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "maxRedeem(address)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 105,
+     "output_files": [
+      "rule_output_91.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "maxRedeem(address)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "maxRedeem(address)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "maxRedeem(address)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 136,
+     "output_files": [
+      "rule_output_91.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "maxRedeem(address)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "maxWithdraw(address)",
+     "rule_id": "vatDustExactAndNeverDecreases-maxWithdraw(address)",
+     "contract_name": "SavingsDai",
+     "method_only": "maxWithdraw(address)",
+     "assert_message": "maxWithdraw(address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 66,
+     "output_files": [
+      "rule_output_85.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 330
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "maxWithdraw(address)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "maxWithdraw(address)",
+     "rule_id": "vatDustExactAndNeverDecreases-maxWithdraw(address)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "maxWithdraw(address)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 106,
+     "output_files": [
+      "rule_output_104.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "maxWithdraw(address)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "maxWithdraw(address)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "maxWithdraw(address)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 150,
+     "output_files": [
+      "rule_output_104.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "maxWithdraw(address)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "maxMint(address)",
+     "rule_id": "vatDustExactAndNeverDecreases-maxMint(address)",
+     "contract_name": "SavingsDai",
+     "method_only": "maxMint(address)",
+     "assert_message": "maxMint(address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 67,
+     "output_files": [
+      "rule_output_79.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 309
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "maxMint(address)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "maxMint(address)",
+     "rule_id": "vatDustExactAndNeverDecreases-maxMint(address)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "maxMint(address)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 107,
+     "output_files": [
+      "rule_output_92.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "maxMint(address)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "maxMint(address)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "maxMint(address)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 139,
+     "output_files": [
+      "rule_output_92.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "maxMint(address)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "nonces(address)",
+     "rule_id": "vatDustExactAndNeverDecreases-nonces(address)",
+     "contract_name": "SavingsDai",
+     "method_only": "nonces(address)",
+     "assert_message": "nonces(address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 68,
+     "output_files": [
+      "rule_output_86.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 66
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "nonces(address)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "nonces(address)",
+     "rule_id": "vatDustExactAndNeverDecreases-nonces(address)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "nonces(address)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 108,
+     "output_files": [
+      "rule_output_93.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "nonces(address)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "nonces(address)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "nonces(address)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 141,
+     "output_files": [
+      "rule_output_93.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "nonces(address)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "balanceOf(address)",
+     "rule_id": "vatDustExactAndNeverDecreases-balanceOf(address)",
+     "contract_name": "SavingsDai",
+     "method_only": "balanceOf(address)",
+     "assert_message": "balanceOf(address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 69,
+     "output_files": [
+      "rule_output_87.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 64
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "balanceOf(address)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "balanceOf(address)",
+     "rule_id": "vatDustExactAndNeverDecreases-balanceOf(address)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "balanceOf(address)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 109,
+     "output_files": [
+      "rule_output_94.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "balanceOf(address)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "balanceOf(address)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "balanceOf(address)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 142,
+     "output_files": [
+      "rule_output_94.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "balanceOf(address)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "deposit(uint256,address)",
+     "rule_id": "vatDustExactAndNeverDecreases-deposit(uint256,address)",
+     "contract_name": "SavingsDai",
+     "method_only": "deposit(uint256,address)",
+     "assert_message": "deposit(uint256,address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 70,
+     "output_files": [
+      "rule_output_95.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 298
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "deposit(uint256,address)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "deposit(uint256,address)",
+     "rule_id": "vatDustExactAndNeverDecreases-deposit(uint256,address)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "deposit(uint256,address)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 110,
+     "output_files": [
+      "rule_output_106.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "deposit(uint256,address)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "deposit(uint256,address)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "deposit(uint256,address)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 152,
+     "output_files": [
+      "rule_output_106.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "deposit(uint256,address)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "mint(uint256,address)",
+     "rule_id": "vatDustExactAndNeverDecreases-mint(uint256,address)",
+     "contract_name": "SavingsDai",
+     "method_only": "mint(uint256,address)",
+     "assert_message": "mint(uint256,address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 71,
+     "output_files": [
+      "rule_output_96.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 319
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "mint(uint256,address)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "mint(uint256,address)",
+     "rule_id": "vatDustExactAndNeverDecreases-mint(uint256,address)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "mint(uint256,address)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 111,
+     "output_files": [
+      "rule_output_107.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "warning",
+       "message": "Detected one overflow in counter example 0: SavingsDai.sol:145:28 : Unsigned overflow: Sub(R234:bv256 0x1) : [0, 1] -> -1 (width = 256)"
+      }
+     ],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "mint(uint256,address)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "mint(uint256,address)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "mint(uint256,address)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 151,
+     "output_files": [
+      "rule_output_107.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "mint(uint256,address)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "transferFrom(address,address,uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-transferFrom(address,address,uint256)",
+     "contract_name": "SavingsDai",
+     "method_only": "transferFrom(address,address,uint256)",
+     "assert_message": "transferFrom(address,address,uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 72,
+     "output_files": [
+      "rule_output_89.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "src/SavingsDai.sol",
+      "line": 166
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "transferFrom(address,address,uint256)",
+     "rule_id": "vatDustExactAndNeverDecreases-transferFrom(address,address,uint256)-rule_not_vacuous",
+     "contract_name": "SavingsDai",
+     "method_only": "transferFrom(address,address,uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 112,
+     "output_files": [
+      "rule_output_99.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "transferFrom(address,address,uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "vatDustExactAndNeverDecreases",
+     "method_name": "transferFrom(address,address,uint256)",
+     "rule_id": null,
+     "contract_name": "SavingsDai",
+     "method_only": "transferFrom(address,address,uint256)",
+     "assert_message": "sanity check for rule vatDustExactAndNev...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 145,
+     "output_files": [
+      "rule_output_99.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "line": 497
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "vatDustExactAndNeverDecreases",
+      "transferFrom(address,address,uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule vatDustExactAndNev..."
+     ]
+    }
+   ],
+   "other": []
+  },
+  "alerts_by_type": {
+   "CVL": [
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:538:19: transfer is called with `@withrevert`, it's return values [b0] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 538,
+       "col": 19
+      },
+      "end": {
+       "line": 538,
+       "col": 60
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:586"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:539:24: transferFrom is called with `@withrevert`, it's return values [b1] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 539,
+       "col": 24
+      },
+      "end": {
+       "line": 539,
+       "col": 73
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:596"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:540:24: approve is called with `@withrevert`, it's return values [b2] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 540,
+       "col": 24
+      },
+      "end": {
+       "line": 540,
+       "col": 64
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:601"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:541:24: increaseAllowance is called with `@withrevert`, it's return values [b3] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 541,
+       "col": 24
+      },
+      "end": {
+       "line": 541,
+       "col": 74
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:606"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:542:24: decreaseAllowance is called with `@withrevert`, it's return values [b4] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 542,
+       "col": 24
+      },
+      "end": {
+       "line": 542,
+       "col": 74
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:611"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:543:24: deposit is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 543,
+       "col": 24
+      },
+      "end": {
+       "line": 543,
+       "col": 60
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:616"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:544:24: deposit is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 544,
+       "col": 24
+      },
+      "end": {
+       "line": 544,
+       "col": 65
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:620"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:545:24: mint is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 545,
+       "col": 24
+      },
+      "end": {
+       "line": 545,
+       "col": 57
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:625"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:546:24: mint is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 546,
+       "col": 24
+      },
+      "end": {
+       "line": 546,
+       "col": 62
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:629"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:547:24: withdraw is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 547,
+       "col": 24
+      },
+      "end": {
+       "line": 547,
+       "col": 65
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:633"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:548:25: redeem is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 548,
+       "col": 25
+      },
+      "end": {
+       "line": 548,
+       "col": 64
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:638"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:603:58: DOMAIN_SEPARATOR is called with `@withrevert`, it's return values [h] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 603,
+       "col": 58
+      },
+      "end": {
+       "line": 603,
+       "col": 93
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:642"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:604:62: PERMIT_TYPEHASH is called with `@withrevert`, it's return values [h] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 604,
+       "col": 62
+      },
+      "end": {
+       "line": 604,
+       "col": 96
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:647"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:605:58: totalAssets is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 605,
+       "col": 58
+      },
+      "end": {
+       "line": 605,
+       "col": 90
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:651"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:606:69: convertToShares is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 606,
+       "col": 69
+      },
+      "end": {
+       "line": 606,
+       "col": 108
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:655"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:607:69: convertToAssets is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 607,
+       "col": 69
+      },
+      "end": {
+       "line": 607,
+       "col": 108
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:659"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:608:64: maxDeposit is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 608,
+       "col": 64
+      },
+      "end": {
+       "line": 608,
+       "col": 98
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:663"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:609:68: previewDeposit is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 609,
+       "col": 68
+      },
+      "end": {
+       "line": 609,
+       "col": 106
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:668"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:610:61: maxMint is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 610,
+       "col": 61
+      },
+      "end": {
+       "line": 610,
+       "col": 92
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:672"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:611:65: previewMint is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 611,
+       "col": 65
+      },
+      "end": {
+       "line": 611,
+       "col": 100
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:676"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:612:65: maxWithdraw is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 612,
+       "col": 65
+      },
+      "end": {
+       "line": 612,
+       "col": 100
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:680"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:613:69: previewWithdraw is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 613,
+       "col": 69
+      },
+      "end": {
+       "line": 613,
+       "col": 108
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:684"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:614:63: maxRedeem is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 614,
+       "col": 63
+      },
+      "end": {
+       "line": 614,
+       "col": 96
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:689"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file construction-and-immutable-dependencies.spec:615:67: previewRedeem is called with `@withrevert`, it's return values [ret] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/construction-and-immutable-dependencies.spec",
+      "start": {
+       "line": 615,
+       "col": 67
+      },
+      "end": {
+       "line": 615,
+       "col": 104
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:10:23:693"
+    }
+   ],
+   "General": [
+    {
+     "type": "General",
+     "message": "Warning: The generic preserved block for the invariant initialStateIsEmpty does not apply to any method",
+     "severity": "WARNING",
+     "jumpToDefinition": null,
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/",
+     "timeStamp": "02/12/2026-20:10:23:941"
+    },
+    {
+     "type": "General",
+     "message": "Warning: The generic preserved block for the invariant deploymentChainIdIsConstructionChainId does not apply to any method",
+     "severity": "WARNING",
+     "jumpToDefinition": null,
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/",
+     "timeStamp": "02/12/2026-20:10:23:956"
+    }
+   ]
+  }
+ }
+}

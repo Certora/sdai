@@ -1,0 +1,753 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Assumption": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "justified": {
+          "title": "Justified",
+          "type": "boolean"
+        },
+        "justification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Justification"
+        }
+      },
+      "required": [
+        "text",
+        "justified"
+      ],
+      "title": "Assumption",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "property": {
+          "description": "Property id.",
+          "title": "Property",
+          "type": "string"
+        },
+        "how": {
+          "description": "How this property's result shows the finding.",
+          "title": "How",
+          "type": "string"
+        },
+        "rules": {
+          "description": "The property's rules whose results show the finding.",
+          "items": {
+            "$ref": "#/$defs/RuleResult"
+          },
+          "minItems": 1,
+          "title": "Rules",
+          "type": "array"
+        }
+      },
+      "required": [
+        "property",
+        "how",
+        "rules"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "FaithfulnessStatus": {
+      "enum": [
+        "exact",
+        "partial",
+        "wrong"
+      ],
+      "type": "string"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable within the run, e.g. F01.",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "The finding in one line.",
+          "title": "Title",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/SeverityTier"
+        },
+        "trust_class": {
+          "$ref": "#/$defs/TrustClass"
+        },
+        "trusted_precondition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required when trust_class is trusted_party: which trusted role must act and how.",
+          "title": "Trusted Precondition"
+        },
+        "description": {
+          "description": "What is wrong, in the code's terms, with file:line references.",
+          "title": "Description",
+          "type": "string"
+        },
+        "impact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The harm the finding does.",
+          "title": "Impact"
+        },
+        "justification": {
+          "$ref": "#/$defs/Justification"
+        },
+        "severity_justification": {
+          "$ref": "#/$defs/SeverityJustification"
+        },
+        "recommendation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recommendation"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "merged_from": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/MergedFrom"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Provenance: the unit findings merged into this finding. Report-facing text never cites them.",
+          "title": "Merged From"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "severity",
+        "trust_class",
+        "description",
+        "justification",
+        "severity_justification",
+        "evidence"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Gap": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "Properties"
+        }
+      },
+      "required": [
+        "description",
+        "properties"
+      ],
+      "title": "Gap",
+      "type": "object"
+    },
+    "ImpactLevel": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "none"
+      ],
+      "type": "string"
+    },
+    "Justification": {
+      "additionalProperties": false,
+      "description": "Why this is a real finding.",
+      "properties": {
+        "pre_state": {
+          "description": "The state the scenario starts from, with concrete values from the counterexample.",
+          "title": "Pre State",
+          "type": "string"
+        },
+        "steps": {
+          "description": "The calls, in order, and who makes them.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "reachability": {
+          "description": "How the pre-state is reached through real calls from deployment, not only from arbitrary harness state. Where the run did not establish it, say so.",
+          "title": "Reachability",
+          "type": "string"
+        },
+        "not_a_model_artefact": {
+          "description": "Why the behaviour does not come from a summary, mock, harness or model of an external contract; or which real behaviour the model reproduces.",
+          "title": "Not A Model Artefact",
+          "type": "string"
+        },
+        "configuration": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The parameters or external setup the scenario needs, and whether they are plausible or documented.",
+          "title": "Configuration"
+        }
+      },
+      "required": [
+        "pre_state",
+        "steps",
+        "reachability",
+        "not_a_model_artefact"
+      ],
+      "title": "Justification",
+      "type": "object"
+    },
+    "LikelihoodLevel": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "type": "string"
+    },
+    "MergedFrom": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "description": "Full unit (property group) name.",
+          "title": "Unit",
+          "type": "string"
+        },
+        "finding": {
+          "description": "The unit's own finding id.",
+          "title": "Finding",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit",
+        "finding"
+      ],
+      "title": "MergedFrom",
+      "type": "object"
+    },
+    "Model": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "source": {
+          "description": "Where the modelled behaviour was taken from: a dependency path, a fetched repository at a commit, or 'interface and documentation only'.",
+          "title": "Source",
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "$ref": "#/$defs/Assumption"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "properties": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Property ids whose verdict rests on this model.",
+          "title": "Properties"
+        }
+      },
+      "required": [
+        "name",
+        "source",
+        "assumptions"
+      ],
+      "title": "Model",
+      "type": "object"
+    },
+    "Mutant": {
+      "additionalProperties": false,
+      "description": "A small bug injected into the main contract to violate the property, and whether the\nproperty's rules catch it.",
+      "properties": {
+        "mutant_class": {
+          "$ref": "#/$defs/MutantClass",
+          "description": "scene_assumption: changes a value the verification setup might treat as fixed. border_callsite: changes how the contract handles a value crossing an external call. syntactic: an operator or constant tweak."
+        },
+        "status": {
+          "$ref": "#/$defs/MutantStatus",
+          "description": "killed: a rule verified on the original is violated on the mutant. survived: every rule is still verified, a blind spot of the rules. no_signal: a rule of the property is not verified on the original (violated, timed out or without a verdict), so the mutant cannot be judged. inconclusive: a rule timed out or failed on the mutant. not_run: the mutant was not run."
+        },
+        "rationale": {
+          "description": "The bug, in one line.",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "change": {
+          "$ref": "#/$defs/MutantChange"
+        },
+        "killed_by": {
+          "description": "The rules violated on the mutant.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Killed By",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The scenario under which a survivor violates the property, or why there is no signal or no verdict.",
+          "title": "Note"
+        },
+        "prover_links": {
+          "description": "One link per prover job that ran the mutant.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Prover Links",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mutant_class",
+        "status",
+        "rationale",
+        "change",
+        "killed_by",
+        "prover_links"
+      ],
+      "title": "Mutant",
+      "type": "object"
+    },
+    "MutantChange": {
+      "additionalProperties": false,
+      "properties": {
+        "old": {
+          "description": "The snippet of the main contract the mutant replaces.",
+          "title": "Old",
+          "type": "string"
+        },
+        "new": {
+          "description": "Its replacement, which introduces the bug.",
+          "title": "New",
+          "type": "string"
+        }
+      },
+      "required": [
+        "old",
+        "new"
+      ],
+      "title": "MutantChange",
+      "type": "object"
+    },
+    "MutantClass": {
+      "enum": [
+        "scene_assumption",
+        "border_callsite",
+        "syntactic"
+      ],
+      "type": "string"
+    },
+    "MutantStatus": {
+      "enum": [
+        "not_run",
+        "killed",
+        "survived",
+        "no_signal",
+        "inconclusive"
+      ],
+      "type": "string"
+    },
+    "Property": {
+      "additionalProperties": false,
+      "description": "The outcome of one property of the suite.",
+      "properties": {
+        "id": {
+          "description": "The property's id in the suite.",
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/PropertyStatus"
+        },
+        "status_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required, at least 20 characters, unless status is verified or violated. partial: the part of the property left out and why. not_proven: what was tried and why it did not produce a verdict. skipped: why it was not formalised. dropped: why the property was removed from the input list (duplicate, out of scope, wrong for this contract, ...).",
+          "title": "Status Note"
+        },
+        "rules": {
+          "description": "Every rule tagged with the property's id (@property), with its result. At least one when status is verified, violated or partial; none when skipped or dropped.",
+          "items": {
+            "$ref": "#/$defs/RuleResult"
+          },
+          "title": "Rules",
+          "type": "array"
+        },
+        "findings": {
+          "description": "Finding ids this property's results show.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "faithfulness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FaithfulnessStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whether the rules state the property. exact: together they assert exactly what the property states. partial: they assert only part of it, or one part wrongly with no other rule covering it. wrong: they do not assert it. null exactly when the property has no rules."
+        },
+        "mutants": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Mutant"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mutation testing of the property's rules; absent when none ran.",
+          "title": "Mutants"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "rules",
+        "findings",
+        "faithfulness"
+      ],
+      "title": "Property",
+      "type": "object"
+    },
+    "PropertyStatus": {
+      "enum": [
+        "verified",
+        "violated",
+        "partial",
+        "not_proven",
+        "skipped",
+        "dropped"
+      ],
+      "type": "string"
+    },
+    "RuleOutcome": {
+      "enum": [
+        "verified",
+        "violated",
+        "timeout",
+        "error",
+        "unknown",
+        "sanity_failed"
+      ],
+      "type": "string"
+    },
+    "RuleResult": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "spec": {
+          "description": "Spec path in the results repository.",
+          "title": "Spec",
+          "type": "string"
+        },
+        "conf": {
+          "description": "Conf path in the results repository the job ran.",
+          "title": "Conf",
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/RuleOutcome"
+        },
+        "job_url": {
+          "description": "The final prover job for this rule's current text. Its sources and conf match the results repository.",
+          "title": "Job Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule",
+        "spec",
+        "conf",
+        "result",
+        "job_url"
+      ],
+      "title": "RuleResult",
+      "type": "object"
+    },
+    "Run": {
+      "additionalProperties": false,
+      "description": "The run. Its specs, confs and harnesses are in the results repository: the source tree at\n``source.commit`` plus those files and nothing else. Every path in the file is relative to\nthat repository's root.",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/SourceRepository"
+        },
+        "main_contract": {
+          "description": "path/to/File.sol:Contract",
+          "pattern": "^[^:]+\\.sol:\\w+$",
+          "title": "Main Contract",
+          "type": "string"
+        },
+        "property_suite": {
+          "description": "Path in the results repository of the *.property-suite.json the run verified. Its properties are the statements of properties[].",
+          "title": "Property Suite",
+          "type": "string"
+        },
+        "skill_version": {
+          "title": "Skill Version",
+          "type": "string"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "property_generator_run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Runs API id of the hosted property generator run the properties came from; null when it did not run.",
+          "title": "Property Generator Run Id"
+        }
+      },
+      "required": [
+        "source",
+        "main_contract",
+        "property_suite",
+        "skill_version",
+        "generated_at"
+      ],
+      "title": "Run",
+      "type": "object"
+    },
+    "SeverityJustification": {
+      "additionalProperties": false,
+      "properties": {
+        "impact": {
+          "$ref": "#/$defs/ImpactLevel"
+        },
+        "likelihood": {
+          "$ref": "#/$defs/LikelihoodLevel"
+        },
+        "reasoning": {
+          "title": "Reasoning",
+          "type": "string"
+        }
+      },
+      "required": [
+        "impact",
+        "likelihood",
+        "reasoning"
+      ],
+      "title": "SeverityJustification",
+      "type": "object"
+    },
+    "SeverityTier": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "informational"
+      ],
+      "type": "string"
+    },
+    "SourceRepository": {
+      "additionalProperties": false,
+      "description": "The project as its owners published it: the code the findings are about.",
+      "properties": {
+        "repository": {
+          "description": "Git URL of the project's repository.",
+          "title": "Repository",
+          "type": "string"
+        },
+        "commit": {
+          "description": "The commit the run verified.",
+          "pattern": "^[0-9a-f]{40}$",
+          "title": "Commit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "repository",
+        "commit"
+      ],
+      "title": "SourceRepository",
+      "type": "object"
+    },
+    "TrustClass": {
+      "enum": [
+        "unprivileged",
+        "trusted_party",
+        "self_harm"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "certora-autoprover-results/1",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "certora-autoprover-results/1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "run": {
+      "$ref": "#/$defs/Run"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Property"
+      },
+      "description": "One entry per property of the suite.",
+      "title": "Properties"
+    },
+    "models": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/Model"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Models of external contracts the verdicts rest on.",
+      "title": "Models"
+    },
+    "gaps": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/Gap"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Code paths or properties the prover could not check, and why.",
+      "title": "Gaps"
+    }
+  },
+  "required": [
+    "schema",
+    "run",
+    "findings",
+    "properties"
+  ],
+  "title": "Results of one verification run of one main contract",
+  "type": "object"
+}

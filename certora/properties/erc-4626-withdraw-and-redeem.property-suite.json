@@ -1,0 +1,50 @@
+{
+ "component": {
+  "name": "ERC-4626 withdraw and redeem",
+  "description": "Exit from the vault: withdraw of an exact amount of DAI and redeem of an exact number of shares, burning the owner's shares (with allowance when delegated), exiting them from the Pot and sending DAI to the receiver through DaiJoin."
+ },
+ "properties": [
+  {
+   "id": "exit_to_vault_or_zero_receiver_destroys_value",
+   "sort": "attack_vector",
+   "description": "Unlike deposit and mint, withdraw and redeem accept receiver == SavingsDai and receiver == address(0). Property: a successful exit never leaves the burned value permanently unreachable, so the receiver is never SavingsDai or address(0). Otherwise, an exit to SavingsDai burns the owner's shares and leaves DAI in the vault with no sweep and not counted in totalAssets. An approved spender could do this to destroy the owner's value. (Involves: ERC-4626 withdraw and redeem, DaiJoin, Dai.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "full_redeem_clears_position",
+   "sort": "safety_property",
+   "description": "redeem(balanceOf[o], r, o), called by o or by a spender with allowance >= balanceOf[o], leaves balanceOf[o] == 0. Residual shares left after withdraw(maxWithdraw(o)) can always be cleared with redeem(balanceOf[o]). (Involves: ERC-4626 withdraw and redeem, Pot, DaiJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "exact_dai_to_receiver_param",
+   "sort": "safety_property",
+   "description": "A successful withdraw(assets, receiver, owner) sends exactly assets ERC-20 DAI to the receiver argument via daiJoin.exit(receiver, assets). A successful redeem sends exactly its returned assets to the receiver. The DAI never goes to msg.sender or owner unless one of them is the receiver. The vault's own DAI balance does not change unless receiver == SavingsDai. (Involves: ERC-4626 withdraw and redeem, DaiJoin, Dai.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "exits_survive_maker_shutdown",
+   "sort": "safety_property",
+   "description": "Suppose Maker shutdown has occurred: the Pot is caged with dsr = RAY, DaiJoin live == 0 and the Vat not live, while pot.drip, pot.exit, Vat internal moves and daiJoin.exit remain callable. Then redeem(balanceOf[owner], receiver, owner) and withdraw(maxWithdraw(owner), receiver, owner) succeed and pay the holder its full share value at the current chi. No call on the withdraw/redeem path requires the system to be live (for example DaiJoin.join or a live-gated Pot function). Only deposit and mint may become unavailable. (Involves: ERC-4626 withdraw and redeem, Pot, DaiJoin, Vat.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "burn_settled_before_external_calls",
+   "sort": "safety_property",
+   "description": "When withdraw or redeem calls pot.exit and daiJoin.exit, balanceOf[owner], totalSupply and the allowance have already been reduced. Any view an external party reads at that moment (balanceOf, totalSupply, maxRedeem) reflects the burned state. totalSupply == pie after pot.exit returns. (Involves: ERC-4626 withdraw and redeem, Pot, DaiJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "redeem_nonzero_shares_nonzero_assets",
+   "sort": "safety_property",
+   "description": "If effectiveChi >= RAY, redeem(shares > 0, r, o) either reverts or pays at least `shares` DAI. In particular, a holder never burns non-zero shares for zero DAI. (Involves: ERC-4626 withdraw and redeem, Pot.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "exit_amounts_independent_of_caller",
+   "sort": "safety_property",
+   "description": "Given identical arguments and starting state, an exit called by the owner and one called by an approved spender compute the same shares and assets, send the same DAI to the receiver and make the same changes to balance, supply and pie. The only difference is the allowance[owner][spender] reduction in the delegated case.",
+   "source": "property_generator"
+  }
+ ]
+}

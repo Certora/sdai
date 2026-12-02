@@ -1,0 +1,269 @@
+{
+ "application_type": "Vault (ERC-4626 tokenized savings wrapper)",
+ "description": "SavingsDai (sDAI) is a non-upgradeable, ownerless ERC-4626 vault over DAI. Deposited DAI is moved through Maker's DaiJoin into the Vat and joined into the Pot (Dai Savings Rate); each sDAI share corresponds to one unit of normalized Pot balance (pie) held by the vault. Shares are an ERC-20 token with EIP-2612/EIP-1271 permit.",
+ "explicit_contracts": [
+  {
+   "name": "SavingsDai",
+   "solidity_identifier": "SavingsDai",
+   "path": "src/SavingsDai.sol",
+   "role": "The vault: issues and burns sDAI shares against DAI held in the Maker Pot, and implements the ERC-20 share ledger and permit.",
+   "sort": "singleton",
+   "components": [
+    {
+     "name": "ERC-20 share token",
+     "description": "The sDAI share ledger: balances, total supply, allowances and transfers between holders.",
+     "entry_points": [
+      "transfer",
+      "transferFrom",
+      "approve",
+      "increaseAllowance",
+      "decreaseAllowance",
+      "balanceOf",
+      "allowance",
+      "totalSupply",
+      "name",
+      "symbol",
+      "version",
+      "decimals"
+     ],
+     "state_variables": [
+      "totalSupply",
+      "balanceOf",
+      "allowance"
+     ],
+     "requirements": [
+      "The implementation must move exactly the requested number of shares between sender and recipient and leave every other balance and the total supply unchanged.",
+      "The implementation must refuse transfers to the zero address and to the vault itself.",
+      "The implementation must enforce and consume finite allowances for delegated transfers, treat the maximum allowance as infinite, and not consume allowance when the caller is the owner.",
+      "The implementation must keep the total supply equal to the sum of all balances."
+     ],
+     "interactions": []
+    },
+    {
+     "name": "ERC-4626 deposit and mint",
+     "description": "Entry into the vault: deposit of an exact amount of DAI and mint of an exact number of shares (with referral overloads), pulling DAI from the caller, joining it through DaiJoin into the Pot and minting shares to the receiver.",
+     "entry_points": [
+      "deposit(uint256,address)",
+      "deposit(uint256,address,uint16)",
+      "mint(uint256,address)",
+      "mint(uint256,address,uint16)"
+     ],
+     "state_variables": [
+      "totalSupply",
+      "balanceOf"
+     ],
+     "requirements": [
+      "The implementation must pull exactly the computed DAI from the caller and strand none in the vault.",
+      "The implementation must mint exactly the computed shares to the receiver and join exactly that many into the Pot.",
+      "The implementation must round shares down on deposit and assets up on mint, at the current Pot rate.",
+      "The implementation must reject the zero address and the vault as receiver.",
+      "The implementation must make the referral overloads equivalent to the plain operations."
+     ],
+     "interactions": [
+      {
+       "target": "DAI",
+       "description": "transferFrom of the caller's DAI."
+      },
+      {
+       "target": "DaiJoin",
+       "description": "join of the pulled DAI into Vat DAI."
+      },
+      {
+       "target": "Pot",
+       "description": "drip/chi to get the rate, join of the shares."
+      }
+     ]
+    },
+    {
+     "name": "ERC-4626 withdraw and redeem",
+     "description": "Exit from the vault: withdraw of an exact amount of DAI and redeem of an exact number of shares, burning the owner's shares (with allowance when delegated), exiting them from the Pot and sending DAI to the receiver through DaiJoin.",
+     "entry_points": [
+      "withdraw",
+      "redeem"
+     ],
+     "state_variables": [
+      "totalSupply",
+      "balanceOf",
+      "allowance"
+     ],
+     "requirements": [
+      "The implementation must burn exactly the computed shares from the owner, consuming allowance when the caller is not the owner.",
+      "The implementation must exit exactly that many shares from the Pot and send exactly the computed DAI to the receiver.",
+      "The implementation must round shares up on withdraw and assets down on redeem.",
+      "The implementation must let a holder exit its full position."
+     ],
+     "interactions": [
+      {
+       "target": "Pot",
+       "description": "drip/chi to get the rate, exit of the shares."
+      },
+      {
+       "target": "DaiJoin",
+       "description": "exit of DAI to the receiver."
+      }
+     ]
+    },
+    {
+     "name": "Rate projection and conversions",
+     "description": "The view side of the vault: projection of the Pot rate to the current timestamp and the conversion, preview, limit and totalAssets functions derived from it.",
+     "entry_points": [
+      "totalAssets",
+      "convertToShares",
+      "convertToAssets",
+      "maxDeposit",
+      "maxMint",
+      "maxWithdraw",
+      "maxRedeem",
+      "previewDeposit",
+      "previewMint",
+      "previewWithdraw",
+      "previewRedeem",
+      "asset"
+     ],
+     "state_variables": [
+      "totalSupply",
+      "balanceOf"
+     ],
+     "requirements": [
+      "The implementation must project the Pot rate exactly as Pot.drip would at the current timestamp.",
+      "The implementation must round conversions in favour of the vault.",
+      "The implementation must return previews equal to the results of the corresponding operations.",
+      "The implementation must report the ERC-4626 limits as documented."
+     ],
+     "interactions": [
+      {
+       "target": "Pot",
+       "description": "Reads chi, rho and dsr."
+      }
+     ]
+    },
+    {
+     "name": "EIP-2612 permit with EIP-1271",
+     "description": "Gasless approval of share allowances by EIP-712 signatures, verified by ECDSA or EIP-1271, with per-owner nonces and a chain-aware domain separator.",
+     "entry_points": [
+      "permit(address,address,uint256,uint256,bytes)",
+      "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "nonces",
+      "DOMAIN_SEPARATOR",
+      "PERMIT_TYPEHASH",
+      "deploymentChainId"
+     ],
+     "state_variables": [
+      "nonces",
+      "allowance",
+      "deploymentChainId"
+     ],
+     "requirements": [
+      "The implementation must set an allowance by signature only when the owner signed (by ECDSA or EIP-1271) a digest binding owner, spender, value, the current nonce, deadline, chain id and this contract.",
+      "The implementation must increment the owner's nonce exactly once per successful permit so a signature cannot be replayed.",
+      "The implementation must reject expired permits and the zero owner, leaving all state unchanged.",
+      "The implementation must recompute the domain separator when the chain id differs from the deployment chain id."
+     ],
+     "interactions": [
+      {
+       "target": "EIP-1271 signer",
+       "description": "Static-calls isValidSignature on the owner when ECDSA recovery does not match."
+      }
+     ]
+    },
+    {
+     "name": "Construction and immutable dependencies",
+     "description": "Deployment of the vault: derivation of the Vat and DAI from DaiJoin, the Vat authorisations and DAI approval granted at construction, the immutable dependency addresses and the EIP-712 domain cached at deployment.",
+     "entry_points": [
+      "constructor",
+      "vat",
+      "daiJoin",
+      "dai",
+      "pot",
+      "deploymentChainId",
+      "DOMAIN_SEPARATOR",
+      "name",
+      "symbol",
+      "version",
+      "decimals"
+     ],
+     "state_variables": [
+      "vat",
+      "daiJoin",
+      "dai",
+      "pot",
+      "deploymentChainId",
+      "_DOMAIN_SEPARATOR"
+     ],
+     "requirements": [
+      "The implementation must derive vat and dai from daiJoin and never change any dependency afterwards.",
+      "The implementation must authorise exactly daiJoin and pot on the Vat and approve daiJoin for DAI, and grant no other authority.",
+      "The implementation must start with an empty share ledger."
+     ],
+     "interactions": [
+      {
+       "target": "DaiJoin",
+       "description": "vat() and dai() reads."
+      },
+      {
+       "target": "Vat",
+       "description": "hope(daiJoin), hope(pot)."
+      },
+      {
+       "target": "DAI",
+       "description": "approve(daiJoin, max)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "external_actors": [
+  {
+   "name": "Pot",
+   "role": "Maker Dai Savings Rate accumulator holding the vault's normalized balance.",
+   "assumptions": [
+    "join/exit change pie(vault) by exactly the given amount and move chi*amount internal DAI",
+    "drip sets rho to now and returns the updated chi computed with the same rpow arithmetic",
+    "chi, dsr and rho follow Maker Pot arithmetic",
+    "does not reenter SavingsDai"
+   ],
+   "interface": "src/SavingsDai.sol (PotLike)"
+  },
+  {
+   "name": "Vat",
+   "role": "Maker CDP engine holding internal DAI balances; only hope() is called, at construction.",
+   "assumptions": [
+    "hope authorizes the given address to move the caller's internal DAI"
+   ],
+   "interface": "src/SavingsDai.sol (VatLike)"
+  },
+  {
+   "name": "DaiJoin",
+   "role": "Adapter between ERC-20 DAI and internal Vat DAI.",
+   "assumptions": [
+    "join burns wad DAI from the caller and credits wad*RAY internal DAI to usr",
+    "exit debits wad*RAY internal DAI from the caller and mints wad DAI to usr",
+    "does not reenter SavingsDai"
+   ],
+   "interface": "src/SavingsDai.sol (DaiJoinLike)"
+  },
+  {
+   "name": "DAI",
+   "role": "The ERC-20 asset of the vault.",
+   "assumptions": [
+    "transferFrom moves exactly the requested amount or reverts",
+    "does not reenter SavingsDai"
+   ],
+   "interface": "src/SavingsDai.sol (DaiLike)"
+  },
+  {
+   "name": "EIP-1271 signer",
+   "role": "A contract wallet that may own shares and approve by contract signature.",
+   "assumptions": [
+    "arbitrary; answers isValidSignature through a static call"
+   ],
+   "interface": "src/SavingsDai.sol (IERC1271)"
+  },
+  {
+   "name": "Users",
+   "role": "Holders, depositors, spenders and permit signers; untrusted.",
+   "assumptions": []
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+{"source": "resolved plan (forge compiler resolve)", "versions": ["0.8.17"], "closure_versions": ["0.8.17"], "alias_dir": "/work/certora/solc-bin", "aliases": {"solc8.17": "0.8.17"},
+ "binary_sources": {"solc8.17": {"path": "/home/box/.local/share/svm/0.8.17/solc-0.8.17", "origin": "Foundry svm store (native aarch64 build, 0.8.17+commit.8df45f5f); the solc-select x86-64 build does not run on this aarch64 host"}}}

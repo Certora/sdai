@@ -1,0 +1,234 @@
+{
+  "property_rules": {
+    "donations_do_not_affect_pricing_or_liveness": [
+      "donationDoesNotAffectViews",
+      "donationDoesNotAffectEntries",
+      "donationDoesNotAffectExits"
+    ],
+    "splitting_never_benefits_user": [
+      "splitConvertToAssets",
+      "splitConvertToShares",
+      "splitPreviewMint",
+      "splitPreviewWithdraw",
+      "splitDeposit",
+      "splitMint",
+      "splitWithdraw",
+      "splitRedeem"
+    ],
+    "round_trip_not_profitable": [
+      "roundTripConvertAssetsSharesAssets",
+      "roundTripConvertSharesAssetsShares",
+      "roundTripPreviewDepositRedeem",
+      "roundTripPreviewRedeemAtMostPreviewMint",
+      "roundTripPreviewWithdrawOfRedeem",
+      "roundTripPreviewDepositAtMostPreviewWithdraw",
+      "roundTripDepositThenRedeem",
+      "roundTripMintThenRedeem",
+      "roundTripDepositThenWithdraw"
+    ],
+    "equivalent_entry_exit_paths_agree_within_one_rounding_step": [
+      "roundTripPreviewWithdrawOfRedeem",
+      "pathsPreviewMintOfPreviewDeposit",
+      "pathsPreviewDepositOfPreviewMint",
+      "pathsPreviewRedeemOfPreviewWithdraw",
+      "pathsRedeemThenWithdrawSameAmount"
+    ],
+    "share_price_monotone_in_time": [
+      "convertToAssetsNonDecreasingOverTime",
+      "convertToSharesNonIncreasingOverTime",
+      "effectiveChiAtLeastPotChi",
+      "depositMintsNoMoreLater",
+      "mintChargesNoLessLater"
+    ],
+    "max_deposit_mint_reflect_reverting_deposits": [
+      "entryToUnusableReceiverAlwaysReverts",
+      "maxDepositZeroForUnusableReceiver",
+      "maxMintZeroForUnusableReceiver",
+      "maxDepositAndMintZeroWhileDaiJoinCaged",
+      "everyExitRevertsWhileDaiJoinCaged",
+      "entryRevertIndependentOfValidReceiver",
+      "entryToValidReceiverSucceedsWithoutVaultRestriction"
+    ],
+    "operations_use_rate_equal_to_drip_regardless_of_third_party_drip": [
+      "viewChiEqualsDripChi",
+      "thirdPartyDripKeepsViews",
+      "thirdPartyDripKeepsOperations",
+      "depositSharesAreFloorOfValue",
+      "redeemAssetsAreFloorOfValue",
+      "mintChargesCeilOfValue",
+      "withdrawBurnsCeilOfValue"
+    ],
+    "effective_chi_definition": [
+      "viewsUseEffectiveChi",
+      "effectiveChiIsChiWithoutAccrual"
+    ],
+    "view_and_operation_revert_consistency": [
+      "viewProjectionAndRefreshRevertTogether",
+      "viewProjectionAndRefreshRevertTogetherReachable",
+      "viewProjectionAndRefreshRevertTogetherWhenDripCannotFail"
+    ],
+    "share_value_continuous_across_dsr_change": [
+      "dsrChangeKeepsViews",
+      "dsrChangeKeepsOperations",
+      "accrualUsesDsrInForce"
+    ],
+    "no_operation_decreases_share_value": [
+      "convertToAssetsNonDecreasingOverTime",
+      "noOperationDecreasesShareValueSameBlock",
+      "noOperationDecreasesShareValueOverTime"
+    ],
+    "deposit_shares_never_exceed_asset_value": [
+      "depositSharesAreFloorOfValue",
+      "convertToSharesIsFloorOfValue"
+    ],
+    "redeem_assets_never_exceed_share_value": [
+      "redeemAssetsAreFloorOfValue",
+      "convertToAssetsIsFloorOfValue"
+    ],
+    "mint_charges_at_least_share_value": [
+      "mintChargesCeilOfValue",
+      "previewMintIsCeilOfValue",
+      "previewMintWithinOneOfConvertToAssets",
+      "mintOfPositiveSharesChargesPositive"
+    ],
+    "withdraw_burns_at_least_asset_value": [
+      "withdrawBurnsCeilOfValue",
+      "previewWithdrawIsCeilOfValue",
+      "previewWithdrawWithinOneOfConvertToShares",
+      "withdrawOfPositiveAssetsBurnsOrReverts"
+    ],
+    "operations_never_move_value_from_remaining_holders": [
+      "depositRaisesTotalAssetsByAtMostPulled",
+      "mintRaisesTotalAssetsByAtMostPulled",
+      "withdrawLowersTotalAssetsByAtLeastSent",
+      "redeemLowersTotalAssetsByAtLeastSent"
+    ],
+    "max_exit_feasible_and_live": [
+      "previewWithdrawOfMaxWithdrawWithinBalance",
+      "redeemOfMaxRedeemSucceeds",
+      "withdrawOfMaxWithdrawSucceeds"
+    ],
+    "total_assets_definition": [
+      "totalAssetsDefinition"
+    ],
+    "sum_of_holder_values_bounded_by_total_assets": [
+      "sumOfMaxWithdrawAtMostTotalAssets",
+      "splitConvertToAssets",
+      "viewsMonotoneInInput",
+      "maxLimitsValues",
+      "totalAssetsDefinition"
+    ],
+    "pricing_monotonic_in_input": [
+      "viewsMonotoneInInput",
+      "entriesMonotoneInInput",
+      "exitsMonotoneInInput",
+      "zeroInputGivesZeroInViews",
+      "zeroInputGivesZeroInOperations"
+    ],
+    "preview_equals_operation_result": [
+      "depositReturnsPreviewDeposit",
+      "mintPullsPreviewMint",
+      "withdrawBurnsPreviewWithdraw",
+      "redeemReturnsPreviewRedeem"
+    ],
+    "unit_rate_identity": [
+      "unitRateIdentity"
+    ],
+    "views_do_not_modify_state": [
+      "viewsDoNotModifyState"
+    ],
+    "preview_deposit_redeem_equal_conversions": [
+      "previewDepositRedeemEqualConversions"
+    ],
+    "max_limits_values": [
+      "maxLimitsValues"
+    ],
+    "views_do_not_revert_where_actions_work": [
+      "maxDepositMintRedeemNeverRevert",
+      "viewsDoNotRevertUnderPremises",
+      "operationSuccessImpliesViewsSucceed"
+    ],
+    "max_exit_limits_tight": [
+      "previewWithdrawAboveMaxWithdrawExceedsBalance",
+      "withdrawAboveMaxWithdrawReverts",
+      "redeemAboveMaxRedeemReverts"
+    ]
+  },
+  "skipped": {},
+  "narrower": {
+    "effective_chi_definition": "The clause that rpow matches Maker's rounded RAY exponentiation (rpow(x,0)=RAY, rpow(x,1)=x, rpow(RAY,n)=RAY) is not machine-checked: SavingsDai._rpow is the uninterpreted rpowG (abstraction A1 of maker_model.spec), shared with Pot.drip, so rpow's own values are hand-proven facts (R0, R3), not prover results. The view-side definition (both branches, every view) is verified by viewsUseEffectiveChi, and 'dsr == RAY gives effectiveChi == chi' by effectiveChiIsChiWithoutAccrual using R3.",
+    "view_and_operation_revert_consistency": "viewProjectionAndRefreshRevertTogetherWhenDripCannotFail only (adds dsr >= RAY and 'Vat.suck in drip fits'); the strict statement is viewProjectionAndRefreshRevertTogether, expected to fail (finding), and its reachable-state companion viewProjectionAndRefreshRevertTogetherReachable (chi >= ONE, rho gap 1, R4) is expected to fail with the same finding.",
+    "views_do_not_revert_where_actions_work": "viewsDoNotRevertUnderPremises: (1) SavingsDai._rpow is the uninterpreted rpowG (abstraction A1), which drops rpow's internal overflow reverts (SavingsDai.sol:127 mul(x,x), :129 add(xx,half), :133 mul(z,x), :135 add(zx,half)); the property's premises (rpow*chi, assets*RAY, shares*effectiveChi do not overflow) do not exclude them, so the VERIFIED result does not cover those reverts. For chi >= ONE every internal rpow overflow other than one makes rpow*chi overflow (excluded by the premise); the uncovered case is the last-step zx + half >= 2^256 with rpow = floor(2^256/RAY) = 115792089237316195423570985008687907853269984665640 and chi == ONE exactly. (2) The rule requires chi >= ONE (dss pot.sol: chi starts at ONE and never decreases), so states with chi < ONE, which the property's 'for every state' wording includes but Maker never reaches, are not covered. maxDepositMintRedeemNeverRevert and operationSuccessImpliesViewsSucceed are not narrowed."
+  },
+  "expected_to_fail": {
+    "maxDepositZeroForUnusableReceiver": {
+      "reason": "finding",
+      "detail": "maxDeposit returns type(uint256).max for receiver address(0) and SavingsDai, although every deposit to them reverts (entryToUnusableReceiverAlwaysReverts VERIFIED). ERC-4626 requires 0."
+    },
+    "maxMintZeroForUnusableReceiver": {
+      "reason": "finding",
+      "detail": "maxMint returns type(uint256).max for receiver address(0) and SavingsDai, although every mint to them reverts."
+    },
+    "maxDepositAndMintZeroWhileDaiJoinCaged": {
+      "reason": "finding",
+      "detail": "maxDeposit/maxMint return type(uint256).max while DaiJoin is caged (live == 0). Deposits themselves still succeed while caged (dss join.sol DaiJoin.join has no live check; witnessDepositSucceedsWhileDaiJoinCaged, satisfy, VERIFIED), but DaiJoin.exit requires live == 1 and DaiJoin.cage() is irreversible (live = 1 is set only in the constructor), so every withdraw/redeem reverts from then on (everyExitRevertsWhileDaiJoinCaged VERIFIED: _burn always calls daiJoin.exit). A deposit accepted while caged can never be withdrawn through SavingsDai: a genuine reason for maxDeposit/maxMint to be 0 while caged. Who acts: Maker governance cages DaiJoin (auth); then any user depositing on the strength of maxDeposit > 0 locks the DAI. No misbehaviour of any Maker contract (honest dss code)."
+    },
+    "viewProjectionAndRefreshRevertTogether": {
+      "reason": "finding",
+      "detail": "With dsr < RAY (dss Pot.file('dsr') has no lower bound) Pot.drip reverts in _sub(tmp, chi) while the views' projection succeeds: the views report a decaying price and previews no operation can realise, and every operation at now > rho reverts. This rule's own counterexample starts in an unreachable state (chi = 7 < ONE, and rpowG(9,4) = 5 is not the real rpow, which is 0); the finding is established in reachable states by viewProjectionAndRefreshRevertTogetherReachable (round 2): chi = 170141183466469231731687303715884105740 (>= ONE), rho = 7, now = 8, dsr = 12, rpow(12,1) = 12 (R4, real value): convertToAssets(0) succeeds (projected chi = 2041694201597), redeem(0) reverts in Pot.drip _sub(tmp, chi). Hand-checked minimal instance: chi = ONE, dsr = ONE-1, now = rho+1: projection ONE-1, drip reverts. Low severity, Maker-configuration dependent: dsr < ONE needs an explicit governance Pot.file; dss Pot.cage resets dsr = ONE."
+    },
+    "viewProjectionAndRefreshRevertTogetherReachable": {
+      "reason": "finding",
+      "detail": "Reachable-state companion of viewProjectionAndRefreshRevertTogether (chi >= ONE, rho gap 1 with real rpow value by R4, daiJoinLive, Vat.suck fits). Final-run CEX (70afc69b): chi = ONE, dsr = 0, now = rho + 1, rpow(0,1) = 0: convertToAssets(0) succeeds (projected chi 0), redeem(0) reverts in Pot.drip _sub(tmp, chi) (tmp 0 < ONE). Filtered-run CEX (90c8899c): chi = 170141183466469231731687303715884105740, rho = 7, now = 8, dsr = 12, rpow(12,1) = 12, projected chi 2041694201597 < chi, drip reverts. Who acts: Maker governance sets dsr < ONE via Pot.file (dss allows it, no lower bound); Pot behaves as honest dss code. Low severity, configuration dependent (Pot constructor and Pot.cage set dsr = ONE)."
+    }
+  },
+  "requires_invariants": [
+    "invariants.spec:totalSupplyIsSumOfBalances",
+    "invariants.spec:totalSupplyEqualsVaultPie",
+    "invariants.spec:vaultVatAuthorisationsPersist",
+    "invariants.spec:vaultDaiAllowanceToDaiJoinIsMax"
+  ],
+  "final_run": {
+    "parts": [
+      "https://app.certora.com/orgs/certora/jobs/70afc69b-d6e2-49d4-b3b3-ea3c33da5ead/report",
+      "https://app.certora.com/orgs/certora/jobs/cff0feb7-1585-4c03-b762-f916859284de/report",
+      "https://app.certora.com/orgs/certora/jobs/45d59899-8c4b-427c-bc32-404c7c2a992b/report",
+      "https://app.certora.com/orgs/certora/jobs/369373e4-17e7-4ea1-84aa-1d5d3257d177/report",
+      "https://app.certora.com/orgs/certora/jobs/0a391663-a157-4c9c-9bf0-c841e3fddaf2/report"
+    ]
+  },
+  "assumed_facts": {
+    "R0 rpow(x,0)==RAY": [
+      "viewChiEqualsDripChi",
+      "thirdPartyDripKeepsViews",
+      "thirdPartyDripKeepsOperations",
+      "convertToAssetsNonDecreasingOverTime",
+      "convertToSharesNonIncreasingOverTime",
+      "depositMintsNoMoreLater",
+      "mintChargesNoLessLater",
+      "noOperationDecreasesShareValueOverTime"
+    ],
+    "R1 x>=RAY => rpow(x,n)>=RAY": [
+      "effectiveChiAtLeastPotChi",
+      "viewProjectionAndRefreshRevertTogetherWhenDripCannotFail",
+      "convertToAssetsNonDecreasingOverTime",
+      "convertToSharesNonIncreasingOverTime",
+      "depositMintsNoMoreLater",
+      "mintChargesNoLessLater",
+      "noOperationDecreasesShareValueOverTime"
+    ],
+    "R2 x>=RAY => rpow(x,n) non-decreasing in n": [
+      "convertToAssetsNonDecreasingOverTime",
+      "convertToSharesNonIncreasingOverTime",
+      "depositMintsNoMoreLater",
+      "mintChargesNoLessLater",
+      "noOperationDecreasesShareValueOverTime"
+    ],
+    "R3 rpow(RAY,n)==RAY": [
+      "effectiveChiIsChiWithoutAccrual"
+    ],
+    "R4 rpow(x,1)==x": [
+      "viewProjectionAndRefreshRevertTogetherReachable"
+    ]
+  }
+}

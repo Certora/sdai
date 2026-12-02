@@ -1,0 +1,31 @@
+{
+  "property_rules": {
+    "total_supply_equals_sum_of_balances": [
+      "totalSupplyIsSumOfBalances",
+      "balanceAtMostTotalSupply"
+    ],
+    "total_supply_equals_vault_pie": [
+      "totalSupplyEqualsVaultPie"
+    ],
+    "no_shares_at_zero_or_vault_address": [
+      "noSharesAtZeroOrVault",
+      "transferFromZeroOrVaultReverts"
+    ],
+    "daijoin_dai_allowance_max_and_never_lowered": [
+      "vaultDaiAllowanceToDaiJoinIsMax"
+    ],
+    "vault_vat_authorisations_persist": [
+      "vaultVatAuthorisationsPersist",
+      "vaultVatAuthorisationsNeverRevoked"
+    ]
+  },
+  "skipped": {},
+  "narrower": {},
+  "expected_to_fail": {},
+  "requires_invariants": [],
+  "final_run": {
+    "parts": [
+      "https://app.certora.com/orgs/certora/jobs/a87580c9-f09b-44fe-b791-91e6468fb0d4/report"
+    ]
+  }
+}

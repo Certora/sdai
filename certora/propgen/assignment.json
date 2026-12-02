@@ -1,0 +1,758 @@
+[
+ {
+  "title": "outstanding_permit_cannot_resurrect_revoked_allowance",
+  "rank": 1,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_frontrun_grief_bounded",
+  "rank": 5,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_1271_observes_consistent_nonce",
+  "rank": 6,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_nonce_bound_no_replay",
+  "rank": 11,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "third_party_cannot_invalidate_pending_permit",
+  "rank": 26,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "owner_can_cancel_outstanding_permit",
+  "rank": 27,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_1271_strict_magic_value",
+  "rank": 38,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_1271_cannot_change_state",
+  "rank": 45,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_1271_fallback_for_contract_owners",
+  "rank": 46,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_zero_owner_and_zero_recovery_never_authorise",
+  "rank": 68,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_digest_binds_all_fields",
+  "rank": 69,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_codeless_owner_requires_ecdsa",
+  "rank": 70,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "domain_separator_chain_dependent",
+  "rank": 71,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "nonce_changes_only_via_successful_permit",
+  "rank": 77,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_failure_atomic",
+  "rank": 92,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_vrs_overload_equivalence",
+  "rank": 93,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_caller_independent",
+  "rank": 94,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_valid_ecdsa_always_succeeds",
+  "rank": 95,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_deadline_inclusive_boundary",
+  "rank": 106,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "permit_owner_self_contract_rejected",
+  "rank": 107,
+  "generator_component": "EIP-2612 permit with EIP-1271",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "third_party_cannot_block_or_devalue_exit",
+  "rank": 2,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "allowance_overwrite_frontrun_double_spend",
+  "rank": 3,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "delegated_spend_bounded_by_allowance_across_calls",
+  "rank": 7,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "received_shares_fully_redeemable",
+  "rank": 14,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "owner_can_always_revoke_allowance",
+  "rank": 15,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "increase_decrease_allowance_exact",
+  "rank": 17,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "split_transfer_additive",
+  "rank": 18,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "independent_transfers_commute",
+  "rank": 19,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "exit_limits_follow_own_balance_only",
+  "rank": 20,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "permit_allowance_equivalent_to_approve_and_usable",
+  "rank": 21,
+  "generator_component": "ERC-20 share token",
+  "component": "EIP-2612 permit with EIP-1271",
+  "dropped": null
+ },
+ {
+  "title": "infinite_allowance_sentinel_exact",
+  "rank": 22,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "total_supply_equals_sum_of_balances",
+  "rank": 50,
+  "generator_component": "ERC-20 share token",
+  "component": "Structural invariants",
+  "dropped": null
+ },
+ {
+  "title": "allowance_changed_only_by_owner_or_spending",
+  "rank": 51,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "balance_decrease_requires_owner_or_allowance",
+  "rank": 52,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "exchange_rate_independent_of_user_operations",
+  "rank": 53,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "transfer_and_transferFrom_move_exact_value",
+  "rank": 57,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "self_transfer_neutral",
+  "rank": 58,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "insufficient_balance_reverts_atomically",
+  "rank": 59,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "delegated_allowance_consumption_rules",
+  "rank": 60,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "approve_sets_exact_value",
+  "rank": 80,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "share_transfer_liveness",
+  "rank": 81,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "transfer_invalid_recipient_reverts",
+  "rank": 99,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "transferFrom_by_owner_equals_transfer",
+  "rank": 100,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "zero_value_transfer_allowed",
+  "rank": 101,
+  "generator_component": "ERC-20 share token",
+  "component": "ERC-20 share token",
+  "dropped": null
+ },
+ {
+  "title": "donations_do_not_affect_pricing_or_liveness",
+  "rank": 4,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "splitting_never_benefits_user",
+  "rank": 8,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "round_trip_not_profitable",
+  "rank": 9,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "equivalent_entry_exit_paths_agree_within_one_rounding_step",
+  "rank": 10,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "share_price_monotone_in_time",
+  "rank": 23,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "max_deposit_mint_reflect_reverting_deposits",
+  "rank": 29,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "operations_use_rate_equal_to_drip_regardless_of_third_party_drip",
+  "rank": 34,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "effective_chi_definition",
+  "rank": 41,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "view_and_operation_revert_consistency",
+  "rank": 47,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "share_value_continuous_across_dsr_change",
+  "rank": 48,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "no_operation_decreases_share_value",
+  "rank": 55,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "deposit_shares_never_exceed_asset_value",
+  "rank": 61,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "redeem_assets_never_exceed_share_value",
+  "rank": 62,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "mint_charges_at_least_share_value",
+  "rank": 63,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "withdraw_burns_at_least_asset_value",
+  "rank": 64,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "operations_never_move_value_from_remaining_holders",
+  "rank": 65,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "max_exit_feasible_and_live",
+  "rank": 72,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "total_assets_definition",
+  "rank": 75,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "sum_of_holder_values_bounded_by_total_assets",
+  "rank": 76,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "pricing_monotonic_in_input",
+  "rank": 82,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "preview_equals_operation_result",
+  "rank": 83,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "unit_rate_identity",
+  "rank": 84,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "views_do_not_modify_state",
+  "rank": 97,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "preview_deposit_redeem_equal_conversions",
+  "rank": 102,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "max_limits_values",
+  "rank": 103,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "views_do_not_revert_where_actions_work",
+  "rank": 104,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "max_exit_limits_tight",
+  "rank": 105,
+  "generator_component": "Rate projection and conversions",
+  "component": "Rate projection and conversions",
+  "dropped": null
+ },
+ {
+  "title": "mismatched_pot_or_zero_dependency_deployment",
+  "rank": 12,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "fresh_deployment_full_lifecycle_reachable",
+  "rank": 13,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "vault_never_grants_dai_or_vat_authority_to_others",
+  "rank": 30,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "external_calls_only_to_immutable_dependencies",
+  "rank": 31,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "entry_pulls_exact_caller_dai_and_strands_none",
+  "rank": 32,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "pie_supply_and_maker_state_change_only_via_vault_operations",
+  "rank": 33,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "constructor_derives_vat_and_dai_and_asset_from_daijoin",
+  "rank": 39,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "constructor_hopes_daijoin_and_pot",
+  "rank": 40,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "vat_dust_exact_and_never_decreases",
+  "rank": 43,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "immutable_dependencies_never_change",
+  "rank": 49,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "no_privileged_role_exists",
+  "rank": 56,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "daijoin_dai_allowance_max_and_never_lowered",
+  "rank": 73,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Structural invariants",
+  "dropped": null
+ },
+ {
+  "title": "no_shares_at_zero_or_vault_address",
+  "rank": 74,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Structural invariants",
+  "dropped": null
+ },
+ {
+  "title": "cached_domain_separator_matches_recomputation_on_deployment_chain",
+  "rank": 78,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "permit_digest_uses_domain_separator_view",
+  "rank": 79,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "initial_state_is_empty",
+  "rank": 98,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "token_metadata_constant_and_matches_domain",
+  "rank": 108,
+  "generator_component": "Construction and immutable dependencies",
+  "component": "Construction and immutable dependencies",
+  "dropped": null
+ },
+ {
+  "title": "exit_to_vault_or_zero_receiver_destroys_value",
+  "rank": 16,
+  "generator_component": "ERC-4626 withdraw and redeem",
+  "component": "ERC-4626 withdraw and redeem",
+  "dropped": null
+ },
+ {
+  "title": "full_redeem_clears_position",
+  "rank": 25,
+  "generator_component": "ERC-4626 withdraw and redeem",
+  "component": "ERC-4626 withdraw and redeem",
+  "dropped": null
+ },
+ {
+  "title": "exact_dai_to_receiver_param",
+  "rank": 37,
+  "generator_component": "ERC-4626 withdraw and redeem",
+  "component": "ERC-4626 withdraw and redeem",
+  "dropped": null
+ },
+ {
+  "title": "exits_survive_maker_shutdown",
+  "rank": 42,
+  "generator_component": "ERC-4626 withdraw and redeem",
+  "component": "ERC-4626 withdraw and redeem",
+  "dropped": null
+ },
+ {
+  "title": "burn_settled_before_external_calls",
+  "rank": 44,
+  "generator_component": "ERC-4626 withdraw and redeem",
+  "component": "ERC-4626 withdraw and redeem",
+  "dropped": null
+ },
+ {
+  "title": "redeem_nonzero_shares_nonzero_assets",
+  "rank": 90,
+  "generator_component": "ERC-4626 withdraw and redeem",
+  "component": "ERC-4626 withdraw and redeem",
+  "dropped": null
+ },
+ {
+  "title": "exit_amounts_independent_of_caller",
+  "rank": 91,
+  "generator_component": "ERC-4626 withdraw and redeem",
+  "component": "ERC-4626 withdraw and redeem",
+  "dropped": null
+ },
+ {
+  "title": "same_block_operations_commute",
+  "rank": 24,
+  "generator_component": "ERC-4626 deposit and mint",
+  "component": "ERC-4626 deposit and mint",
+  "dropped": null
+ },
+ {
+  "title": "zero_share_deposit_does_not_corrupt_accounting",
+  "rank": 28,
+  "generator_component": "ERC-4626 deposit and mint",
+  "component": "ERC-4626 deposit and mint",
+  "dropped": null
+ },
+ {
+  "title": "rate_used_equals_pot_chi_at_join",
+  "rank": 35,
+  "generator_component": "ERC-4626 deposit and mint",
+  "component": "ERC-4626 deposit and mint",
+  "dropped": null
+ },
+ {
+  "title": "supply_balance_and_pie_move_together",
+  "rank": 36,
+  "generator_component": "ERC-4626 deposit and mint",
+  "component": "ERC-4626 deposit and mint",
+  "dropped": null
+ },
+ {
+  "title": "pot_backing_covers_all_share_claims",
+  "rank": 54,
+  "generator_component": "ERC-4626 deposit and mint",
+  "component": "ERC-4626 deposit and mint",
+  "dropped": null
+ },
+ {
+  "title": "payer_is_msg_sender",
+  "rank": 66,
+  "generator_component": "ERC-4626 deposit and mint",
+  "component": "ERC-4626 deposit and mint",
+  "dropped": null
+ },
+ {
+  "title": "vault_operation_locality",
+  "rank": 67,
+  "generator_component": "ERC-4626 deposit and mint",
+  "component": "ERC-4626 deposit and mint",
+  "dropped": null
+ },
+ {
+  "title": "entry_invalid_receiver_reverts_atomically",
+  "rank": 85,
+  "generator_component": "ERC-4626 deposit and mint",
+  "component": "ERC-4626 deposit and mint",
+  "dropped": null
+ },
+ {
+  "title": "referral_overloads_equivalent",
+  "rank": 86,
+  "generator_component": "ERC-4626 deposit and mint",
+  "component": "ERC-4626 deposit and mint",
+  "dropped": null
+ },
+ {
+  "title": "deposit_liveness",
+  "rank": 87,
+  "generator_component": "ERC-4626 deposit and mint",
+  "component": "ERC-4626 deposit and mint",
+  "dropped": null
+ },
+ {
+  "title": "zero_amount_operations_neutral",
+  "rank": 88,
+  "generator_component": "ERC-4626 deposit and mint",
+  "component": "ERC-4626 deposit and mint",
+  "dropped": null
+ },
+ {
+  "title": "entry_rounding_loss_bounded",
+  "rank": 89,
+  "generator_component": "ERC-4626 deposit and mint",
+  "component": "ERC-4626 deposit and mint",
+  "dropped": null
+ },
+ {
+  "title": "rounding_favours_vault_with_bounded_loss",
+  "rank": 96,
+  "generator_component": "ERC-4626 deposit and mint",
+  "component": "ERC-4626 deposit and mint",
+  "dropped": null
+ }
+]

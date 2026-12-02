@@ -1,0 +1,950 @@
+{
+ "job_id": "https://prover.certora.com/output/60724/6c6f639f150f4b60ac04f5b159091629/",
+ "job_status": "SUCCEEDED",
+ "rules": {
+  "depositSucceedsUnderPremises": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "entriesCommuteInSameBlock": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "exitsCommuteInSameBlock": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "referralDepositEquivalent": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "referralMintEquivalent": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  }
+ },
+ "counterexamples": [],
+ "report": {
+  "job_url": "https://prover.certora.com/output/60724/6c6f639f150f4b60ac04f5b159091629/",
+  "duration": 446.162,
+  "job_status": "SUCCEEDED",
+  "calls": {
+   "unresolved": [],
+   "resolved": [
+    {
+     "caller": "SavingsDai.deposit(uint256,address,uint16)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:299",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:299",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].rho()",
+     "call_site": "pot.rho()",
+     "source_location": "src/SavingsDai.sol:341",
+     "function": "[?].rho()",
+     "summary": "CVL/Ghost Function 'potRho'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x20aba08b",
+     "summary_application_reason": "declared at maker_model.spec:64:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address,uint16)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:299",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:299",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].chi()",
+     "call_site": "pot.chi()",
+     "source_location": "src/SavingsDai.sol:341",
+     "function": "[?].chi()",
+     "summary": "CVL/Ghost Function 'potChi'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xc92aecc4",
+     "summary_application_reason": "declared at maker_model.spec:63:34; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address,uint16)",
+     "callee": "[?].join(address, uint256)",
+     "call_site": "daiJoin.join(address(this), assets)",
+     "source_location": "src/SavingsDai.sol:228",
+     "function": "[?].join(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinJoinCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x3b4da69f",
+     "summary_application_reason": "declared at maker_model.spec:76:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address)",
+     "callee": "[?].join(address, uint256)",
+     "call_site": "daiJoin.join(address(this), assets)",
+     "source_location": "src/SavingsDai.sol:228",
+     "function": "[?].join(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinJoinCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x3b4da69f",
+     "summary_application_reason": "declared at maker_model.spec:76:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address,uint16)",
+     "callee": "[?].join(uint256)",
+     "call_site": "pot.join(shares)",
+     "source_location": "src/SavingsDai.sol:229",
+     "function": "[?].join(uint256)",
+     "summary": "CVL/Ghost Function 'potJoinCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x49878f3",
+     "summary_application_reason": "declared at maker_model.spec:67:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.deposit(uint256,address)",
+     "callee": "[?].join(uint256)",
+     "call_site": "pot.join(shares)",
+     "source_location": "src/SavingsDai.sol:229",
+     "function": "[?].join(uint256)",
+     "summary": "CVL/Ghost Function 'potJoinCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x49878f3",
+     "summary_application_reason": "declared at maker_model.spec:67:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].exit(uint256)",
+     "call_site": "pot.exit(shares)",
+     "source_location": "src/SavingsDai.sol:261",
+     "function": "[?].exit(uint256)",
+     "summary": "CVL/Ghost Function 'potExitCVL(e,calledContract,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0x7f8661a1",
+     "summary_application_reason": "declared at maker_model.spec:68:59; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "pot",
+      "alternative_callees": []
+     }
+    },
+    {
+     "caller": "SavingsDai.withdraw(uint256,address,address)",
+     "callee": "[?].exit(address, uint256)",
+     "call_site": "daiJoin.exit(receiver, assets)",
+     "source_location": "src/SavingsDai.sol:262",
+     "function": "[?].exit(address, uint256)",
+     "summary": "CVL/Ghost Function 'daiJoinExitCVL(e.msg.sender,calledContract,usr,wad)'",
+     "is_warning": false,
+     "resolved_callees": null,
+     "havoc_cause": null,
+     "selector": "0xef693bed",
+     "summary_application_reason": "declared at maker_model.spec:77:72; applied to calls where no callee could be resolved",
+     "storage_path": {
+      "base_contract": "SavingsDai",
+      "path": "daiJoin",
+      "alternative_callees": []
+     }
+    }
+   ]
+  },
+  "rules": {
+   "timeout": [],
+   "error": [],
+   "violated": [],
+   "verified": [
+    {
+     "rule_name": "depositSucceedsUnderPremises",
+     "method_name": null,
+     "rule_id": "depositSucceedsUnderPremises",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "depositSucceedsUnderPremises",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 1,
+     "output_files": [
+      "rule_output_3.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 28,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 525
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "depositSucceedsUnderPremises"
+     ]
+    },
+    {
+     "rule_name": "depositSucceedsUnderPremises",
+     "method_name": null,
+     "rule_id": "depositSucceedsUnderPremises-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 8,
+     "output_files": [
+      "rule_output_8.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 12,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 525
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "depositSucceedsUnderPremises",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "depositSucceedsUnderPremises",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule depositSucceedsUnd...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 13,
+     "output_files": [
+      "rule_output_8.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 12,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 525
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "depositSucceedsUnderPremises",
+      "rule_not_vacuous",
+      "sanity check for rule depositSucceedsUnd..."
+     ]
+    },
+    {
+     "rule_name": "entriesCommuteInSameBlock",
+     "method_name": null,
+     "rule_id": "entriesCommuteInSameBlock",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "entriesCommuteInSameBlock",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 3,
+     "output_files": [
+      "rule_output_7.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 368,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 169
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "entriesCommuteInSameBlock"
+     ]
+    },
+    {
+     "rule_name": "entriesCommuteInSameBlock",
+     "method_name": null,
+     "rule_id": "entriesCommuteInSameBlock-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 10,
+     "output_files": [
+      "rule_output_10.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 30,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 169
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "entriesCommuteInSameBlock",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "entriesCommuteInSameBlock",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule entriesCommuteInSa...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 15,
+     "output_files": [
+      "rule_output_10.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 30,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 169
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "entriesCommuteInSameBlock",
+      "rule_not_vacuous",
+      "sanity check for rule entriesCommuteInSa..."
+     ]
+    },
+    {
+     "rule_name": "exitsCommuteInSameBlock",
+     "method_name": null,
+     "rule_id": "exitsCommuteInSameBlock",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "exitsCommuteInSameBlock",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 4,
+     "output_files": [
+      "rule_output_4.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 151,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 215
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "exitsCommuteInSameBlock"
+     ]
+    },
+    {
+     "rule_name": "exitsCommuteInSameBlock",
+     "method_name": null,
+     "rule_id": "exitsCommuteInSameBlock-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 9,
+     "output_files": [
+      "rule_output_9.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 20,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 215
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "exitsCommuteInSameBlock",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "exitsCommuteInSameBlock",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule exitsCommuteInSame...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 14,
+     "output_files": [
+      "rule_output_9.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 20,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 215
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "exitsCommuteInSameBlock",
+      "rule_not_vacuous",
+      "sanity check for rule exitsCommuteInSame..."
+     ]
+    },
+    {
+     "rule_name": "referralDepositEquivalent",
+     "method_name": null,
+     "rule_id": "referralDepositEquivalent",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "referralDepositEquivalent",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 2,
+     "output_files": [
+      "rule_output_1.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 15,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 459
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "referralDepositEquivalent"
+     ]
+    },
+    {
+     "rule_name": "referralDepositEquivalent",
+     "method_name": null,
+     "rule_id": "referralDepositEquivalent-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 6,
+     "output_files": [
+      "rule_output_6.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 459
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "referralDepositEquivalent",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "referralDepositEquivalent",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule referralDepositEqu...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 12,
+     "output_files": [
+      "rule_output_6.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 459
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "referralDepositEquivalent",
+      "rule_not_vacuous",
+      "sanity check for rule referralDepositEqu..."
+     ]
+    },
+    {
+     "rule_name": "referralMintEquivalent",
+     "method_name": null,
+     "rule_id": "referralMintEquivalent",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "referralMintEquivalent",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 5,
+     "output_files": [
+      "rule_output_2.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 14,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 482
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "referralMintEquivalent"
+     ]
+    },
+    {
+     "rule_name": "referralMintEquivalent",
+     "method_name": null,
+     "rule_id": "referralMintEquivalent-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 7,
+     "output_files": [
+      "rule_output_5.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 482
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "referralMintEquivalent",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "referralMintEquivalent",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule referralMintEquiva...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 11,
+     "output_files": [
+      "rule_output_5.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "line": 482
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "referralMintEquivalent",
+      "rule_not_vacuous",
+      "sanity check for rule referralMintEquiva..."
+     ]
+    }
+   ],
+   "other": []
+  },
+  "alerts_by_type": {
+   "CVL": [
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:148:5: totalAssets is called with `@withrevert`, it's return values [ta] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 148,
+       "col": 5
+      },
+      "end": {
+       "line": 148,
+       "col": 45
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:772"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:197:5: entryCall is called with `@withrevert`, it's return values [s2B, a2B] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 197,
+       "col": 5
+      },
+      "end": {
+       "line": 197,
+       "col": 63
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:780"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:199:5: entryCall is called with `@withrevert`, it's return values [s1B, a1B] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 199,
+       "col": 5
+      },
+      "end": {
+       "line": 199,
+       "col": 63
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:785"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:242:5: exitCall is called with `@withrevert`, it's return values [s2B, a2B] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 242,
+       "col": 5
+      },
+      "end": {
+       "line": 242,
+       "col": 62
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:789"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:244:5: exitCall is called with `@withrevert`, it's return values [s1B, a1B] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 244,
+       "col": 5
+      },
+      "end": {
+       "line": 244,
+       "col": 62
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:794"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:324:5: convertToAssets is called with `@withrevert`, it's return values [valueBefore] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 324,
+       "col": 5
+      },
+      "end": {
+       "line": 324,
+       "col": 92
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:799"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:326:5: totalAssets is called with `@withrevert`, it's return values [taBefore] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 326,
+       "col": 5
+      },
+      "end": {
+       "line": 326,
+       "col": 50
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:803"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:339:5: convertToAssets is called with `@withrevert`, it's return values [valueAfter] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 339,
+       "col": 5
+      },
+      "end": {
+       "line": 339,
+       "col": 91
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:807"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:341:5: totalAssets is called with `@withrevert`, it's return values [taAfter] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 341,
+       "col": 5
+      },
+      "end": {
+       "line": 341,
+       "col": 49
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:811"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:438:5: entryCall is called with `@withrevert`, it's return values [shares, assets] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 438,
+       "col": 5
+      },
+      "end": {
+       "line": 438,
+       "col": 72
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:820"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:462:5: deposit is called with `@withrevert`, it's return values [sRef] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 462,
+       "col": 5
+      },
+      "end": {
+       "line": 462,
+       "col": 70
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:824"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:466:5: deposit is called with `@withrevert`, it's return values [sPlain] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 466,
+       "col": 5
+      },
+      "end": {
+       "line": 466,
+       "col": 70
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:829"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:485:5: mint is called with `@withrevert`, it's return values [aRef] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 485,
+       "col": 5
+      },
+      "end": {
+       "line": 485,
+       "col": 67
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:833"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:489:5: mint is called with `@withrevert`, it's return values [aPlain] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 489,
+       "col": 5
+      },
+      "end": {
+       "line": 489,
+       "col": 67
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:837"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file erc-4626-deposit-and-mint.spec:574:5: entryCall is called with `@withrevert`, it's return values [s, a] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/erc-4626-deposit-and-mint.spec",
+      "start": {
+       "line": 574,
+       "col": 5
+      },
+      "end": {
+       "line": 574,
+       "col": 62
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "02/12/2026-20:08:08:842"
+    }
+   ]
+  }
+ }
+}

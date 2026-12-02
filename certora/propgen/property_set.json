@@ -1,0 +1,683 @@
+{
+ "contract_name": "SavingsDai",
+ "components": [
+  {
+   "name": "EIP-2612 permit with EIP-1271",
+   "properties": [
+    {
+     "title": "outstanding_permit_cannot_resurrect_revoked_allowance",
+     "sort": "attack_vector",
+     "description": "Suppose an owner has signed a permit (nonce == nonces[owner], deadline in the future) and later revokes with approve(spender, 0) or decreaseAllowance. Neither call advances nonces[owner], and no nonce-invalidation function exists, so anyone can still submit the old permit, restore allowance = value, and then withdraw or redeem the owner's shares to an arbitrary receiver. Property: after revocation, either no previously signed, unsubmitted permit can raise the allowance again, or the owner has an on-chain path before the deadline to invalidate it. At minimum, the owner can submit that permit themselves, consuming the nonce, so that a subsequent approve(spender, 0) is final. (Involves: EIP-2612 permit with EIP-1271, ERC-20 share token, ERC-4626 withdraw and redeem.)",
+     "rank": 1
+    },
+    {
+     "title": "permit_frontrun_grief_bounded",
+     "sort": "attack_vector",
+     "description": "A third party may submit an observed permit before the victim's bundled call, which then reverts. After the front-run, allowance[owner][spender] equals exactly the signed value and nonces[owner] has advanced by exactly one. The front-runner gains nothing and cannot alter the spender or the value. (Involves: EIP-2612 permit with EIP-1271, Users and approved spenders.)",
+     "rank": 5
+    },
+    {
+     "title": "permit_1271_observes_consistent_nonce",
+     "sort": "attack_vector",
+     "description": "permit increments nonces[owner] before the isValidSignature staticcall. During that call, nonces(owner) returns n+1 while the digest is over n. Property: during the EIP-1271 call, the nonce and allowance views a wallet can read must be consistent with the digest being validated. Otherwise, a wallet that recomputes the digest from nonces(owner) would reject every legitimate permit or accept signatures for n+1 against an n-digest. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+     "rank": 6
+    },
+    {
+     "title": "permit_nonce_bound_no_replay",
+     "sort": "safety_property",
+     "description": "An ECDSA-signed permit over nonce n succeeds only when nonces[owner] == n at execution. Future-nonce signatures cannot be used early, and stale ones never succeed. After a success, the identical call fails while the nonce has not wrapped. This includes a malleated signature (r, n-s, v'), which recovers the same owner. For EIP-1271 owners, the contract never reuses the old nonce in the digest. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+     "rank": 11
+    },
+    {
+     "title": "third_party_cannot_invalidate_pending_permit",
+     "sort": "safety_property",
+     "description": "Take an unused, unexpired permit signature for owner over nonce n == nonces[owner]. No operation by any address can make it fail, except its own execution or another owner-authorised permit for nonce n. This covers vault operations, ledger operations, permits for other owners, and failed permit attempts. (Involves: EIP-2612 permit with EIP-1271, Users and approved spenders.)",
+     "rank": 26
+    },
+    {
+     "title": "owner_can_cancel_outstanding_permit",
+     "sort": "safety_property",
+     "description": "An owner can always invalidate an unexecuted permit signed for nonce n by submitting another valid permit for nonce n, which advances the nonce to n+1. After that, the original ECDSA signature fails. No state of balances, allowances or other users can block this cancellation. (Involves: EIP-2612 permit with EIP-1271, Users and approved spenders.)",
+     "rank": 27
+    },
+    {
+     "title": "permit_1271_strict_magic_value",
+     "sort": "safety_property",
+     "description": "The EIP-1271 path accepts only when the staticcall succeeds and returns exactly 32 bytes encoding 0x1626ba7e. A revert, empty data, data of another length or any other value (including the magic value with dirty bytes) makes permit revert with no state change. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+     "rank": 38
+    },
+    {
+     "title": "permit_1271_cannot_change_state",
+     "sort": "safety_property",
+     "description": "owner.isValidSignature is invoked via staticcall, so the wallet cannot modify SavingsDai or other state during permit. The only state changes of permit are its own nonce increment and allowance write. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+     "rank": 45
+    },
+    {
+     "title": "permit_1271_fallback_for_contract_owners",
+     "sort": "safety_property",
+     "description": "For a contract owner, a 65-byte signature that does not ECDSA-recover to owner, or any signature not 65 bytes long, is validated via owner.isValidSignature with the same digest and the full signature bytes. If the wallet returns the magic value, the permit succeeds. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+     "rank": 46
+    },
+    {
+     "title": "permit_zero_owner_and_zero_recovery_never_authorise",
+     "sort": "safety_property",
+     "description": "permit with owner == address(0) always reverts for any signature, leaving nonces[0] and allowance[0][*] unchanged. An ECDSA recovery result of address(0) (malformed v, out-of-range r or s) never authorises any permit. Such a signature can succeed only through a successful EIP-1271 call to a contract owner.",
+     "rank": 68
+    },
+    {
+     "title": "permit_digest_binds_all_fields",
+     "sort": "safety_property",
+     "description": "For an ECDSA owner, a signature authorising permit(owner, spender, value, deadline) at the current nonce does not authorise any permit that differs in owner, spender, value, deadline, nonce, chainid or verifying contract. The digest is an injective function of these fields, so a submitter cannot alter spender or value.",
+     "rank": 69
+    },
+    {
+     "title": "permit_codeless_owner_requires_ecdsa",
+     "sort": "safety_property",
+     "description": "If owner has no code, permit succeeds only if the signature is 65 bytes and ecrecover(digest, v, r, s) == owner. When the EIP-1271 fallback staticcall to an EOA succeeds with empty return data, that result is treated as rejection. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+     "rank": 70
+    },
+    {
+     "title": "domain_separator_chain_dependent",
+     "sort": "safety_property",
+     "description": "When block.chainid != deploymentChainId, DOMAIN_SEPARATOR() and the permit digest use a separator computed with the current chainid, which differs from the cached one. An ECDSA signature valid on one chain's domain therefore fails on the other. (Involves: EIP-2612 permit with EIP-1271, Construction and immutable dependencies.)",
+     "rank": 71
+    },
+    {
+     "title": "nonce_changes_only_via_successful_permit",
+     "sort": "invariant",
+     "description": "nonces[a] changes only through a successful permit with owner == a, and then by exactly +1. No other entry point alters any nonce. Whenever the starting nonce is below type(uint256).max, the nonce strictly increases on success. No path can set a nonce arbitrarily, so the unchecked wrap is unreachable in practice.",
+     "rank": 77
+    },
+    {
+     "title": "permit_failure_atomic",
+     "sort": "safety_property",
+     "description": "If permit reverts for any reason, nonces[owner], allowance[owner][spender] and all other storage remain exactly as before. The reasons include: expiry, zero owner, an invalid ECDSA signature, an EIP-1271 response that rejects, reverts or is non-magic, and a signature over the wrong fields. The optimistic nonce increment does not persist. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+     "rank": 92
+    },
+    {
+     "title": "permit_vrs_overload_equivalence",
+     "sort": "safety_property",
+     "description": "From the same starting state, permit(owner, spender, value, deadline, v, r, s) produces exactly the same success or revert outcome and final state as permit(owner, spender, value, deadline, abi.encodePacked(r, s, v)).",
+     "rank": 93
+    },
+    {
+     "title": "permit_caller_independent",
+     "sort": "safety_property",
+     "description": "The outcome of permit does not depend on msg.sender: success or revert, the resulting nonce and the resulting allowance are the same for any caller. Any relayer can submit it. The allowance is always granted from owner to spender, and msg.sender's own allowances and nonce are untouched unless msg.sender == owner. (Involves: EIP-2612 permit with EIP-1271, Users and approved spenders.)",
+     "rank": 94
+    },
+    {
+     "title": "permit_valid_ecdsa_always_succeeds",
+     "sort": "safety_property",
+     "description": "Suppose block.timestamp <= deadline, owner != 0, and a 65-byte signature recovers to owner over the correct digest (current nonce, current-chain separator, address(this)). Then both permit overloads succeed for every spender, every value, every msg.sender, and whether or not owner has code. In this case the EIP-1271 fallback is not consulted. (Involves: EIP-2612 permit with EIP-1271, Users and approved spenders.)",
+     "rank": 95
+    },
+    {
+     "title": "permit_deadline_inclusive_boundary",
+     "sort": "safety_property",
+     "description": "Both permit overloads revert with no state change when block.timestamp > deadline. When block.timestamp == deadline and everything else is valid, permit is not rejected for expiry.",
+     "rank": 106
+    },
+    {
+     "title": "permit_owner_self_contract_rejected",
+     "sort": "safety_property",
+     "description": "permit with owner == address(SavingsDai) always reverts. Therefore allowance[SavingsDai][*] and nonces[SavingsDai] can never be changed via permit. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+     "rank": 107
+    }
+   ]
+  },
+  {
+   "name": "ERC-20 share token",
+   "properties": [
+    {
+     "title": "third_party_cannot_block_or_devalue_exit",
+     "sort": "attack_vector",
+     "description": "In the same block, any third-party action before an owner's redeem(balanceOf[o], r, o), withdraw(maxWithdraw(o), r, o), transfer or transferFrom must not make that call revert or lower the DAI per share the owner receives. Such actions include: pot.drip, deposits, mints, exits of their own position, sending sDAI (any amount, including 0) to o, approvals, and sending DAI or Vat DAI to the vault. Incoming shares only add to what o can exit. o's allowances and nonces are unchanged by incoming transfers. (Involves: ERC-4626 withdraw and redeem, ERC-20 share token, Pot, Dai, Vat, Users and approved spenders.)",
+     "rank": 2
+    },
+    {
+     "title": "allowance_overwrite_frontrun_double_spend",
+     "sort": "attack_vector",
+     "description": "approve and permit overwrite allowance[owner][spender] rather than adjusting it. A spender who sees a pending approve or permit replacing allowance A with B can spend A first via transferFrom, withdraw or redeem, then spend B, for A+B in total. Verify the following. Each spend consumes exactly the allowance in force. approve or permit never reinstates already-spent allowance beyond the new value. decreaseAllowance(spender, A - B) reverts if the spender has already consumed part of A, so the safe path cannot be raced the same way. (Involves: ERC-20 share token, EIP-2612 permit with EIP-1271, Users and approved spenders.)",
+     "rank": 3
+    },
+    {
+     "title": "delegated_spend_bounded_by_allowance_across_calls",
+     "sort": "safety_property",
+     "description": "Start from a finite allowance A from owner to spender. Through any sequence of transferFrom, withdraw and redeem calls, with no new approve, increaseAllowance or permit by the owner, the spender can move at most A shares out of the owner's balance in total. Splitting or mixing entry points cannot exceed A. (Involves: ERC-20 share token, ERC-4626 withdraw and redeem, Users and approved spenders.)",
+     "rank": 7
+    },
+    {
+     "title": "received_shares_fully_redeemable",
+     "sort": "safety_property",
+     "description": "Shares received by transfer or transferFrom are indistinguishable from minted shares. Subject only to Maker liveness, the recipient can redeem its full balance and receives the same assets the original holder would have received. No lock, timestamp or origin restriction attaches to shares. (Involves: ERC-20 share token, ERC-4626 withdraw and redeem, Users and approved spenders.)",
+     "rank": 14
+    },
+    {
+     "title": "owner_can_always_revoke_allowance",
+     "sort": "safety_property",
+     "description": "For any prior state reachable through spender actions (partial transferFrom/withdraw/redeem consumption, front-running, permit submission), approve(spender, 0) called by the owner never reverts. Afterwards allowance[owner][spender] == 0, and every transferFrom, withdraw or redeem by spender against owner's shares reverts until the owner grants a new allowance. decreaseAllowance(spender, x) can revert after the spender partially spends, so approve must remain an always-available revocation path. (Involves: ERC-20 share token, ERC-4626 withdraw and redeem, Users and approved spenders.)",
+     "rank": 15
+    },
+    {
+     "title": "increase_decrease_allowance_exact",
+     "sort": "safety_property",
+     "description": "increaseAllowance(spender, x) sets allowance[msg.sender][spender] to old + x, and reverts with no state change if that would exceed type(uint256).max. decreaseAllowance(spender, x) sets it to old - x, and reverts with no state change if x > old. Neither changes any other storage. With no spending in between, an increase followed by a decrease of the same x restores the original allowance, and so does a successful decrease followed by an increase of the same x.",
+     "rank": 17
+    },
+    {
+     "title": "split_transfer_additive",
+     "sort": "safety_property",
+     "description": "For v1 + v2 <= balanceOf[from], transfer(to, v1) followed by transfer(to, v2) yields the same balances, totalSupply and allowances as transfer(to, v1+v2). The same holds for two transferFrom calls by the same spender, where a finite allowance drops by v1+v2 in total. The split sequence succeeds exactly when the single call does. (Involves: ERC-20 share token, Users and approved spenders.)",
+     "rank": 18
+    },
+    {
+     "title": "independent_transfers_commute",
+     "sort": "safety_property",
+     "description": "Take two successful ledger operations by different senders: transfer, or transferFrom on distinct (from, spender) pairs. If both succeed in either order, both orders produce the same final balances, allowances and totalSupply. (Involves: ERC-20 share token, Users and approved spenders.)",
+     "rank": 19
+    },
+    {
+     "title": "exit_limits_follow_own_balance_only",
+     "sort": "safety_property",
+     "description": "maxRedeem(o) and maxWithdraw(o) depend only on balanceOf[o] and Pot state, and all views are independent of msg.sender. After a successful transfer of v shares from a to b (a != b), maxRedeem(a) falls by exactly v and maxRedeem(b) rises by exactly v. maxWithdraw of each equals convertToAssets of the new balance. Accounts other than a and b are unaffected. (Involves: Rate projection and conversions, ERC-20 share token.)",
+     "rank": 20
+    },
+    {
+     "title": "permit_allowance_equivalent_to_approve_and_usable",
+     "sort": "safety_property",
+     "description": "A successful permit(owner, spender, value, ...) leaves allowance[owner][spender] exactly as owner's approve(spender, value) would: it overwrites the old value. It touches no other allowance, balance or totalSupply, and its only extra effect is nonces[owner] += 1. Afterwards spender can use the allowance via transferFrom, withdraw or redeem for up to value shares, subject to balance. Each use consumes exactly the shares used, unless value == type(uint256).max, in which case the allowance is not decreased. (Involves: EIP-2612 permit with EIP-1271, ERC-20 share token, ERC-4626 withdraw and redeem, Users and approved spenders.)",
+     "rank": 21
+    },
+    {
+     "title": "infinite_allowance_sentinel_exact",
+     "sort": "safety_property",
+     "description": "An allowance is treated as infinite only when it equals exactly type(uint256).max. decreaseAllowance(spender, x>0) on an infinite allowance yields max - x, which is then consumed exactly as a finite allowance. increaseAllowance that reaches exactly max makes the allowance infinite.",
+     "rank": 22
+    },
+    {
+     "title": "total_supply_equals_sum_of_balances",
+     "sort": "invariant",
+     "description": "After construction and after every successful public call, totalSupply equals the sum of balanceOf over all addresses. Consequently, balanceOf[a] <= totalSupply for every a. This makes the unchecked additions in transfer/_mint and the unchecked totalSupply subtraction in _burn unable to wrap. (Involves: ERC-20 share token, SavingsDai.)",
+     "rank": 50
+    },
+    {
+     "title": "allowance_changed_only_by_owner_or_spending",
+     "sort": "safety_property",
+     "description": "allowance[o][s] can be set or increased only by a call from o (approve, increaseAllowance, decreaseAllowance) or by a valid permit for owner o. It can decrease only through those calls, or through spending by s itself: transferFrom, withdraw or redeem with msg.sender == s and owner/from == o. No other caller can change it. (Involves: ERC-20 share token, EIP-2612 permit with EIP-1271, ERC-4626 withdraw and redeem.)",
+     "rank": 51
+    },
+    {
+     "title": "balance_decrease_requires_owner_or_allowance",
+     "sort": "safety_property",
+     "description": "balanceOf[u] decreases only through transfer, transferFrom, withdraw or redeem, and only when msg.sender == u or msg.sender holds allowance[u][msg.sender] at least equal to the decrease (or infinite). No third-party call lowers u's balance or u's allowances to others. (Involves: ERC-20 share token, ERC-4626 withdraw and redeem, Users and approved spenders.)",
+     "rank": 52
+    },
+    {
+     "title": "exchange_rate_independent_of_user_operations",
+     "sort": "invariant",
+     "description": "Within one block, for fixed inputs, convertToAssets(s), convertToShares(a), every preview and maxWithdraw per share return the same values before and after any deposit, mint, withdraw, redeem (any overload), transfer, transferFrom, approve, increase/decreaseAllowance or permit by any user. This includes the first operation in the block, which calls pot.drip(). totalAssets() is also unchanged by ledger-only operations (transfer, approvals, permit). The rate depends only on Pot chi/dsr/rho and the timestamp, never on totalSupply or balances. (Involves: Rate projection and conversions, ERC-20 share token, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+     "rank": 53
+    },
+    {
+     "title": "transfer_and_transferFrom_move_exact_value",
+     "sort": "safety_property",
+     "description": "A successful transfer(to, value) with to != msg.sender, or transferFrom(from, to, value) with from != to, has exactly these effects: the source balance falls by exactly value and balanceOf[to] rises by exactly value, and the call returns true. It changes no other balance, totalSupply, nonce or pot.pie(SavingsDai). The only allowance it may change is allowance[from][msg.sender] in transferFrom. (Involves: ERC-20 share token, Users and approved spenders.)",
+     "rank": 57
+    },
+    {
+     "title": "self_transfer_neutral",
+     "sort": "safety_property",
+     "description": "transfer(msg.sender, v) and transferFrom(from, from, v) with v <= balance succeed and leave every balance and totalSupply unchanged, with no double-counting. A transferFrom with from == to and from != msg.sender still consumes allowance like any other delegated transfer.",
+     "rank": 58
+    },
+    {
+     "title": "insufficient_balance_reverts_atomically",
+     "sort": "safety_property",
+     "description": "transfer, transferFrom, withdraw and redeem revert whenever the shares to be debited exceed balanceOf[source/owner]. After such a revert, balances, totalSupply, every allowance (including the one transferFrom or a delegated burn would have decremented), pot.pie and the Vat/DAI balances are all unchanged. (Involves: ERC-20 share token, ERC-4626 withdraw and redeem, Pot.)",
+     "rank": 59
+    },
+    {
+     "title": "delegated_allowance_consumption_rules",
+     "sort": "safety_property",
+     "description": "This applies to transferFrom, withdraw and redeem with msg.sender != owner (the burned shares play the role of value). If allowance[owner][msg.sender] is finite and below value, the call reverts with no state change. If it is finite and sufficient, it decreases by exactly value. If it equals type(uint256).max, it is unchanged. When msg.sender == owner, no allowance is read or changed. Every allowance slot other than allowance[owner][msg.sender] is unchanged. For identical owner, spender, allowance and amount, transferFrom's allowance check passes exactly when the delegated burn's does. (Involves: ERC-20 share token, ERC-4626 withdraw and redeem, Users and approved spenders.)",
+     "rank": 60
+    },
+    {
+     "title": "approve_sets_exact_value",
+     "sort": "safety_property",
+     "description": "approve(spender, value) sets allowance[msg.sender][spender] to exactly value, whatever it was before, and returns true. It changes no other allowance, no balance and no totalSupply.",
+     "rank": 80
+    },
+    {
+     "title": "share_transfer_liveness",
+     "sort": "safety_property",
+     "description": "A holder with balanceOf[u] >= v can always transfer(to, v), and a spender with allowance[from][spender] >= v (or infinite) can always transferFrom(from, to, v) when balanceOf[from] >= v. In both cases to must not be address(0) or SavingsDai. These calls do not depend on Pot, Vat, DaiJoin or DAI state, the rate, or Maker shutdown, and no recipient or third-party action can block them. (Involves: ERC-20 share token, Users and approved spenders, Pot, Vat.)",
+     "rank": 81
+    },
+    {
+     "title": "transfer_invalid_recipient_reverts",
+     "sort": "safety_property",
+     "description": "transfer(to, v) and transferFrom(from, to, v) revert when to == address(0) or to == address(SavingsDai), for every v including 0. All state is left unchanged.",
+     "rank": 99
+    },
+    {
+     "title": "transferFrom_by_owner_equals_transfer",
+     "sort": "safety_property",
+     "description": "When msg.sender == from, transferFrom(from, to, v) succeeds whenever balanceOf[from] >= v and to is valid, whatever allowance[from][from] is. It produces the same balances, totalSupply and reverts as transfer(to, v), and it leaves every allowance unchanged.",
+     "rank": 100
+    },
+    {
+     "title": "zero_value_transfer_allowed",
+     "sort": "safety_property",
+     "description": "transfer(to, 0) and transferFrom(from, to, 0) with a valid recipient succeed, even with zero balance and zero allowance. They change no balance and no allowance. (Involves: ERC-20 share token, Users and approved spenders.)",
+     "rank": 101
+    }
+   ]
+  },
+  {
+   "name": "Rate projection and conversions",
+   "properties": [
+    {
+     "title": "donations_do_not_affect_pricing_or_liveness",
+     "sort": "attack_vector",
+     "description": "Sending ERC-20 DAI directly to SavingsDai, or moving Vat DAI to vat.dai(SavingsDai), changes none of the following: totalAssets, convertToShares, convertToAssets, any preview, the shares minted by deposit, the assets charged by mint, or the amounts computed by withdraw/redeem. Such a donation cannot make any of these entry points revert, and the donated balance is never paid out by them. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Dai, Vat.)",
+     "rank": 4
+    },
+    {
+     "title": "splitting_never_benefits_user",
+     "sort": "safety_property",
+     "description": "At the same chi, the following hold. convertToAssets(s1)+convertToAssets(s2) <= convertToAssets(s1+s2), and redeem(s1)+redeem(s2) pays <= redeem(s1+s2). convertToShares(a1)+convertToShares(a2) <= convertToShares(a1+a2), and deposit(a1)+deposit(a2) mints <= deposit(a1+a2). previewMint(s1)+previewMint(s2) >= previewMint(s1+s2), and the same holds for the mint actions. previewWithdraw(a1)+previewWithdraw(a2) >= previewWithdraw(a1+a2), and withdraw(a1)+withdraw(a2) burns >= withdraw(a1+a2). (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem.)",
+     "rank": 8
+    },
+    {
+     "title": "round_trip_not_profitable",
+     "sort": "safety_property",
+     "description": "Assume no overflow and effectiveChi > 0, all in the same block. Then: convertToAssets(convertToShares(a)) <= a; convertToShares(convertToAssets(s)) <= s; previewRedeem(previewDeposit(a)) <= a; previewRedeem(s) <= previewMint(s); previewWithdraw(previewRedeem(s)) <= s; and previewDeposit(a) <= previewWithdraw(a). On the action side: deposit(a) followed by redeeming the received shares returns <= a; mint(s) followed by redeem(s) returns <= the assets paid; and deposit followed by withdraw(a) burns >= the shares minted, or reverts. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot, DaiJoin.)",
+     "rank": 9
+    },
+    {
+     "title": "equivalent_entry_exit_paths_agree_within_one_rounding_step",
+     "sort": "safety_property",
+     "description": "Assume the same state and block, no overflow and effectiveChi > 0. Then previewMint(previewDeposit(a)) <= a: minting the shares a deposit gives never costs more than the deposit. previewDeposit(previewMint(s)) >= s. previewRedeem(previewWithdraw(a)) >= a: if withdraw(a) burns s shares, redeem(s) pays at least a. If redeem(s) pays a, then withdraw(a) burns at most s. Neither path yields more shares per DAI, or more DAI per share, than the other beyond one rounding step in the vault's favour. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+     "rank": 10
+    },
+    {
+     "title": "share_price_monotone_in_time",
+     "sort": "safety_property",
+     "description": "Assume pot.dsr() >= RAY and Pot state changes only through drip. Then, for fixed shares, convertToAssets(shares) at a later timestamp is >= its value earlier, effectiveChi(t) >= pot.chi(), and convertToShares(a) is non-increasing over time. Executed at a later timestamp, deposit(a) mints no more shares and mint(s) charges no fewer assets. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, Pot.)",
+     "rank": 23
+    },
+    {
+     "title": "max_deposit_mint_reflect_reverting_deposits",
+     "sort": "attack_vector",
+     "description": "Per ERC-4626, maxDeposit(r) and maxMint(r) must return 0 whenever deposit or mint to receiver r would revert for a vault-side or receiver reason. Property: if maxDeposit(r) > 0 (resp. maxMint(r) > 0), then some deposit(a, r) with 0 < a <= maxDeposit(r) (resp. mint(s, r)) does not revert for a vault-side or receiver restriction. In particular maxDeposit(address(0)), maxDeposit(SavingsDai), maxMint(address(0)) and maxMint(SavingsDai) must be 0. Both must also be 0 while DaiJoin is caged (live == 0), since every deposit and mint reverts then. The current unconditional type(uint256).max violates this. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, DaiJoin.)",
+     "rank": 29
+    },
+    {
+     "title": "operations_use_rate_equal_to_drip_regardless_of_third_party_drip",
+     "sort": "safety_property",
+     "description": "At any timestamp, the effectiveChi computed by the views equals the chi that pot.drip() returns at that timestamp. Deposit, mint, withdraw and redeem always price with this current rate: they first drip if block.timestamp > pot.rho(), and otherwise read chi. A stale chi is never used. A third party calling pot.drip() earlier in the same block changes neither any view value nor the shares or assets any operation computes. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+     "rank": 34
+    },
+    {
+     "title": "effective_chi_definition",
+     "sort": "safety_property",
+     "description": "Every view (convertToShares, convertToAssets, totalAssets, previews, maxWithdraw) uses effectiveChi, defined as follows. If block.timestamp <= pot.rho(), effectiveChi == pot.chi(), with no dsr applied. Otherwise effectiveChi == floor(rpow(pot.dsr(), block.timestamp - pot.rho()) * pot.chi() / RAY), where rpow matches Maker's rounded RAY exponentiation: rpow(x,0) = RAY, rpow(x,1) = x, rpow(RAY,n) = RAY. In particular, dsr == RAY gives effectiveChi == chi. (Involves: Rate projection and conversions, Pot.)",
+     "rank": 41
+    },
+    {
+     "title": "view_and_operation_revert_consistency",
+     "sort": "safety_property",
+     "description": "For every Pot state (chi, rho, dsr) and timestamp, the view projection (convertToShares, convertToAssets, totalAssets, maxWithdraw, previews) succeeds if and only if the rate refresh in deposit/mint/withdraw/redeem (drip or chi read) succeeds. When both succeed they yield the same chi. No reachable rho gap or dsr makes one path overflow in rpow, or divide by a zero chi, while the other does not. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+     "rank": 47
+    },
+    {
+     "title": "share_value_continuous_across_dsr_change",
+     "sort": "safety_property",
+     "description": "Within a block where Maker governance changes pot.dsr (Pot.file requires rho == now, so drip runs first), the following return identical values immediately before and after the change: convertToAssets(x), convertToShares(x), totalAssets(), and every preview. Accrual over any interval (rho, t] uses only the dsr in force during that interval. A deposit, mint, withdraw or redeem executed just before or just after a dsr change in the same block is therefore priced at the same chi, giving no profit from sandwiching the change. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+     "rank": 48
+    },
+    {
+     "title": "no_operation_decreases_share_value",
+     "sort": "safety_property",
+     "description": "While pot.dsr >= RAY, for every fixed x, no call to any SavingsDai entry point by any actor decreases convertToAssets(x). This covers deposit, mint, withdraw, redeem (all overloads), transfer, transferFrom, approve, increase/decreaseAllowance, permit, and paths that trigger pot.drip. It holds both within one block and as block.timestamp advances. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+     "rank": 55
+    },
+    {
+     "title": "deposit_shares_never_exceed_asset_value",
+     "sort": "safety_property",
+     "description": "deposit(assets, receiver), all overloads, and convertToShares(assets) yield shares s with s*chi <= assets*RAY, where chi is the effectiveChi at the current timestamp. s is the largest such value, floor(assets*RAY/chi). Rounding always favours the vault, never the depositor. (Involves: ERC-4626 deposit and mint, Rate projection and conversions, Pot.)",
+     "rank": 61
+    },
+    {
+     "title": "redeem_assets_never_exceed_share_value",
+     "sort": "safety_property",
+     "description": "redeem(shares, receiver, owner) and convertToAssets(shares) yield assets a with a*RAY <= shares*chi, where chi is the effectiveChi at the current timestamp. a is the largest such value, floor(shares*chi/RAY). The receiver never gets more DAI than the burned shares are worth. (Involves: ERC-4626 withdraw and redeem, Rate projection and conversions, Pot.)",
+     "rank": 62
+    },
+    {
+     "title": "mint_charges_at_least_share_value",
+     "sort": "safety_property",
+     "description": "mint(shares, receiver), all overloads, and previewMint(shares) charge assets a with a*RAY >= shares*chi, where chi is the effectiveChi. a is the smallest such value, ceil(shares*chi/RAY). It follows that previewMint(s) >= convertToAssets(s), the difference is at most 1, and mint(s>0) with chi>0 never charges zero assets. (Involves: ERC-4626 deposit and mint, Rate projection and conversions, Pot.)",
+     "rank": 63
+    },
+    {
+     "title": "withdraw_burns_at_least_asset_value",
+     "sort": "safety_property",
+     "description": "withdraw(assets, receiver, owner) and previewWithdraw(assets) burn shares s with s*chi >= assets*RAY. s is the smallest such value, ceil(assets*RAY/chi). It follows that previewWithdraw(a) >= convertToShares(a), the difference is at most 1, and with chi > 0, withdraw(assets > 0) either reverts or burns at least one share. No positive DAI amount can leave the vault without burning shares. (Involves: ERC-4626 withdraw and redeem, Rate projection and conversions, Pot.)",
+     "rank": 64
+    },
+    {
+     "title": "operations_never_move_value_from_remaining_holders",
+     "sort": "safety_property",
+     "description": "In the same block, a successful deposit or mint that pulls A assets increases totalAssets() by at most A. A successful withdraw or redeem that sends A assets decreases totalAssets() by at least A. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot, Dai, DaiJoin.)",
+     "rank": 65
+    },
+    {
+     "title": "max_exit_feasible_and_live",
+     "sort": "safety_property",
+     "description": "For every owner o, previewWithdraw(maxWithdraw(o)) <= balanceOf[o]. Provided Maker dependencies operate normally and nothing changes in the block, the owner's redeem(maxRedeem(o), r, o) and withdraw(maxWithdraw(o), r, o) never revert because of balance or SavingsDai arithmetic. A holder can always exit their full balance. (Involves: ERC-4626 withdraw and redeem, Rate projection and conversions, Pot, DaiJoin.)",
+     "rank": 72
+    },
+    {
+     "title": "total_assets_definition",
+     "sort": "invariant",
+     "description": "In every state, totalAssets() == convertToAssets(totalSupply), which equals floor(totalSupply*effectiveChi/RAY). It depends only on totalSupply, the Pot's chi/rho/dsr and the timestamp. (Involves: Rate projection and conversions, ERC-20 share token, Pot.)",
+     "rank": 75
+    },
+    {
+     "title": "sum_of_holder_values_bounded_by_total_assets",
+     "sort": "invariant",
+     "description": "For any set of distinct owners, the sum of maxWithdraw over the set is <= totalAssets(). Independently floored per-account values never sum to more than the whole. (Involves: Rate projection and conversions, ERC-20 share token.)",
+     "rank": 76
+    },
+    {
+     "title": "pricing_monotonic_in_input",
+     "sort": "safety_property",
+     "description": "For a fixed state and timestamp, the following are non-decreasing in their input amount: convertToShares, convertToAssets, previewMint, previewWithdraw, the deposit share output, the mint asset charge, the redeem asset output and the withdraw share burn. Each returns 0 for input 0. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem.)",
+     "rank": 82
+    },
+    {
+     "title": "preview_equals_operation_result",
+     "sort": "safety_property",
+     "description": "With no intervening change to Pot state in the same transaction: deposit(a,r) returns previewDeposit(a); mint(s,r) pulls previewMint(s); withdraw(a,r,o) burns previewWithdraw(a); and redeem(s,r,o) returns previewRedeem(s). The same holds for the referral overloads. (Involves: Rate projection and conversions, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+     "rank": 83
+    },
+    {
+     "title": "unit_rate_identity",
+     "sort": "safety_property",
+     "description": "When effectiveChi == RAY, the following all hold for every x: convertToShares(x) == convertToAssets(x) == previewMint(x) == previewWithdraw(x) == x. Also totalAssets() == totalSupply. (Involves: Rate projection and conversions, Pot.)",
+     "rank": 84
+    },
+    {
+     "title": "views_do_not_modify_state",
+     "sort": "invariant",
+     "description": "Calling totalAssets, convertToShares, convertToAssets, any preview* or any max* leaves all SavingsDai storage (totalSupply, balanceOf, allowance, nonces) and all Pot state (chi, rho, pie) unchanged. None of these views calls pot.drip(). (Involves: Rate projection and conversions, Pot.)",
+     "rank": 97
+    },
+    {
+     "title": "preview_deposit_redeem_equal_conversions",
+     "sort": "safety_property",
+     "description": "In the same state and block, previewDeposit(a) == convertToShares(a) and previewRedeem(s) == convertToAssets(s) for all inputs.",
+     "rank": 102
+    },
+    {
+     "title": "max_limits_values",
+     "sort": "safety_property",
+     "description": "For every r, maxDeposit(r) == maxMint(r) == type(uint256).max. For every o, maxRedeem(o) == balanceOf[o] and maxWithdraw(o) == convertToAssets(balanceOf[o]). (Involves: Rate projection and conversions, ERC-20 share token.)",
+     "rank": 103
+    },
+    {
+     "title": "views_do_not_revert_where_actions_work",
+     "sort": "safety_property",
+     "description": "maxDeposit, maxMint and maxRedeem never revert. totalAssets, convertToShares, convertToAssets, the previews and maxWithdraw do not revert whenever the Pot reads succeed, effectiveChi > 0, and none of rpow(dsr, t-rho)*chi, assets*RAY or shares*effectiveChi overflows. In particular, if deposit, mint, withdraw or redeem succeeds in a state, the corresponding preview and convert view in that pre-state does not revert. (Involves: Rate projection and conversions, Pot.)",
+     "rank": 104
+    },
+    {
+     "title": "max_exit_limits_tight",
+     "sort": "safety_property",
+     "description": "Assume effectiveChi > 0, no overflow, and no environment change in the block. Then previewWithdraw(maxWithdraw(o)+1) > balanceOf[o], and the owner's calls withdraw(maxWithdraw(o)+1, r, o) and redeem(maxRedeem(o)+1, r, o) revert. maxWithdraw and maxRedeem are exactly the largest achievable exits. (Involves: Rate projection and conversions, ERC-4626 withdraw and redeem, Pot.)",
+     "rank": 105
+    }
+   ]
+  },
+  {
+   "name": "Construction and immutable dependencies",
+   "properties": [
+    {
+     "title": "mismatched_pot_or_zero_dependency_deployment",
+     "sort": "attack_vector",
+     "description": "The constructor does not check that _pot is non-zero, canonical, or operates on the same Vat as daiJoin.vat(). Property: after a successful deployment, pot != address(0), daiJoin != address(0), and pot.vat() == vat(). A deployment with mismatched dependencies must not be able to accept deposits that later become unredeemable, and its hope() grants must not authorise a wrong address over the vault's internal DAI. (Involves: Construction and immutable dependencies, Pot, DaiJoin, Vat.)",
+     "rank": 12
+    },
+    {
+     "title": "fresh_deployment_full_lifecycle_reachable",
+     "sort": "safety_property",
+     "description": "Start from the state right after a successful construction with canonical dependencies and chi >= RAY. A user who approved SavingsDai for a DAI can successfully call deposit(a, user). The user can then successfully call redeem(balanceOf[user], user, user). No further setup or privileged action is needed. (Involves: Construction and immutable dependencies, ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, DaiJoin, Pot, Vat, Dai.)",
+     "rank": 13
+    },
+    {
+     "title": "vault_never_grants_dai_or_vat_authority_to_others",
+     "sort": "safety_property",
+     "description": "No post-deployment entry point calls dai.approve, vat.hope or vat.nope (or any equivalent). The only approved DAI spender is daiJoin, and the only Vat-authorised addresses are daiJoin and pot. Those authorisations are never revoked, and no caller can make the vault grant authority over its ERC-20 DAI or internal Vat DAI to any other address. (Involves: Construction and immutable dependencies, Vat, Dai.)",
+     "rank": 30
+    },
+    {
+     "title": "external_calls_only_to_immutable_dependencies",
+     "sort": "safety_property",
+     "description": "Every state-changing external call SavingsDai makes after deployment targets one of the immutable dependencies: dai (transferFrom), daiJoin (join, exit) or pot (drip, join, exit). The only other external call is the read-only staticcall to the permit owner for EIP-1271. No caller-supplied address ever receives a state-changing call. (Involves: SavingsDai, DaiJoin, Pot, Dai, EIP-1271 contract wallet.)",
+     "rank": 31
+    },
+    {
+     "title": "entry_pulls_exact_caller_dai_and_strands_none",
+     "sort": "safety_property",
+     "description": "A successful deposit/mint (all overloads) decreases msg.sender's DAI balance by exactly the computed assets: the argument for deposit, the returned amount for mint. daiJoin.join pulls exactly those assets, so SavingsDai's ERC-20 DAI balance after the call equals its balance before. Pre-existing or unsolicited DAI held by the vault can never be pulled by join or extracted by any caller through any entry point beyond what their burned shares are worth. (Involves: ERC-4626 deposit and mint, Construction and immutable dependencies, Dai, DaiJoin.)",
+     "rank": 32
+    },
+    {
+     "title": "pie_supply_and_maker_state_change_only_via_vault_operations",
+     "sort": "safety_property",
+     "description": "totalSupply, pot.pie(SavingsDai) and vat.dai(SavingsDai) change only inside deposit/mint and withdraw/redeem. On deposit/mint, totalSupply and pie each increase by exactly the minted shares. On withdraw/redeem, they each decrease by exactly the burned shares. transfer, transferFrom, approve, increaseAllowance, decreaseAllowance, both permit overloads and all views leave these values and DAI balances unchanged. The ledger functions make no external calls at all, so moving shares never triggers drip, join or exit. (Involves: ERC-20 share token, Construction and immutable dependencies, Pot, Vat, Dai, DaiJoin.)",
+     "rank": 33
+    },
+    {
+     "title": "constructor_derives_vat_and_dai_and_asset_from_daijoin",
+     "sort": "safety_property",
+     "description": "After the constructor runs with (_daiJoin, _pot), the following all hold: daiJoin() == _daiJoin, pot() == _pot, vat() == DaiJoin(_daiJoin).vat() and dai() == DaiJoin(_daiJoin).dai(), both read at deployment. asset() always returns address(dai). This is the same token that deposit/mint pull via dai.transferFrom and that withdraw/redeem deliver via daiJoin.exit. (Involves: Construction and immutable dependencies, DaiJoin, Dai.)",
+     "rank": 39
+    },
+    {
+     "title": "constructor_hopes_daijoin_and_pot",
+     "sort": "safety_property",
+     "description": "A successful construction calls vat.hope(daiJoin) and vat.hope(pot) on the Vat derived from daiJoin. After deployment, vat.can(SavingsDai, daiJoin) and vat.can(SavingsDai, pot) are both granted, so later Pot.join/exit and DaiJoin.exit can move the vault's internal Vat DAI. (Involves: Construction and immutable dependencies, Vat, DaiJoin, Pot.)",
+     "rank": 40
+    },
+    {
+     "title": "vat_dust_exact_and_never_decreases",
+     "sort": "invariant",
+     "description": "vat.dai(SavingsDai) never decreases across any SavingsDai entry point. For a successful deposit or mint at rate chi, it increases by exactly assets*RAY - shares*chi, which is >= 0. Here DaiJoin.join credits SavingsDai itself with assets*RAY and pot.join takes exactly shares*chi. For a successful withdraw or redeem, it increases by exactly shares*chi - assets*RAY, which is >= 0. Every other operation leaves it unchanged. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Construction and immutable dependencies, Vat, DaiJoin, Pot.)",
+     "rank": 43
+    },
+    {
+     "title": "immutable_dependencies_never_change",
+     "sort": "invariant",
+     "description": "After construction, vat(), daiJoin(), dai(), pot() and deploymentChainId() keep exactly their constructor-set values. For every external function f, any caller and any arguments, each of these values is identical before and after f. (Involves: Construction and immutable dependencies, SavingsDai.)",
+     "rank": 49
+    },
+    {
+     "title": "no_privileged_role_exists",
+     "sort": "safety_property",
+     "description": "Take any two callers with identical relevant state. Every external function behaves identically for them, except for effects tied to msg.sender as owner or spender. No function succeeds only for a deployer or admin. No function can change dependency addresses, mint shares without a matching pot.join of the same amount, or burn a user's shares unless the caller is that user or has sufficient allowance. (Involves: SavingsDai, Construction and immutable dependencies.)",
+     "rank": 56
+    },
+    {
+     "title": "daijoin_dai_allowance_max_and_never_lowered",
+     "sort": "invariant",
+     "description": "dai.allowance(SavingsDai, daiJoin) == type(uint256).max holds right after successful construction. The constructor ignores the return value of approve, so deployment must not complete with a smaller allowance. The allowance then stays max after every SavingsDai operation: deposit, mint, withdraw, redeem, their overloads, transfers, approvals and permit. (Involves: Construction and immutable dependencies, Dai, DaiJoin.)",
+     "rank": 73
+    },
+    {
+     "title": "no_shares_at_zero_or_vault_address",
+     "sort": "invariant",
+     "description": "In every reachable state, balanceOf[address(0)] == 0 and balanceOf[address(SavingsDai)] == 0, because deposit/mint and transfer/transferFrom reject both addresses as recipients. Consequently, transferFrom(address(0), to, v) and transferFrom(SavingsDai, to, v) with v > 0 always revert. No share, and therefore no Pot pie, is ever stranded at an address no owner can redeem from. (Involves: ERC-20 share token, Construction and immutable dependencies.)",
+     "rank": 74
+    },
+    {
+     "title": "cached_domain_separator_matches_recomputation_on_deployment_chain",
+     "sort": "safety_property",
+     "description": "At construction, deploymentChainId == block.chainid. While block.chainid == deploymentChainId, DOMAIN_SEPARATOR() equals the EIP-712 domain hash for name 'Savings Dai', version '1', the current chainid and address(this). The cached and recomputed separators therefore agree. (Involves: Construction and immutable dependencies, EIP-2612 permit with EIP-1271.)",
+     "rank": 78
+    },
+    {
+     "title": "permit_digest_uses_domain_separator_view",
+     "sort": "safety_property",
+     "description": "For every block.chainid, equal to deploymentChainId or not, the domain separator used in the permit digest equals DOMAIN_SEPARATOR() in the same state. The cached and recomputed separators are never mixed across the two paths. (Involves: EIP-2612 permit with EIP-1271, Construction and immutable dependencies.)",
+     "rank": 79
+    },
+    {
+     "title": "initial_state_is_empty",
+     "sort": "safety_property",
+     "description": "Immediately after construction, totalSupply == 0, every balanceOf, allowance and nonces entry is zero, and pot.pie(SavingsDai) == 0. The base cases of totalSupply == pot.pie(SavingsDai) and totalSupply == sum(balanceOf) therefore hold. (Involves: Construction and immutable dependencies, Pot.)",
+     "rank": 98
+    },
+    {
+     "title": "token_metadata_constant_and_matches_domain",
+     "sort": "safety_property",
+     "description": "The views always return name() == 'Savings Dai', symbol() == 'sDAI', version() == '1' and decimals() == 18. 18 equals the decimals of DAI. These values never change, and the same name and version are used in the EIP-712 domain. (Involves: ERC-20 share token, Construction and immutable dependencies, Dai.)",
+     "rank": 108
+    }
+   ]
+  },
+  {
+   "name": "ERC-4626 withdraw and redeem",
+   "properties": [
+    {
+     "title": "exit_to_vault_or_zero_receiver_destroys_value",
+     "sort": "attack_vector",
+     "description": "Unlike deposit and mint, withdraw and redeem accept receiver == SavingsDai and receiver == address(0). Property: a successful exit never leaves the burned value permanently unreachable, so the receiver is never SavingsDai or address(0). Otherwise, an exit to SavingsDai burns the owner's shares and leaves DAI in the vault with no sweep and not counted in totalAssets. An approved spender could do this to destroy the owner's value. (Involves: ERC-4626 withdraw and redeem, DaiJoin, Dai.)",
+     "rank": 16
+    },
+    {
+     "title": "full_redeem_clears_position",
+     "sort": "safety_property",
+     "description": "redeem(balanceOf[o], r, o), called by o or by a spender with allowance >= balanceOf[o], leaves balanceOf[o] == 0. Residual shares left after withdraw(maxWithdraw(o)) can always be cleared with redeem(balanceOf[o]). (Involves: ERC-4626 withdraw and redeem, Pot, DaiJoin.)",
+     "rank": 25
+    },
+    {
+     "title": "exact_dai_to_receiver_param",
+     "sort": "safety_property",
+     "description": "A successful withdraw(assets, receiver, owner) sends exactly assets ERC-20 DAI to the receiver argument via daiJoin.exit(receiver, assets). A successful redeem sends exactly its returned assets to the receiver. The DAI never goes to msg.sender or owner unless one of them is the receiver. The vault's own DAI balance does not change unless receiver == SavingsDai. (Involves: ERC-4626 withdraw and redeem, DaiJoin, Dai.)",
+     "rank": 37
+    },
+    {
+     "title": "exits_survive_maker_shutdown",
+     "sort": "safety_property",
+     "description": "Suppose Maker shutdown has occurred: the Pot is caged with dsr = RAY, DaiJoin live == 0 and the Vat not live, while pot.drip, pot.exit, Vat internal moves and daiJoin.exit remain callable. Then redeem(balanceOf[owner], receiver, owner) and withdraw(maxWithdraw(owner), receiver, owner) succeed and pay the holder its full share value at the current chi. No call on the withdraw/redeem path requires the system to be live (for example DaiJoin.join or a live-gated Pot function). Only deposit and mint may become unavailable. (Involves: ERC-4626 withdraw and redeem, Pot, DaiJoin, Vat.)",
+     "rank": 42
+    },
+    {
+     "title": "burn_settled_before_external_calls",
+     "sort": "safety_property",
+     "description": "When withdraw or redeem calls pot.exit and daiJoin.exit, balanceOf[owner], totalSupply and the allowance have already been reduced. Any view an external party reads at that moment (balanceOf, totalSupply, maxRedeem) reflects the burned state. totalSupply == pie after pot.exit returns. (Involves: ERC-4626 withdraw and redeem, Pot, DaiJoin.)",
+     "rank": 44
+    },
+    {
+     "title": "redeem_nonzero_shares_nonzero_assets",
+     "sort": "safety_property",
+     "description": "If effectiveChi >= RAY, redeem(shares > 0, r, o) either reverts or pays at least `shares` DAI. In particular, a holder never burns non-zero shares for zero DAI. (Involves: ERC-4626 withdraw and redeem, Pot.)",
+     "rank": 90
+    },
+    {
+     "title": "exit_amounts_independent_of_caller",
+     "sort": "safety_property",
+     "description": "Given identical arguments and starting state, an exit called by the owner and one called by an approved spender compute the same shares and assets, send the same DAI to the receiver and make the same changes to balance, supply and pie. The only difference is the allowance[owner][spender] reduction in the delegated case.",
+     "rank": 91
+    }
+   ]
+  },
+  {
+   "name": "ERC-4626 deposit and mint",
+   "properties": [
+    {
+     "title": "same_block_operations_commute",
+     "sort": "safety_property",
+     "description": "Take two successful deposits/mints, or two successful withdraws/redeems for different owners, by different callers in the same block. Either order gives each caller the same shares or assets and produces the same final balances, totalSupply and pie. The drip performed by the first call gives neither call an advantage. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+     "rank": 24
+    },
+    {
+     "title": "zero_share_deposit_does_not_corrupt_accounting",
+     "sort": "attack_vector",
+     "description": "A deposit with assets*RAY < chi pulls assets but mints zero shares. Such a deposit must keep totalSupply == pie. Its value stays as Vat dust and does not increase any holder's redeemable value. No code path may assume that positive assets imply positive shares. (Involves: ERC-4626 deposit and mint, Vat, Pot.)",
+     "rank": 28
+    },
+    {
+     "title": "rate_used_equals_pot_chi_at_join",
+     "sort": "safety_property",
+     "description": "The chi that deposit and mint use to compute shares and assets equals pot.chi() at the moment pot.join(shares) executes. After a drip, pot.rho() == block.timestamp. The vault's computation and the Pot's shares*chi debit therefore use the same rate. The same holds for withdraw and redeem at pot.exit. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot.)",
+     "rank": 35
+    },
+    {
+     "title": "supply_balance_and_pie_move_together",
+     "sort": "invariant",
+     "description": "totalSupply == pot.pie(SavingsDai) in every reachable state. A successful deposit or mint increases totalSupply, balanceOf[receiver] and pie each by exactly the shares, with no wraparound from the unchecked additions. A successful withdraw or redeem decreases totalSupply, balanceOf[owner] and pie each by exactly the burned shares, and pot.exit is called with exactly that amount. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, ERC-20 share token, Pot.)",
+     "rank": 36
+    },
+    {
+     "title": "pot_backing_covers_all_share_claims",
+     "sort": "invariant",
+     "description": "After every SavingsDai entry point, the DAI value held for the vault in the Pot covers all share claims at once: pot.pie(SavingsDai) * effectiveChi >= RAY * sum over all holders u of floor(balanceOf[u] * effectiveChi / RAY). Equivalently, sum_u convertToAssets(balanceOf[u]) <= totalAssets() <= pot.pie(SavingsDai) * effectiveChi / RAY. In particular totalSupply == pot.pie(SavingsDai) after every deposit, mint, withdraw, redeem, transfer, approve and permit, so every holder could redeem its full balance simultaneously. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, ERC-20 share token, Rate projection and conversions, Pot.)",
+     "rank": 54
+    },
+    {
+     "title": "payer_is_msg_sender",
+     "sort": "safety_property",
+     "description": "deposit and mint pull DAI only from msg.sender. They never pull from the receiver or any other address, even if that address approved SavingsDai. A receiver different from msg.sender pays nothing. (Involves: ERC-4626 deposit and mint, Dai.)",
+     "rank": 66
+    },
+    {
+     "title": "vault_operation_locality",
+     "sort": "safety_property",
+     "description": "In SavingsDai storage, deposit and mint change only balanceOf[receiver] and totalSupply. withdraw and redeem change only balanceOf[owner], totalSupply and, when delegated, allowance[owner][msg.sender]. No other balance (including the receiver's sDAI balance on exit), no other allowance and no nonce changes. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem.)",
+     "rank": 67
+    },
+    {
+     "title": "entry_invalid_receiver_reverts_atomically",
+     "sort": "safety_property",
+     "description": "deposit and mint, all overloads, revert when receiver == address(0) or receiver == address(SavingsDai). After the revert, totalSupply, all balances, allowances, nonces, pot.pie(SavingsDai), vat.dai(SavingsDai) and the caller's DAI balance are unchanged. (Involves: ERC-4626 deposit and mint, Dai, Pot.)",
+     "rank": 85
+    },
+    {
+     "title": "referral_overloads_equivalent",
+     "sort": "safety_property",
+     "description": "For every referral value and from the same starting state, deposit(assets, receiver, referral) and mint(shares, receiver, referral) produce the same SavingsDai and Maker storage changes and the same return values as deposit(assets, receiver) and mint(shares, receiver). (Involves: ERC-4626 deposit and mint, Pot, Dai, DaiJoin.)",
+     "rank": 86
+    },
+    {
+     "title": "deposit_liveness",
+     "sort": "safety_property",
+     "description": "deposit and mint succeed whenever all of the following hold: the receiver is valid; msg.sender has sufficient DAI balance and allowance for the computed assets; chi > 0; the Maker contracts are live; and the arithmetic does not overflow. The vault imposes no limit of its own, consistent with maxDeposit and maxMint returning max. (Involves: ERC-4626 deposit and mint, Dai, DaiJoin, Pot.)",
+     "rank": 87
+    },
+    {
+     "title": "zero_amount_operations_neutral",
+     "sort": "safety_property",
+     "description": "deposit(0, r) and mint(0, r) mint zero shares and pull zero DAI. withdraw(0, r, o) and redeem(0, r, o) by any caller for any owner burn nothing and send nothing. None of these consumes allowance, and totalSupply, balances, allowances and pie are unchanged, apart from a possible Pot rate refresh. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Pot, Dai.)",
+     "rank": 88
+    },
+    {
+     "title": "entry_rounding_loss_bounded",
+     "sort": "safety_property",
+     "description": "For deposit(assets), assets*RAY - shares*chi < chi, so the depositor loses less than one share's value. For mint(shares), assets*RAY - shares*chi < RAY, so the minter overpays by less than 1 wei of DAI. (Involves: ERC-4626 deposit and mint, Pot.)",
+     "rank": 89
+    },
+    {
+     "title": "rounding_favours_vault_with_bounded_loss",
+     "sort": "safety_property",
+     "description": "Every rounded conversion in a state-changing operation favours the vault and its remaining holders, and the caller's loss is under one unit at the current effectiveChi. deposit(a) mints shares s with s*chi <= a*RAY and a - floor(s*chi/RAY) < chi/RAY + 1. mint(s) pulls assets a with a*RAY >= s*chi and a - s*chi/RAY < 1. redeem(s) pays a with a*RAY <= s*chi and s*chi/RAY - a < 1. withdraw(a) burns s with s*chi >= a*RAY and s - a*RAY/chi < 1. A deposit minting zero shares, or a redeem paying zero assets, happens only for inputs below these bounds. (Involves: ERC-4626 deposit and mint, ERC-4626 withdraw and redeem, Rate projection and conversions.)",
+     "rank": 96
+    }
+   ]
+  }
+ ]
+}

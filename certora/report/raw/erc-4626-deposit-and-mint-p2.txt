@@ -1,0 +1,6 @@
+job SUCCEEDED
+depositSucceedsUnderPremises	VERIFIED 1
+entriesCommuteInSameBlock	VERIFIED 1
+exitsCommuteInSameBlock	VERIFIED 1
+referralDepositEquivalent	VERIFIED 1
+referralMintEquivalent	VERIFIED 1

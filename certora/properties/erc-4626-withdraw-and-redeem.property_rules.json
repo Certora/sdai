@@ -1,0 +1,66 @@
+{
+  "property_rules": {
+    "exit_to_vault_or_zero_receiver_destroys_value": [
+      "withdrawReceiverNeverVaultOrZero",
+      "redeemReceiverNeverVaultOrZero"
+    ],
+    "full_redeem_clears_position": [
+      "fullRedeemClearsPosition",
+      "residualAfterMaxWithdrawIsClearedByRedeem"
+    ],
+    "exact_dai_to_receiver_param": [
+      "withdrawSendsExactDaiToReceiver",
+      "redeemSendsExactDaiToReceiver"
+    ],
+    "exits_survive_maker_shutdown": [
+      "redeemAllSurvivesShutdown",
+      "withdrawMaxSurvivesShutdown",
+      "redeemAllSurvivesEndCage",
+      "withdrawMaxSurvivesEndCage"
+    ],
+    "burn_settled_before_external_calls": [
+      "withdrawBurnSettledBeforeExternalCalls",
+      "redeemBurnSettledBeforeExternalCalls"
+    ],
+    "redeem_nonzero_shares_nonzero_assets": [
+      "redeemPaysAtLeastSharesWhenChiAtLeastRay"
+    ],
+    "exit_amounts_independent_of_caller": [
+      "withdrawIndependentOfCaller",
+      "redeemIndependentOfCaller"
+    ]
+  },
+  "skipped": {},
+  "narrower": {
+    "exits_survive_maker_shutdown": "Only the companion rules redeemAllSurvivesEndCage / withdrawMaxSurvivesEndCage are narrower: they keep DaiJoin live (the shutdown End.cage performs, end.sol does not cage DaiJoin) instead of the property's DaiJoin live == 0. The property as written is formalized by redeemAllSurvivesShutdown / withdrawMaxSurvivesShutdown (expected to fail)."
+  },
+  "expected_to_fail": {
+    "withdrawReceiverNeverVaultOrZero": {
+      "reason": "finding",
+      "detail": "SavingsDai._burn has no receiver check and passes receiver straight to daiJoin.exit; dss dai.sol mint has no zero-address check. CEX (final run): withdraw(0, receiver=address(0), owner=0x402) succeeds (round-1 run: withdraw(4, receiver=SavingsDai, owner=0x4200)). The witness witnessSpenderRedeemsOwnerSharesIntoVault (VERIFIED satisfy, on a dss-consistent Maker state) shows the value loss."
+    },
+    "redeemReceiverNeverVaultOrZero": {
+      "reason": "finding",
+      "detail": "Same missing receiver check. CEX (final run): redeem(12, receiver=SavingsDai, owner=0x4200) succeeds. The untagged witness witnessSpenderRedeemsOwnerSharesIntoVault (VERIFIED satisfy, with the dss liveness facts and DaiJoin live) shows an approved spender (not the owner) redeeming the owner's positive shares for positive DAI into SavingsDai: the vault's DAI balance rises by that amount and totalAssets falls (the DAI is outside the Pot, uncounted, and there is no sweep)."
+    },
+    "redeemAllSurvivesShutdown": {
+      "reason": "finding",
+      "detail": "Fails because the real Maker code fails, not SavingsDai: the property's premise has DaiJoin live == 0, and dss join.sol DaiJoin.exit begins with require(live == 1, \"DaiJoin/not-live\"). _burn always calls daiJoin.exit (even for 0), so every redeem reverts. CEX (final run): redeem(5, 0x401, 0x402) reverts in daiJoinExitCVL with DaiJoin/not-live. DaiJoin.cage is auth-only (governance), and End.cage (end.sol) does not call it; under End.cage alone redeem survives: redeemAllSurvivesEndCage VERIFIED."
+    },
+    "withdrawMaxSurvivesShutdown": {
+      "reason": "finding",
+      "detail": "Same as redeemAllSurvivesShutdown: CEX (final run): withdraw(maxWithdraw = 0x279d346dea, 0x8200, 0x4300) reverts in daiJoin.exit with DaiJoin/not-live. withdrawMaxSurvivesEndCage VERIFIED."
+    }
+  },
+  "requires_invariants": [
+    "invariants.spec:totalSupplyIsSumOfBalances",
+    "invariants.spec:totalSupplyEqualsVaultPie",
+    "invariants.spec:vaultVatAuthorisationsPersist"
+  ],
+  "final_run": {
+    "parts": [
+      "https://app.certora.com/orgs/certora/jobs/c948bbfb-ccd9-404d-b45b-70e44c34eff7/report",
+      "https://app.certora.com/orgs/certora/jobs/4d2bb362-5f1d-484c-a356-dae32fcc8c93/report"
+    ]
+  }
+}

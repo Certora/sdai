@@ -1,0 +1,8 @@
+job SUCCEEDED
+envfreeFuncsStaticCheck	VERIFIED 9
+nonceChangesOnlyViaPermit	VERIFIED 40
+permitAllowanceUsableByRedeem	VERIFIED 1
+permitAllowanceUsableByTransferFrom	VERIFIED 1
+permitAllowanceUsableByWithdraw	VERIFIED 1
+thirdPartyCannotInvalidatePending1271Permit	VERIFIED 40
+thirdPartyCannotInvalidatePendingEcdsaPermit	VERIFIED 40

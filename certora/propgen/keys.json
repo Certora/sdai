@@ -1,0 +1,22 @@
+{
+ "idempotency_key": "propgen-sdai-64bdcb24009fb4c858e8058c452ffa1bfba57027-SavingsDai",
+ "estimate_quote_id": "7b074d2c-36e4-46a7-a9f9-9fc99056cfa2",
+ "body": {
+  "source": {
+   "repository_url": "https://github.com/Certora/sdai",
+   "commit_sha": "64bdcb24009fb4c858e8058c452ffa1bfba57027",
+   "authentication": {
+    "type": "public"
+   }
+  },
+  "contract": {
+   "path": "src/SavingsDai.sol",
+   "name": "SavingsDai"
+  },
+  "run_mode": "property_generation",
+  "client_reference": "propgen-sdai-64bdcb24009fb4c858e8058c452ffa1bfba57027-SavingsDai",
+  "documents": {
+   "design": "docs/savings-dai-design.md"
+  }
+ }
+}

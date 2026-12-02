@@ -1,0 +1,21 @@
+job SUCCEEDED
+convertToAssetsNonDecreasingOverTime	VERIFIED 1
+convertToSharesNonIncreasingOverTime	VERIFIED 1
+depositMintsNoMoreLater	VERIFIED 1
+effectiveChiAtLeastPotChi	VERIFIED 1
+entryRevertIndependentOfValidReceiver	VERIFIED 1
+entryToValidReceiverSucceedsWithoutVaultRestriction	VERIFIED 1
+envfreeFuncsStaticCheck	VERIFIED 3
+everyExitRevertsWhileDaiJoinCaged	VERIFIED 1
+mintChargesNoLessLater	VERIFIED 1
+noOperationDecreasesShareValueOverTime	VERIFIED 40
+noOperationDecreasesShareValueSameBlock	VERIFIED 40
+previewWithdrawAboveMaxWithdrawExceedsBalance	VERIFIED 1
+previewWithdrawOfMaxWithdrawWithinBalance	VERIFIED 1
+redeemAboveMaxRedeemReverts	VERIFIED 1
+redeemOfMaxRedeemSucceeds	VERIFIED 1
+sumOfMaxWithdrawAtMostTotalAssets	VERIFIED 1
+totalAssetsDefinition	VERIFIED 1
+viewsDoNotModifyState	VERIFIED 27
+withdrawAboveMaxWithdrawReverts	VERIFIED 1
+withdrawOfMaxWithdrawSucceeds	VERIFIED 1

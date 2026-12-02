@@ -1,0 +1,9 @@
+job SUCCEEDED
+balanceAtMostTotalSupply	VERIFIED 1
+noSharesAtZeroOrVault	VERIFIED 14
+totalSupplyEqualsVaultPie	VERIFIED 14
+totalSupplyIsSumOfBalances	VERIFIED 14
+transferFromZeroOrVaultReverts	VERIFIED 1
+vaultDaiAllowanceToDaiJoinIsMax	VERIFIED 14
+vaultVatAuthorisationsNeverRevoked	VERIFIED 40
+vaultVatAuthorisationsPersist	VERIFIED 14

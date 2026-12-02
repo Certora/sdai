@@ -1,0 +1,134 @@
+{
+ "component": {
+  "name": "EIP-2612 permit with EIP-1271",
+  "description": "Gasless approval of share allowances by EIP-712 signatures, verified by ECDSA or EIP-1271, with per-owner nonces and a chain-aware domain separator."
+ },
+ "properties": [
+  {
+   "id": "outstanding_permit_cannot_resurrect_revoked_allowance",
+   "sort": "attack_vector",
+   "description": "Suppose an owner has signed a permit (nonce == nonces[owner], deadline in the future) and later revokes with approve(spender, 0) or decreaseAllowance. Neither call advances nonces[owner], and no nonce-invalidation function exists, so anyone can still submit the old permit, restore allowance = value, and then withdraw or redeem the owner's shares to an arbitrary receiver. Property: after revocation, either no previously signed, unsubmitted permit can raise the allowance again, or the owner has an on-chain path before the deadline to invalidate it. At minimum, the owner can submit that permit themselves, consuming the nonce, so that a subsequent approve(spender, 0) is final. (Involves: EIP-2612 permit with EIP-1271, ERC-20 share token, ERC-4626 withdraw and redeem.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_frontrun_grief_bounded",
+   "sort": "attack_vector",
+   "description": "A third party may submit an observed permit before the victim's bundled call, which then reverts. After the front-run, allowance[owner][spender] equals exactly the signed value and nonces[owner] has advanced by exactly one. The front-runner gains nothing and cannot alter the spender or the value. (Involves: EIP-2612 permit with EIP-1271, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_1271_observes_consistent_nonce",
+   "sort": "attack_vector",
+   "description": "permit increments nonces[owner] before the isValidSignature staticcall. During that call, nonces(owner) returns n+1 while the digest is over n. Property: during the EIP-1271 call, the nonce and allowance views a wallet can read must be consistent with the digest being validated. Otherwise, a wallet that recomputes the digest from nonces(owner) would reject every legitimate permit or accept signatures for n+1 against an n-digest. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_nonce_bound_no_replay",
+   "sort": "safety_property",
+   "description": "An ECDSA-signed permit over nonce n succeeds only when nonces[owner] == n at execution. Future-nonce signatures cannot be used early, and stale ones never succeed. After a success, the identical call fails while the nonce has not wrapped. This includes a malleated signature (r, n-s, v'), which recovers the same owner. For EIP-1271 owners, the contract never reuses the old nonce in the digest. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "third_party_cannot_invalidate_pending_permit",
+   "sort": "safety_property",
+   "description": "Take an unused, unexpired permit signature for owner over nonce n == nonces[owner]. No operation by any address can make it fail, except its own execution or another owner-authorised permit for nonce n. This covers vault operations, ledger operations, permits for other owners, and failed permit attempts. (Involves: EIP-2612 permit with EIP-1271, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "owner_can_cancel_outstanding_permit",
+   "sort": "safety_property",
+   "description": "An owner can always invalidate an unexecuted permit signed for nonce n by submitting another valid permit for nonce n, which advances the nonce to n+1. After that, the original ECDSA signature fails. No state of balances, allowances or other users can block this cancellation. (Involves: EIP-2612 permit with EIP-1271, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_1271_strict_magic_value",
+   "sort": "safety_property",
+   "description": "The EIP-1271 path accepts only when the staticcall succeeds and returns exactly 32 bytes encoding 0x1626ba7e. A revert, empty data, data of another length or any other value (including the magic value with dirty bytes) makes permit revert with no state change. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_1271_cannot_change_state",
+   "sort": "safety_property",
+   "description": "owner.isValidSignature is invoked via staticcall, so the wallet cannot modify SavingsDai or other state during permit. The only state changes of permit are its own nonce increment and allowance write. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_1271_fallback_for_contract_owners",
+   "sort": "safety_property",
+   "description": "For a contract owner, a 65-byte signature that does not ECDSA-recover to owner, or any signature not 65 bytes long, is validated via owner.isValidSignature with the same digest and the full signature bytes. If the wallet returns the magic value, the permit succeeds. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_zero_owner_and_zero_recovery_never_authorise",
+   "sort": "safety_property",
+   "description": "permit with owner == address(0) always reverts for any signature, leaving nonces[0] and allowance[0][*] unchanged. An ECDSA recovery result of address(0) (malformed v, out-of-range r or s) never authorises any permit. Such a signature can succeed only through a successful EIP-1271 call to a contract owner.",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_digest_binds_all_fields",
+   "sort": "safety_property",
+   "description": "For an ECDSA owner, a signature authorising permit(owner, spender, value, deadline) at the current nonce does not authorise any permit that differs in owner, spender, value, deadline, nonce, chainid or verifying contract. The digest is an injective function of these fields, so a submitter cannot alter spender or value.",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_codeless_owner_requires_ecdsa",
+   "sort": "safety_property",
+   "description": "If owner has no code, permit succeeds only if the signature is 65 bytes and ecrecover(digest, v, r, s) == owner. When the EIP-1271 fallback staticcall to an EOA succeeds with empty return data, that result is treated as rejection. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "domain_separator_chain_dependent",
+   "sort": "safety_property",
+   "description": "When block.chainid != deploymentChainId, DOMAIN_SEPARATOR() and the permit digest use a separator computed with the current chainid, which differs from the cached one. An ECDSA signature valid on one chain's domain therefore fails on the other. (Involves: EIP-2612 permit with EIP-1271, Construction and immutable dependencies.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "nonce_changes_only_via_successful_permit",
+   "sort": "invariant",
+   "description": "nonces[a] changes only through a successful permit with owner == a, and then by exactly +1. No other entry point alters any nonce. Whenever the starting nonce is below type(uint256).max, the nonce strictly increases on success. No path can set a nonce arbitrarily, so the unchecked wrap is unreachable in practice.",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_failure_atomic",
+   "sort": "safety_property",
+   "description": "If permit reverts for any reason, nonces[owner], allowance[owner][spender] and all other storage remain exactly as before. The reasons include: expiry, zero owner, an invalid ECDSA signature, an EIP-1271 response that rejects, reverts or is non-magic, and a signature over the wrong fields. The optimistic nonce increment does not persist. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_vrs_overload_equivalence",
+   "sort": "safety_property",
+   "description": "From the same starting state, permit(owner, spender, value, deadline, v, r, s) produces exactly the same success or revert outcome and final state as permit(owner, spender, value, deadline, abi.encodePacked(r, s, v)).",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_caller_independent",
+   "sort": "safety_property",
+   "description": "The outcome of permit does not depend on msg.sender: success or revert, the resulting nonce and the resulting allowance are the same for any caller. Any relayer can submit it. The allowance is always granted from owner to spender, and msg.sender's own allowances and nonce are untouched unless msg.sender == owner. (Involves: EIP-2612 permit with EIP-1271, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_valid_ecdsa_always_succeeds",
+   "sort": "safety_property",
+   "description": "Suppose block.timestamp <= deadline, owner != 0, and a 65-byte signature recovers to owner over the correct digest (current nonce, current-chain separator, address(this)). Then both permit overloads succeed for every spender, every value, every msg.sender, and whether or not owner has code. In this case the EIP-1271 fallback is not consulted. (Involves: EIP-2612 permit with EIP-1271, Users and approved spenders.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_deadline_inclusive_boundary",
+   "sort": "safety_property",
+   "description": "Both permit overloads revert with no state change when block.timestamp > deadline. When block.timestamp == deadline and everything else is valid, permit is not rejected for expiry.",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_owner_self_contract_rejected",
+   "sort": "safety_property",
+   "description": "permit with owner == address(SavingsDai) always reverts. Therefore allowance[SavingsDai][*] and nonces[SavingsDai] can never be changed via permit. (Involves: EIP-2612 permit with EIP-1271, EIP-1271 contract wallet.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_allowance_equivalent_to_approve_and_usable",
+   "sort": "safety_property",
+   "description": "A successful permit(owner, spender, value, ...) leaves allowance[owner][spender] exactly as owner's approve(spender, value) would: it overwrites the old value. It touches no other allowance, balance or totalSupply, and its only extra effect is nonces[owner] += 1. Afterwards spender can use the allowance via transferFrom, withdraw or redeem for up to value shares, subject to balance. Each use consumes exactly the shares used, unless value == type(uint256).max, in which case the allowance is not decreased. (Involves: EIP-2612 permit with EIP-1271, ERC-20 share token, ERC-4626 withdraw and redeem, Users and approved spenders.)",
+   "source": "property_generator"
+  }
+ ]
+}

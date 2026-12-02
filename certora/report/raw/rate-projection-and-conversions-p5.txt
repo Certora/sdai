@@ -1,0 +1,19 @@
+job SUCCEEDED
+depositRaisesTotalAssetsByAtMostPulled	VERIFIED 1
+depositReturnsPreviewDeposit	VERIFIED 1
+entriesMonotoneInInput	VERIFIED 1
+envfreeFuncsStaticCheck	VERIFIED 3
+exitsMonotoneInInput	VERIFIED 1
+mintPullsPreviewMint	VERIFIED 1
+mintRaisesTotalAssetsByAtMostPulled	VERIFIED 1
+pathsPreviewDepositOfPreviewMint	VERIFIED 1
+pathsPreviewMintOfPreviewDeposit	VERIFIED 1
+pathsPreviewRedeemOfPreviewWithdraw	VERIFIED 1
+pathsRedeemThenWithdrawSameAmount	VERIFIED 1
+redeemLowersTotalAssetsByAtLeastSent	VERIFIED 1
+redeemReturnsPreviewRedeem	VERIFIED 1
+viewsMonotoneInInput	VERIFIED 1
+withdrawBurnsPreviewWithdraw	VERIFIED 1
+withdrawLowersTotalAssetsByAtLeastSent	VERIFIED 1
+zeroInputGivesZeroInOperations	VERIFIED 1
+zeroInputGivesZeroInViews	VERIFIED 1

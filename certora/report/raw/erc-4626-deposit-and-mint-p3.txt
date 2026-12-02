@@ -1,0 +1,9 @@
+job SUCCEEDED
+depositRoundingBounded	VERIFIED 1
+entryRateIsPotChiAtJoin	VERIFIED 1
+exitRateIsPotChiAtExit	VERIFIED 1
+mintRoundingBounded	VERIFIED 1
+redeemRoundingBounded	VERIFIED 1
+withdrawRoundingBounded	VERIFIED 1
+zeroShareDepositCanSucceed	VERIFIED 1
+zeroShareDepositKeepsAccounting	VERIFIED 1

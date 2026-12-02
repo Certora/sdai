@@ -1,0 +1,107 @@
+{
+  "property_rules": {
+    "mismatched_pot_or_zero_dependency_deployment": [
+      "deployedPotIsNonZero",
+      "deployedDaiJoinIsNonZero",
+      "deployedPotUsesVaultVat",
+      "vaultNeverAuthorisesZeroAddress"
+    ],
+    "fresh_deployment_full_lifecycle_reachable": [
+      "freshDeploymentDepositSucceeds",
+      "freshDeploymentDepositLeavesRedeemReadyState",
+      "freshDeploymentRedeemSucceedsAfterDeposit",
+      "daiJoinApprovalStaysMax",
+      "initialStateIsEmpty",
+      "constructorHopesDaiJoinAndPot"
+    ],
+    "vault_never_grants_dai_or_vat_authority_to_others": [
+      "onlyDaiJoinAndPotAreVatAuthorised",
+      "onlyDaiJoinIsApprovedForVaultDai",
+      "daiJoinApprovalStaysMax",
+      "externalCallsOnlyToImmutableDependencies"
+    ],
+    "external_calls_only_to_immutable_dependencies": [
+      "externalCallsOnlyToImmutableDependencies",
+      "permitStaticcallOnlyToOwner",
+      "permitVrsStaticcallOnlyToOwner"
+    ],
+    "entry_pulls_exact_caller_dai_and_strands_none": [
+      "depositPullsExactCallerDai",
+      "mintPullsExactCallerDai",
+      "vaultDaiBalanceNeverDecreases"
+    ],
+    "pie_supply_and_maker_state_change_only_via_vault_operations": [
+      "supplyAndPieChangeOnlyViaVaultOperations",
+      "sharesMintedOnlyWithMatchingPotJoin"
+    ],
+    "constructor_derives_vat_and_dai_and_asset_from_daijoin": [
+      "constructorDerivesVatAndDaiFromDaiJoin",
+      "assetIsDaiDerivedFromDaiJoin",
+      "externalCallsOnlyToImmutableDependencies"
+    ],
+    "constructor_hopes_daijoin_and_pot": [
+      "constructorHopesDaiJoinAndPot"
+    ],
+    "vat_dust_exact_and_never_decreases": [
+      "vatDustExactAndNeverDecreases"
+    ],
+    "immutable_dependencies_never_change": [
+      "immutableDependenciesNeverChange"
+    ],
+    "no_privileged_role_exists": [
+      "noPrivilegedCaller",
+      "viewsDoNotDependOnCaller",
+      "immutableDependenciesNeverChange",
+      "sharesMintedOnlyWithMatchingPotJoin",
+      "sharesLeaveOnlyWithOwnerConsent"
+    ],
+    "cached_domain_separator_matches_recomputation_on_deployment_chain": [
+      "deploymentChainIdIsConstructionChainId",
+      "cachedDomainSeparatorIsDomainHash",
+      "domainSeparatorOnDeploymentChainIsDomainHash"
+    ],
+    "permit_digest_uses_domain_separator_view": [
+      "permitDigestUsesDomainSeparatorView"
+    ],
+    "initial_state_is_empty": [
+      "initialStateIsEmpty"
+    ],
+    "token_metadata_constant_and_matches_domain": [
+      "tokenMetadataValues",
+      "tokenMetadataNeverChanges",
+      "cachedDomainSeparatorIsDomainHash",
+      "domainSeparatorOnDeploymentChainIsDomainHash"
+    ]
+  },
+  "skipped": {},
+  "narrower": {
+    "constructor_derives_vat_and_dai_and_asset_from_daijoin": "The equalities daiJoin() == _daiJoin and pot() == _pot with the constructor ARGUMENTS are not expressible: CVL gives no access to constructor arguments (a `preserved constructor()` block does not capture them). Proven instead: the stored daiJoin() is the address the constructor queried for vat() and dai() (constructorDerivesVatAndDaiFromDaiJoin), and the stored pot() is the address the constructor's hope was granted to (constructorHopesDaiJoinAndPot).",
+    "mismatched_pot_or_zero_dependency_deployment": "The consequence 'deposits that later become unredeemable' under a Pot on another Vat is not modelled: the Maker model has a single Vat (one vatDai ledger shared by Pot and DaiJoin). The property's root cause (the constructor accepts _pot == 0 and a Pot whose vat differs from daiJoin.vat(), and hopes whatever _pot is) is shown by the violated invariants."
+  },
+  "expected_to_fail": {
+    "deployedPotIsNonZero": {
+      "reason": "finding",
+      "detail": "Base case: the constructor succeeds with _pot == address(0) (no check); pot() == 0 afterwards and vat.hope(address(0)) is granted."
+    },
+    "deployedPotUsesVaultVat": {
+      "reason": "finding",
+      "detail": "Base case: the constructor never queries pot.vat() (the only vat() query goes to daiJoin), so vatOfG[pot] (the Vat a nonzero, codeful Pot reports) is unconstrained and a Pot bound to a different Vat than daiJoin.vat() is accepted. A constructor that checked PotLike(_pot).vat() == vat would force vatOfG[pot] == vat() through the STATICCALL hook."
+    },
+    "vaultNeverAuthorisesZeroAddress": {
+      "reason": "finding",
+      "detail": "Base case: with _pot == address(0) the constructor calls vat.hope(address(0)), so vat.can(SavingsDai, 0) is set."
+    }
+  },
+  "requires_invariants": [
+    "invariants.spec:totalSupplyIsSumOfBalances",
+    "invariants.spec:totalSupplyEqualsVaultPie"
+  ],
+  "final_run": {
+    "parts": [
+      "https://app.certora.com/orgs/certora/jobs/bfaa1b7e-adab-4ccc-bfa1-c53197bc0aae/report",
+      "https://app.certora.com/orgs/certora/jobs/1d6f5514-6f78-4e20-974d-b0a2d087da64/report",
+      "https://app.certora.com/orgs/certora/jobs/7b58db47-b88a-46e8-96f5-749f4ec81353/report",
+      "https://app.certora.com/orgs/certora/jobs/413d17bf-2c24-45b1-9038-4c9c5dac4755/report"
+    ]
+  }
+}
