@@ -1,3 +1,7 @@
 cache/
 out/
 broadcast/
+
+# Certora directories
+**/.certora_internal
+**/.CertoraProverLiteReports

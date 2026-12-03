@@ -1,0 +1,171 @@
+{
+ "component": {
+  "name": "ERC-4626 vault",
+  "description": "Converts between USDS assets and shares at the current accumulator, both in previews (which compute chi as of now from storage without writing it) and in deposit, mint, withdraw and redeem (which drip first), moving USDS between users and the vault."
+ },
+ "properties": [
+  {
+   "id": "zero_yield_exit_not_blocked_by_vat_auth",
+   "sort": "safety_property",
+   "description": "When drip would mint diff == 0 (ssr == RAY, or before the init spell relies the vault on the Vat), withdraw and redeem in a block after rho succeed for a holder exiting its full balance. They must succeed even if the vault is not a Vat ward. In particular, a zero-amount vat.suck call must not make exits revert. (Involves: ERC-4626 Vault Logic, Savings Rate Accumulator (drip), Vat, UsdsJoin, SUsds Init (governance spell library).)",
+   "source": "property_generator"
+  },
+  {
+   "id": "initial_exchange_rate_one_to_one",
+   "sort": "safety_property",
+   "description": "While chi == RAY, the following hold:\n- deposit(a,r) mints exactly a shares;\n- convertToShares(a) == a;\n- convertToAssets(s) == s.\nWith totalSupply == 0, no first-depositor inflation or rounding gain is possible. (Involves: ERC-4626 Vault Logic, Initialization & UUPS Upgradeability.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "donation_does_not_move_price",
+   "sort": "attack_vector",
+   "description": "A direct USDS transfer to the vault does not change convertToShares, convertToAssets, totalAssets, previews or the shares any later depositor receives. It does not make any entry point revert or change branch. (Involves: ERC-4626 Vault Logic, USDS Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "exits_not_blocked_by_vat_failure",
+   "sort": "attack_vector",
+   "description": "Suppose the vault's USDS balance covers convertToAssets(balanceOf[owner]) at the stored chi. Then the owner's withdraw and redeem must not be blocked by a revert in vat.suck or usdsJoin.exit, for example from a caged Vat, a removed Vat ward or a removed hope. (Involves: ERC-4626 Vault Logic, Savings Rate Accumulator (drip), Vat, UsdsJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "allowance_budget_bounded_across_paths",
+   "sort": "safety_property",
+   "description": "A spender's finite allowance, whether set by approve or by permit, is consumed identically by transferFrom, withdraw and redeem, in share units, with the type(uint256).max exemption. Through any mix and number of these calls, a spender removes at most the sum of the allowances successively granted to it by the owner. When an allowance oldValue is overwritten by newValue, the total moved is at most oldValue + newValue, and a consumed allowance is never reusable. (Involves: ERC-20 Share Token, ERC-4626 Vault Logic, Permit (ERC-2612 + ERC-1271).)",
+   "source": "property_generator",
+   "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI. The per-path allowance consumption of the changed exit paths is covered by non_owner_exit_consumes_allowance."
+  },
+  {
+   "id": "all_holders_exit_in_any_order",
+   "sort": "safety_property",
+   "description": "From any reachable state, assuming the Vat and UsdsJoin do not revert, every holder h can call redeem(balanceOf[h],r,h), in any order and at any later timestamps. Every call succeeds, and the end state has totalSupply == 0 with a non-negative USDS remainder. (Involves: ERC-4626 Vault Logic, Savings Rate Accumulator (drip), USDS Token, Vat, UsdsJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "split_operations_no_gain",
+   "sort": "safety_property",
+   "description": "Within one block, splitting never benefits the caller:\n- deposit(a1); deposit(a2) yields no more shares than deposit(a1+a2);\n- two redeems of s1 and s2 yield no more assets than redeem(s1+s2);\n- split mints or withdrawals cost at least as much as a single call.",
+   "source": "property_generator"
+  },
+  {
+   "id": "exit_not_blockable_by_third_party",
+   "sort": "safety_property",
+   "description": "Suppose owner O can successfully call redeem(s,r,O) in state S. It still succeeds after any sequence of untrusted users' actions in the same block: entries or exits of their own shares, transfers, approvals, drip calls, or USDS donations. Only governance actions or a Vat or UsdsJoin failure may block it. (Involves: ERC-4626 Vault Logic, USDS Token, Vat, UsdsJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "cross_path_equivalence",
+   "sort": "safety_property",
+   "description": "In the same block and state:\n- mint(previewDeposit(a)) pulls at most a;\n- deposit(previewMint(s)) mints at least s;\n- redeem(previewWithdraw(a)) sends at least a;\n- withdraw(previewRedeem(s)) burns at most s.\nReaching a position through the share-denominated or the asset-denominated path differs by at most one rounding unit, and never in the caller's favour against the vault.",
+   "source": "property_generator"
+  },
+  {
+   "id": "same_block_entries_commute",
+   "sort": "safety_property",
+   "description": "Within one block, the shares each depositor gets and the USDS each redeemer gets do not depend on the order of the calls or on who called drip first. (Involves: ERC-4626 Vault Logic, Savings Rate Accumulator (drip).)",
+   "source": "property_generator"
+  },
+  {
+   "id": "max_functions_reflect_reverts",
+   "sort": "attack_vector",
+   "description": "Each max* view returns a value whose action would succeed, and 0 whenever the action would revert. This covers two cases:\n- maxDeposit and maxMint must not return type(uint256).max when such amounts overflow;\n- maxDeposit, maxMint, maxWithdraw and maxRedeem must return 0 when drip would revert (Vat caged, vault not a ward). (Involves: ERC-4626 Vault Logic, Vat, UsdsJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "no_reentrancy_inconsistent_state",
+   "sort": "safety_property",
+   "description": "During the USDS transferFrom in an entry and the USDS transfer in an exit, no observable intermediate state lets a callee redeem more than its shares are worth. The solvency invariant holds on the post-operation state. (Involves: ERC-4626 Vault Logic, USDS Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "vault_usds_balance_exact_deltas",
+   "sort": "safety_property",
+   "description": "The vault's USDS balance changes only as follows:\n- deposit(a) raises it by exactly a;\n- mint raises it by exactly the returned assets;\n- withdraw(a) lowers it by exactly a, and the receiver gains a when it is not the vault;\n- redeem lowers it by exactly the returned assets;\n- drip raises it by exactly diff.\nAll other entry points leave it unchanged, and the vault never approves USDS to anyone. (Involves: ERC-4626 Vault Logic, Savings Rate Accumulator (drip), ERC-20 Share Token, Permit (ERC-2612 + ERC-1271), Admin / Wards & Parameter Filing, USDS Token, UsdsJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "supply_changes_only_via_vault_entry_exit",
+   "sort": "safety_property",
+   "description": "totalSupply increases only through deposit or mint (both overloads) and decreases only through withdraw or redeem. drip, file, rely, deny, approve, permit, transfer and transferFrom never change it. (Involves: ERC-4626 Vault Logic, ERC-20 Share Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "non_owner_exit_consumes_allowance",
+   "sort": "safety_property",
+   "description": "For withdraw or redeem with owner != msg.sender:\n- allowance[owner][msg.sender] decreases by exactly the shares burned, unless it is type(uint256).max;\n- the call reverts if the allowance is smaller than the shares burned.\nWhen owner == msg.sender, no allowance changes. (Involves: ERC-4626 Vault Logic, ERC-20 Share Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "exit_burns_only_owner_shares",
+   "sort": "safety_property",
+   "description": "withdraw and redeem change only balanceOf[owner], totalSupply and allowance[owner][msg.sender]. The USDS goes only to receiver. (Involves: ERC-4626 Vault Logic, USDS Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "entry_credits_only_receiver",
+   "sort": "safety_property",
+   "description": "Among share balances, deposit and mint change only balanceOf[receiver] and totalSupply. They pull USDS only from msg.sender and never touch any allowance. (Involves: ERC-4626 Vault Logic, USDS Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "entry_exit_rounding_favours_vault",
+   "sort": "safety_property",
+   "description": "With chi taken after the call's drip:\n- deposit(assets,r) pulls exactly assets and mints shares with shares*chi <= assets*RAY.\n- mint(shares,r) mints exactly shares and pulls assets with assets*RAY >= shares*chi, so assets > 0 when shares > 0.\n- withdraw(assets,r,o) sends exactly assets and burns shares with shares*chi >= assets*RAY, so at least 1 share when assets > 0.\n- redeem(shares,r,o) burns exactly shares and sends assets with assets*RAY <= shares*chi.\nRounding never favours the caller over the remaining holders. (Involves: ERC-4626 Vault Logic, USDS Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "zero_and_dust_ops_harmless",
+   "sort": "safety_property",
+   "description": "No operation mints a positive number of shares for 0 assets or sends a positive amount of assets for 0 shares burned. mint(0), withdraw(0) and redeem(0) move no value and change no other user's balance. deposit(a) with a*RAY < chi mints 0 shares, and only the caller loses.",
+   "source": "property_generator"
+  },
+  {
+   "id": "previews_match_actions",
+   "sort": "safety_property",
+   "description": "In the same block and state, whether or not drip already ran:\n- previewDeposit(a) equals the shares deposit(a,r) mints;\n- previewMint(s) equals the assets mint(s,r) pulls;\n- previewWithdraw(a) equals the shares withdraw(a,r,o) burns;\n- previewRedeem(s) equals the assets redeem(s,r,o) sends.\nconvertToShares equals previewDeposit and convertToAssets equals previewRedeem.",
+   "source": "property_generator"
+  },
+  {
+   "id": "max_withdraw_redeem_achievable",
+   "sort": "safety_property",
+   "description": "While the Vat and UsdsJoin do not revert, the owner can successfully call withdraw(maxWithdraw(owner),r,owner) and redeem(maxRedeem(owner),r,owner) with a valid receiver. withdraw(maxWithdraw(owner)) never burns more than balanceOf[owner]. (Involves: ERC-4626 Vault Logic, USDS Token, Vat, UsdsJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "return_values_equal_effects",
+   "sort": "safety_property",
+   "description": "For both overloads where they exist, each function's return value equals its actual effect:\n- deposit returns the increase of balanceOf[receiver] and of totalSupply;\n- mint returns the USDS moved from msg.sender to the vault;\n- withdraw returns the decrease of balanceOf[owner];\n- redeem returns the receiver's USDS gain (when the receiver is not the vault). (Involves: ERC-4626 Vault Logic, USDS Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "pricing_monotonic_in_amount",
+   "sort": "safety_property",
+   "description": "At the same chi, for both the preview and the action:\n- a larger redeem never yields fewer assets;\n- a larger deposit never yields fewer shares;\n- minting more shares never costs fewer assets;\n- withdrawing more assets never burns fewer shares.",
+   "source": "property_generator"
+  },
+  {
+   "id": "share_recipient_validation_consistent",
+   "sort": "safety_property",
+   "description": "Every share-crediting entry point reverts when the credited address is address(0) or the proxy address: transfer, transferFrom, deposit and mint (both overloads). For any other address, none of them reverts for recipient reasons. balanceOf[address(0)] and balanceOf[proxy] stay 0 forever. (Involves: ERC-20 Share Token, ERC-4626 Vault Logic, Delegating Proxy.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "referral_overloads_equivalent",
+   "sort": "safety_property",
+   "description": "deposit(a,r,ref) and mint(s,r,ref) produce the same state changes and return values as deposit(a,r) and mint(s,r). Their only extra effect is emitting Referral(ref, r, assets, shares).",
+   "source": "property_generator"
+  },
+  {
+   "id": "exit_to_vault_receiver_safe",
+   "sort": "safety_property",
+   "description": "withdraw or redeem with receiver == proxy burns the owner's shares and leaves the USDS in the vault. Solvency holds and no account is credited with shares. (Involves: ERC-4626 Vault Logic, USDS Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "total_assets_definition",
+   "sort": "safety_property",
+   "description": "totalAssets() equals convertToAssets(totalSupply) at the current simulated chi. After drip() in the same block, it is <= usds.balanceOf(proxy). (Involves: ERC-4626 Vault Logic, USDS Token.)",
+   "source": "property_generator"
+  }
+ ]
+}

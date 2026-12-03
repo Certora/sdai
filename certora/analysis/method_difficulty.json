@@ -1,0 +1,456 @@
+{
+ "note": "No method is hard by time (every sanity instance <= 5 s). The _rpow summary was added for COVERAGE, not speed: under loop_iter = 3 the real _rpow loop is only explored for elapsed times below 16 seconds, which would silently restrict every rule that calls drip or a conversion. Selected = methods that reach _rpow. Deviation from the speed criterion recorded in the report.",
+ "summaries": [
+  {
+   "function": "SUsds._rpow(uint256,uint256)",
+   "summary": "ghost rpowG with axioms (rpow(x,0)=RAY, rpow(RAY,n)=RAY, x>=RAY => rpow>=RAY, rpow(x,1)=x)",
+   "file": "certora/specs/summaries/SUsds_difficulty_summaries.spec",
+   "soundness_spec": "certora/specs/summary-soundness.spec",
+   "soundness_first_run": "https://app.certora.com/orgs/certora/jobs/c6e49f71-05b9-41e5-81d7-ba5ae02b153a/report (all 4 VERIFIED at loop_iter 3)",
+   "sanity_with_summary": "https://app.certora.com/orgs/certora/jobs/248cfdd4-69aa-43ee-a0e1-34dc8a28b3eb/report (49/49)"
+  }
+ ],
+ "methods": [
+  {
+   "method": "withdraw(uint256,address,address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 5,
+   "sanity_seconds_with_summary": 5,
+   "properties_involving": 25,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "redeem(uint256,address,address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 5,
+   "sanity_seconds_with_summary": 4,
+   "properties_involving": 29,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "deposit(uint256,address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 5,
+   "sanity_seconds_with_summary": 2,
+   "properties_involving": 23,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "mint(uint256,address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 5,
+   "sanity_seconds_with_summary": 2,
+   "properties_involving": 29,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "permit(address,address,uint256,uint256,bytes)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 4,
+   "sanity_seconds_with_summary": 3,
+   "properties_involving": 18,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "mint(uint256,address,uint16)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 4,
+   "sanity_seconds_with_summary": 4,
+   "properties_involving": 29,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "deposit(uint256,address,uint16)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 4,
+   "sanity_seconds_with_summary": 4,
+   "properties_involving": 23,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 3,
+   "sanity_seconds_with_summary": 3,
+   "properties_involving": 18,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "transfer(address,uint256)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 3,
+   "sanity_seconds_with_summary": 3,
+   "properties_involving": 10,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "allowance(address,address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 3,
+   "sanity_seconds_with_summary": 3,
+   "properties_involving": 20,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "totalAssets()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 3,
+   "sanity_seconds_with_summary": 3,
+   "properties_involving": 4,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "chi()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 3,
+   "sanity_seconds_with_summary": 2,
+   "properties_involving": 45,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "drip()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 3,
+   "sanity_seconds_with_summary": 3,
+   "properties_involving": 44,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "approve(address,uint256)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 2,
+   "sanity_seconds_with_summary": 3,
+   "properties_involving": 6,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "usdsJoin()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 2,
+   "sanity_seconds_with_summary": 3,
+   "properties_involving": 7,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "UPGRADE_INTERFACE_VERSION()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 2,
+   "sanity_seconds_with_summary": 3,
+   "properties_involving": 0,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "getImplementation()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 2,
+   "sanity_seconds_with_summary": 3,
+   "properties_involving": 1,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "symbol()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 2,
+   "sanity_seconds_with_summary": 3,
+   "properties_involving": 0,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "initialize()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 2,
+   "sanity_seconds_with_summary": 2,
+   "properties_involving": 12,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "version()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 2,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 2,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "proxiableUUID()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 2,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 2,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "vat()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 2,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 8,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "DOMAIN_SEPARATOR()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 2,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 1,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "decimals()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 2,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 0,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "previewWithdraw(uint256)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 2,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 3,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "vow()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 1,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "usds()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 13,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "asset()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 12,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "PERMIT_TYPEHASH()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 1,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "rho()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 28,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "totalSupply()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 25,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "name()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 1,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "ssr()",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 28,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "convertToAssets(uint256)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 12,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "previewDeposit(uint256)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 2,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "convertToShares(uint256)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 5,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "previewMint(uint256)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 2,
+   "properties_involving": 2,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "previewRedeem(uint256)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 3,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "file(bytes32,uint256)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 16,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "maxDeposit(address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 1,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "maxRedeem(address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 4,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "maxWithdraw(address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 4,
+   "hard": false,
+   "selected": true
+  },
+  {
+   "method": "maxMint(address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 1,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "wards(address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 14,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "deny(address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 9,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "nonces(address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 6,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "balanceOf(address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 19,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "rely(address)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 10,
+   "hard": false,
+   "selected": false
+  },
+  {
+   "method": "transferFrom(address,address,uint256)",
+   "sanity_status": "VERIFIED",
+   "sanity_seconds_before": 1,
+   "sanity_seconds_with_summary": 1,
+   "properties_involving": 6,
+   "hard": false,
+   "selected": false
+  }
+ ]
+}

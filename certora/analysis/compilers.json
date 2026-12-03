@@ -1,0 +1,19 @@
+{
+ "source": "resolved plan (forge compiler resolve; foundry.toml solc = 0.8.21)",
+ "versions": [
+  "0.8.21"
+ ],
+ "closure_versions": [
+  "0.8.21"
+ ],
+ "alias_dir": "/work/certora/solc-bin",
+ "aliases": {
+  "solc8.21": "0.8.21+commit.d9974bed"
+ },
+ "binary_sources": {
+  "solc8.21": {
+   "path": "/home/box/.local/share/svm/0.8.21/solc-0.8.21",
+   "origin": "Foundry svm store (native aarch64 build); the solc-select binary is x86-64 and does not run on this aarch64 host"
+  }
+ }
+}

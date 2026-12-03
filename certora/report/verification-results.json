@@ -1,0 +1,3857 @@
+{
+ "schema": "certora-autoprover-results/1",
+ "run": {
+  "source": {
+   "repository": "https://github.com/sky-ecosystem/sdai",
+   "commit": "dfc7f41cb7599afcb0f0eb1ddaadbf9dd4015dce"
+  },
+  "main_contract": "src/SUsds.sol:SUsds",
+  "property_suite": "certora/properties/full.property-suite.json",
+  "skill_version": "0.10.0",
+  "generated_at": "2026-12-03T19:37:02Z",
+  "property_generator_run_id": "b4fe8ccd-ceb0-45cd-aec2-5ab94808ff3b"
+ },
+ "findings": [
+  {
+   "id": "F01",
+   "title": "maxDeposit and maxMint return type(uint256).max, but deposit and mint of that amount always revert",
+   "severity": "low",
+   "trust_class": "unprivileged",
+   "description": "maxDeposit (src/SUsds.sol:344) and maxMint (src/SUsds.sol:362) return type(uint256).max. deposit computes assets * RAY (src/SUsds.sol:353) and mint computes shares * chi (src/SUsds.sol:372) with checked arithmetic, so a call with the advertised maximum always overflows and reverts. ERC-4626 requires these functions not to return more than would be accepted. This behaviour is inherited unchanged from SavingsDai.",
+   "impact": "An integrator that deposits or mints the advertised maximum gets a revert. No funds are at risk.",
+   "justification": {
+    "pre_state": "Any state: the counterexample needs no particular storage values.",
+    "steps": [
+     "Anyone calls maxDeposit(receiver) and gets type(uint256).max.",
+     "The same caller calls deposit(type(uint256).max, receiver); assets * RAY overflows and the call reverts. The same happens for maxMint/mint with shares * chi."
+    ],
+    "reachability": "Holds in every state, including right after initialize.",
+    "not_a_model_artefact": "The revert is SUsds's own checked multiplication; no external contract is involved before it."
+   },
+   "severity_justification": {
+    "impact": "low",
+    "likelihood": "medium",
+    "reasoning": "Standard non-compliance that can break generic ERC-4626 integrations; it loses no funds."
+   },
+   "evidence": [
+    {
+     "property": "max_functions_reflect_reverts",
+     "how": "Both rules are violated: depositing maxDeposit(receiver) and minting maxMint(receiver) revert.",
+     "rules": [
+      {
+       "rule": "maxDepositIsAchievable",
+       "spec": "certora/specs/erc-4626-vault.spec",
+       "conf": "certora/confs/erc-4626-vault-p3.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+      },
+      {
+       "rule": "maxMintIsAchievable",
+       "spec": "certora/specs/erc-4626-vault.spec",
+       "conf": "certora/confs/erc-4626-vault-p3.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F02",
+   "title": "A share transfer can raise the two parties' combined convertToAssets by 1 wei",
+   "severity": "informational",
+   "trust_class": "unprivileged",
+   "description": "convertToAssets rounds down per account (src/SUsds.sol:341). Moving shares between two accounts changes how the remainders are rounded, so the sum of the two quotes can rise by 1 wei after transfer or transferFrom. The 1-wei bound stated by the property holds.",
+   "impact": "Only quoted values change: consolidating shares in one account reduces the rounding loss, and no account can redeem more than its shares' exact value. No value is extracted from other holders.",
+   "justification": {
+    "pre_state": "Effective chi of 1.75 * RAY; account A holds 5 shares and account B holds 1 share. Their quotes are 8 + 1 = 9 wei.",
+    "steps": [
+     "A (no role) calls transfer(B, 5).",
+     "B now holds 6 shares and is quoted 10 wei; the combined quote rose from 9 to 10."
+    ],
+    "reachability": "Any holder can do this in any initialized state; no role is needed.",
+    "not_a_model_artefact": "Only SUsds code runs (transfer and convertToAssets); no external contract is called. A separate check confirmed the arithmetic."
+   },
+   "severity_justification": {
+    "impact": "none",
+    "likelihood": "high",
+    "reasoning": "Happens routinely but moves no value beyond the exact share value."
+   },
+   "evidence": [
+    {
+     "property": "transfer_preserves_aggregate_redeemable",
+     "how": "The never-increase clause is violated for both transfer and transferFrom; the 1-wei bound rules are verified.",
+     "rules": [
+      {
+       "rule": "transfer_combined_assets_never_increase",
+       "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+       "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+      },
+      {
+       "rule": "transferFrom_combined_assets_never_increase",
+       "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+       "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F03",
+   "title": "permit with the Vat, UsdsJoin or USDS address as owner static-calls that contract",
+   "severity": "informational",
+   "trust_class": "unprivileged",
+   "description": "When ECDSA recovery fails and the owner has code, _isValidSignature static-calls isValidSignature on the owner (src/SUsds.sol:429-431). If the owner is the Vat, UsdsJoin or USDS address, permit therefore makes a call into a contract the vault depends on.",
+   "impact": "None in practice: those contracts have no isValidSignature, so the call fails and permit reverts. Verified rules show this static call is permit's only contact with them, and that permit never drips or reads chi, rho or ssr.",
+   "justification": {
+    "pre_state": "Any state.",
+    "steps": [
+     "Anyone calls permit(owner = UsdsJoin address, spender, value, deadline, signature) with a signature that does not recover to the owner.",
+     "SUsds static-calls UsdsJoin.isValidSignature."
+    ],
+    "reachability": "Any caller, any state.",
+    "not_a_model_artefact": "The call site is SUsds's own code; the counterexample only shows that the call is made."
+   },
+   "severity_justification": {
+    "impact": "none",
+    "likelihood": "low",
+    "reasoning": "The strict wording of the property (no call to vault dependencies) is not met, but the call has no effect."
+   },
+   "evidence": [
+    {
+     "property": "permit_independent_of_vault_state",
+     "how": "Violated: permit with owner = UsdsJoin performs a static call into UsdsJoin.",
+     "rules": [
+      {
+       "rule": "permit_makes_no_call_to_vault_dependencies",
+       "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+       "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F04",
+   "title": "drip stores rho as uint64(block.timestamp) without a range check",
+   "severity": "informational",
+   "trust_class": "unprivileged",
+   "description": "drip writes rho = uint64(block.timestamp) (src/SUsds.sol:224). For block.timestamp >= 2^64 the cast truncates silently, rho no longer equals the current time, and a second drip in the same block compounds again; the conversion views then disagree with drip.",
+   "impact": "None before roughly the year 584 billion, when timestamps reach 2^64.",
+   "justification": {
+    "pre_state": "Initialized vault: chi = RAY + 1, ssr = RAY, rho = 1, block.timestamp = 2^65.",
+    "steps": [
+     "Any caller calls drip(); it does not revert and stores rho = 0."
+    ],
+    "reachability": "Reachable only at timestamps of 2^64 or more.",
+    "not_a_model_artefact": "The truncation is in SUsds's own cast; external calls run the verification setup's Vat/UsdsJoin code, which matches the real contracts."
+   },
+   "severity_justification": {
+    "impact": "low",
+    "likelihood": "low",
+    "reasoning": "Unreachable on any real timeline."
+   },
+   "evidence": [
+    {
+     "property": "chi_cast_lossless",
+     "how": "Violated: with block.timestamp = 2^65, drip stores rho = 0.",
+     "rules": [
+      {
+       "rule": "drip_stored_rho_equals_timestamp",
+       "spec": "certora/specs/rate-accumulator.spec",
+       "conf": "certora/confs/rate-accumulator-p2.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F05",
+   "title": "Every drip calls vat.suck even when nothing is owed, so deposits, exits and file stop working whenever the vault is not a Vat ward",
+   "severity": "informational",
+   "trust_class": "trusted_party",
+   "description": "When block.timestamp > rho, drip calls vat.suck(vow, address(this), diff * RAY) and usdsJoin.exit(address(this), diff) (src/SUsds.sol:221-222) even when diff == 0. vat.suck is auth in the real Vat. Every deposit, mint, withdraw and redeem calls drip first, so they all revert, and file('ssr') then reverts too because it requires rho == block.timestamp (src/SUsds.sol:206). maxWithdraw and maxRedeem still report positive values in that state.",
+   "impact": "Holders cannot exit, even at ssr == RAY with nothing to mint, and the vault's wards cannot reset ssr until the Vat or USDS authorisation is restored or SUsds is upgraded. Funds stay in the vault. Without trusting Vat governance this would be medium.",
+   "justification": {
+    "pre_state": "Right after initialize: ssr = chi = RAY, totalSupply = 0, rho = 4, block.timestamp = 12, Vat.wards[vault] = 0 (the init spell has not run vat.rely).",
+    "steps": [
+     "Anyone calls drip(), or a holder calls redeem/withdraw; vat.suck(vow, vault, 0) reverts with Vat/not-authorized.",
+     "A ward calls file('ssr', RAY); it reverts with SUsds/chi-not-up-to-date."
+    ],
+    "reachability": "This is the state between deployment (SUsdsDeploy) and the governance init spell, which runs vat.rely(sUsds) before drip and file (deploy/SUsdsInit.sol). It also arises if Vat governance later denies the vault.",
+    "not_a_model_artefact": "VatMock.suck has the same auth check as dss vat.sol suck, which also applies to a zero amount. The administration counterexample runs the real _rpow."
+   },
+   "severity_justification": {
+    "impact": "medium",
+    "likelihood": "low",
+    "reasoning": "Needs Vat governance to remove or not yet grant the vault's ward status; graded informational under that trust."
+   },
+   "trusted_precondition": "Vat governance: the vault must not be a Vat ward (before the init spell runs vat.rely(sUsds), or after governance denies it), or UsdsJoin must lose its USDS ward status.",
+   "recommendation": "Skip the vat.suck and usdsJoin.exit calls in drip when diff == 0, so a zero-yield drip does not depend on the Vat authorisation.",
+   "evidence": [
+    {
+     "property": "zero_yield_exit_not_blocked_by_vat_auth",
+     "how": "Violated: a full exit reverts in vat.suck(\u2026, 0) when the vault is not a Vat ward.",
+     "rules": [
+      {
+       "rule": "zeroYieldRedeemNotBlockedByVatAuth",
+       "spec": "certora/specs/erc-4626-vault.spec",
+       "conf": "certora/confs/erc-4626-vault-p3.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+      },
+      {
+       "rule": "zeroYieldWithdrawNotBlockedByVatAuth",
+       "spec": "certora/specs/erc-4626-vault.spec",
+       "conf": "certora/confs/erc-4626-vault-p3.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+      }
+     ]
+    },
+    {
+     "property": "exits_not_blocked_by_vat_failure",
+     "how": "Violated: an exit reverts whenever vat.suck reverts, because every exit drips first.",
+     "rules": [
+      {
+       "rule": "redeemNotBlockedByVatFailure",
+       "spec": "certora/specs/erc-4626-vault.spec",
+       "conf": "certora/confs/erc-4626-vault-p3.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+      },
+      {
+       "rule": "withdrawNotBlockedByVatFailure",
+       "spec": "certora/specs/erc-4626-vault.spec",
+       "conf": "certora/confs/erc-4626-vault-p3.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+      }
+     ]
+    },
+    {
+     "property": "drip_failure_must_not_lock_rate_changes",
+     "how": "Violated with every arithmetic overflow excluded and the real _rpow: drip reverts in vat.suck, then file('ssr', RAY) reverts.",
+     "rules": [
+      {
+       "rule": "ward_can_always_drip_then_file_without_overflow",
+       "spec": "certora/specs/administration-rpow.spec",
+       "conf": "certora/confs/administration-p5.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/7d70314c-eac5-41ad-8f2a-4e1ea77a9c59/report"
+      }
+     ]
+    },
+    {
+     "property": "max_functions_reflect_reverts",
+     "how": "Violated: maxWithdraw/maxRedeem return a positive value while the exit reverts in vat.suck.",
+     "rules": [
+      {
+       "rule": "maxWithdrawZeroWhenWithdrawReverts",
+       "spec": "certora/specs/erc-4626-vault.spec",
+       "conf": "certora/confs/erc-4626-vault-p3.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+      },
+      {
+       "rule": "maxRedeemZeroWhenRedeemReverts",
+       "spec": "certora/specs/erc-4626-vault.spec",
+       "conf": "certora/confs/erc-4626-vault-p3.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+      }
+     ]
+    }
+   ],
+   "merged_from": [
+    {
+     "unit": "erc-4626-vault",
+     "finding": "zero_yield_exit_not_blocked_by_vat_auth"
+    },
+    {
+     "unit": "erc-4626-vault",
+     "finding": "exits_not_blocked_by_vat_failure"
+    },
+    {
+     "unit": "erc-4626-vault",
+     "finding": "max_withdraw_redeem_zero_when_reverting"
+    },
+    {
+     "unit": "administration",
+     "finding": "drip_depends_on_vat_and_usds_authorisation"
+    }
+   ]
+  },
+  {
+   "id": "F06",
+   "title": "file accepts any ssr >= RAY; a large ssr makes drip overflow and freezes every entry point permanently",
+   "severity": "informational",
+   "trust_class": "trusted_party",
+   "description": "file('ssr', data) only checks data >= RAY (src/SUsds.sol:205). With a large ssr, _rpow overflows within seconds (src/SUsds.sol:160-182); with chi or totalSupply large enough, the checked products _rpow(...) * chi and totalSupply * nChi in drip overflow (src/SUsds.sol:218, 220). Once drip reverts, deposit, mint, withdraw and redeem revert, and file cannot lower ssr because it requires rho == block.timestamp. Only an upgrade recovers.",
+   "impact": "All deposits and exits are frozen until an upgrade. The deployment spell bounds ssr to about 100% APY (deploy/SUsdsInit.sol), but later file calls are not bounded. Without trusting the wards this would be high.",
+   "justification": {
+    "pre_state": "Initialized vault; a ward files ssr = 0xc0\u20260 (reported by the prover as about 2.55e11 * RAY per second). Separately: chi \u2248 1.158e50 with ssr = RAY + 138050 and one second elapsed.",
+    "steps": [
+     "A ward calls file('ssr', 0xc0\u20260) after drip in the same block; it succeeds.",
+     "Six seconds later anyone calls drip(); the real _rpow overflows and drip reverts.",
+     "A ward calls file('ssr', RAY); it reverts with SUsds/chi-not-up-to-date. Every exit reverts in drip as well."
+    ],
+    "reachability": "The ward's file call is the only step needed. The chi \u2248 1.158e50 state needs prior extreme rates (also set by a ward); the totalSupply route needs vault liabilities above about 1.16e32 USDS, which is not reachable economically. Not established by the run: how many seconds of a given rate reach the chi route from deployment.",
+    "not_a_model_artefact": "The ssr counterexample runs the real _rpow. In the chi counterexample the exponentiation value is pinned to the real value by the summary's checked facts (one second elapsed), and the overflow is SUsds's own checked multiplication. A separate check confirmed both."
+   },
+   "severity_justification": {
+    "impact": "high",
+    "likelihood": "low",
+    "reasoning": "Requires a ward to set an extreme rate; graded informational under trust in the wards."
+   },
+   "trusted_precondition": "A ward (governance) must file a very large ssr, or let chi grow to around 1e50 through extreme rates.",
+   "recommendation": "Bound ssr in file (as the init spell does), so an accepted rate always keeps drip computable over the operational horizon.",
+   "evidence": [
+    {
+     "property": "accepted_ssr_keeps_drip_live",
+     "how": "Violated on the real _rpow: an accepted ssr makes drip revert six seconds later.",
+     "rules": [
+      {
+       "rule": "accepted_ssr_keeps_drip_live",
+       "spec": "certora/specs/administration-rpow.spec",
+       "conf": "certora/confs/administration-p5.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/7d70314c-eac5-41ad-8f2a-4e1ea77a9c59/report"
+      }
+     ]
+    },
+    {
+     "property": "drip_failure_must_not_lock_rate_changes",
+     "how": "Violated: after drip overflows, file('ssr', RAY) reverts because rho is stale.",
+     "rules": [
+      {
+       "rule": "ward_can_always_drip_then_file",
+       "spec": "certora/specs/administration.spec",
+       "conf": "certora/confs/administration-p1.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+      }
+     ]
+    },
+    {
+     "property": "max_withdraw_redeem_achievable",
+     "how": "Violated without the arithmetic premise: drip's checked products overflow and the exit reverts.",
+     "rules": [
+      {
+       "rule": "maxWithdrawAchievableStrict",
+       "spec": "certora/specs/erc-4626-vault.spec",
+       "conf": "certora/confs/erc-4626-vault-p2.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+      },
+      {
+       "rule": "maxRedeemAchievableStrict",
+       "spec": "certora/specs/erc-4626-vault.spec",
+       "conf": "certora/confs/erc-4626-vault-p2.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+      }
+     ]
+    },
+    {
+     "property": "all_holders_exit_in_any_order",
+     "how": "Violated without the arithmetic premise; this rule's own start state has chi above what drip can store, so the maxWithdraw/maxRedeem counterexamples are the reachable witnesses.",
+     "rules": [
+      {
+       "rule": "holderFullRedeemSucceedsStrict",
+       "spec": "certora/specs/erc-4626-vault.spec",
+       "conf": "certora/confs/erc-4626-vault-p2.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+      }
+     ]
+    }
+   ],
+   "merged_from": [
+    {
+     "unit": "administration",
+     "finding": "accepted_ssr_keeps_drip_live"
+    },
+    {
+     "unit": "administration",
+     "finding": "drip_failure_must_not_lock_rate_changes"
+    },
+    {
+     "unit": "erc-4626-vault",
+     "finding": "drip_checked_overflow_freezes_exits"
+    }
+   ]
+  },
+  {
+   "id": "F07",
+   "title": "deny can remove the last ward",
+   "severity": "informational",
+   "trust_class": "trusted_party",
+   "description": "deny (src/SUsds.sol:198-201) sets wards[usr] = 0 without checking that another ward remains.",
+   "impact": "rely, file('ssr') and upgrades become impossible forever. Without trusting the wards this would be medium.",
+   "justification": {
+    "pre_state": "Exactly one ward.",
+    "steps": [
+     "The ward calls deny(itself); it succeeds and no ward is left."
+    ],
+    "reachability": "After initialize the deployer is the only ward until it relies the owner and denies itself (SUsdsDeploy switchOwner).",
+    "not_a_model_artefact": "Only SUsds code runs."
+   },
+   "severity_justification": {
+    "impact": "medium",
+    "likelihood": "low",
+    "reasoning": "Standard Maker ward pattern; needs a governance mistake."
+   },
+   "trusted_precondition": "The sole ward (governance) must call deny on itself or on the last remaining ward.",
+   "evidence": [
+    {
+     "property": "deny_cannot_remove_last_ward",
+     "how": "Violated: the only ward denies itself.",
+     "rules": [
+      {
+       "rule": "deny_cannot_remove_last_ward",
+       "spec": "certora/specs/administration.spec",
+       "conf": "certora/confs/administration-p1.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F08",
+   "title": "Upgrades do not require chi to be current",
+   "severity": "informational",
+   "trust_class": "trusted_party",
+   "description": "_authorizeUpgrade (src/SUsds.sol:132) only checks auth. Unlike file('ssr'), it does not require rho == block.timestamp, so an upgrade can run while rho < block.timestamp.",
+   "impact": "If the new implementation changes the accrual formula, the period from rho to the upgrade is priced by the new logic. Whether that harms anyone depends on the new implementation.",
+   "justification": {
+    "pre_state": "Initialized vault with rho < block.timestamp.",
+    "steps": [
+     "A ward calls upgradeToAndCall(newImplementation, '') (or with data); it succeeds without bringing chi up to date."
+    ],
+    "reachability": "Any time drip has not run in the current block.",
+    "not_a_model_artefact": "The success of the call is SUsds/OpenZeppelin code; the new implementation's proxiableUUID is modelled as returning any value, and the rule only needs it to return the ERC-1967 slot, as a real UUPS implementation does."
+   },
+   "severity_justification": {
+    "impact": "low",
+    "likelihood": "low",
+    "reasoning": "Procedural: governance spells can drip first."
+   },
+   "trusted_precondition": "A ward must upgrade without calling drip() in the same transaction, to an implementation that changes how yield accrues.",
+   "recommendation": "Call drip() in _authorizeUpgrade, or make the upgrade spell drip first.",
+   "evidence": [
+    {
+     "property": "upgrade_without_drip_retroactive_accrual",
+     "how": "Violated: a ward's upgrade succeeds while rho < block.timestamp.",
+     "rules": [
+      {
+       "rule": "plain_upgrade_requires_current_accumulator",
+       "spec": "certora/specs/upgradeability.spec",
+       "conf": "certora/confs/upgradeability-p1.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+      },
+      {
+       "rule": "upgrade_with_call_requires_current_accumulator",
+       "spec": "certora/specs/upgradeability.spec",
+       "conf": "certora/confs/upgradeability-p1.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F09",
+   "title": "upgradeToAndCall with call data accepts ETH and lets the delegated code rewrite the implementation slot",
+   "severity": "informational",
+   "trust_class": "trusted_party",
+   "description": "upgradeToAndCall is payable; with non-empty data, OpenZeppelin ERC1967Utils skips the non-payable check, so ETH can reach the proxy. The delegated call runs the new implementation's code on the proxy's storage, so it can change the implementation slot again, and getImplementation() then differs from the newImplementation argument.",
+   "impact": "ETH sent with an upgrade has no use in SUsds; both effects are under ward control. OpenZeppelin behaviour.",
+   "justification": {
+    "pre_state": "Initialized proxy context.",
+    "steps": [
+     "A ward calls upgradeToAndCall(newImplementation, data) with msg.value = 1 wei; it succeeds and the proxy's ETH balance grows.",
+     "With data that delegates into code chaining a second upgrade, getImplementation() afterwards returns the second implementation."
+    ],
+    "reachability": "Ward action only.",
+    "not_a_model_artefact": "The delegated code is unknown, so the prover treats it as arbitrary; that is exactly the behaviour of an arbitrary new implementation."
+   },
+   "severity_justification": {
+    "impact": "none",
+    "likelihood": "low",
+    "reasoning": "Standard OpenZeppelin UUPS behaviour, ward-only."
+   },
+   "trusted_precondition": "A ward must call upgradeToAndCall with non-empty data, sending ETH or targeting code that changes the implementation slot.",
+   "evidence": [
+    {
+     "property": "upgrade_without_call_rejects_eth",
+     "how": "Violated: the ETH balance grows on an upgrade with data.",
+     "rules": [
+      {
+       "rule": "upgrade_with_call_eth_balance_never_grows",
+       "spec": "certora/specs/upgradeability.spec",
+       "conf": "certora/confs/upgradeability-p2.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/341d6cb1-6d9b-400c-a289-726022af4805/report"
+      }
+     ]
+    },
+    {
+     "property": "getImplementation_matches_slot",
+     "how": "Violated: after an upgrade with data, getImplementation() differs from newImplementation.",
+     "rules": [
+      {
+       "rule": "getImplementation_after_upgrade_with_call",
+       "spec": "certora/specs/upgradeability.spec",
+       "conf": "certora/confs/upgradeability-p1.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+      }
+     ]
+    }
+   ],
+   "merged_from": [
+    {
+     "unit": "upgradeability",
+     "finding": "upgrade_with_call_accepts_eth"
+    },
+    {
+     "unit": "upgradeability",
+     "finding": "upgrade_with_call_rewrites_slot"
+    }
+   ]
+  },
+  {
+   "id": "F10",
+   "title": "Splitting one drip into two changes chi by more than a fixed number of wei at extreme rates",
+   "severity": "informational",
+   "trust_class": "trusted_party",
+   "description": "_rpow rounds at every step and drip floors rpow * chi / RAY once per call (src/SUsds.sol:218), so chi after drips at t1 and t2 differs from chi after a single drip at t2. The difference grows with chi and ssr, so no constant number of wei bounds it. The minted USDS follows chi exactly (verified).",
+   "impact": "Relative error around 1e-26 or less; economically negligible.",
+   "justification": {
+    "pre_state": "chi = RAY + 1, ssr = 2^92.",
+    "steps": [
+     "Anyone calls drip at t0 + 1 and again at t0 + 3, versus a single drip at t0 + 3; the two resulting chi values differ by 23 wei."
+    ],
+    "reachability": "Needs a ward to file the extreme ssr; anyone can then call drip.",
+    "not_a_model_artefact": "Checked on the real _rpow (no summary)."
+   },
+   "severity_justification": {
+    "impact": "none",
+    "likelihood": "low",
+    "reasoning": "Negligible relative error at an extreme, governance-set rate."
+   },
+   "trusted_precondition": "A ward must file an extreme ssr (the counterexample uses 2^92, about 4.95 * RAY per second).",
+   "evidence": [
+    {
+     "property": "frequent_drip_compounding_drift_bounded",
+     "how": "Violated with the absolute reading: drift of 23 wei.",
+     "rules": [
+      {
+       "rule": "split_drip_vs_single_drip_drift_bounded",
+       "spec": "certora/specs/rate-accumulator-rpow.spec",
+       "conf": "certora/confs/rate-accumulator-p4.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+      }
+     ]
+    },
+    {
+     "property": "holder_receives_accrued_yield_bounded",
+     "how": "The same drift is the gap between the holder's gain and exact compounding.",
+     "rules": [
+      {
+       "rule": "split_drip_vs_single_drip_drift_bounded",
+       "spec": "certora/specs/rate-accumulator-rpow.spec",
+       "conf": "certora/confs/rate-accumulator-p4.conf",
+       "result": "violated",
+       "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "properties": [
+  {
+   "id": "drip_failure_must_not_lock_rate_changes",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "ward_can_always_drip_then_file_without_overflow",
+     "spec": "certora/specs/administration-rpow.spec",
+     "conf": "certora/confs/administration-p5.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/7d70314c-eac5-41ad-8f2a-4e1ea77a9c59/report"
+    },
+    {
+     "rule": "ward_can_always_drip_then_file",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    }
+   ],
+   "findings": [
+    "F05",
+    "F06"
+   ],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "admin_functions_require_ward",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "non_ward_upgrade_reverts",
+     "spec": "certora/specs/administration-upgrade.spec",
+     "conf": "certora/confs/administration-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/1f87680d-2435-4d9b-aa9a-afbb8802757c/report"
+    },
+    {
+     "rule": "denied_account_locked_out_until_rely",
+     "spec": "certora/specs/administration-upgrade.spec",
+     "conf": "certora/confs/administration-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/1f87680d-2435-4d9b-aa9a-afbb8802757c/report"
+    },
+    {
+     "rule": "initialize_reverts_once_a_ward_exists",
+     "spec": "certora/specs/administration-upgrade.spec",
+     "conf": "certora/confs/administration-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/1f87680d-2435-4d9b-aa9a-afbb8802757c/report"
+    },
+    {
+     "rule": "admin_calls_by_non_ward_revert",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/cf914871-6f82-420a-b2f5-dc6f00b019cb/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "same_block_round_trip_not_profitable",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "same_block_step_never_increases_caller_value",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/8c49d7c9-0144-4e5b-bf24-a4ac38ccd2aa/report"
+    },
+    {
+     "rule": "deposit_drip_file_redeem_same_block",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/8c49d7c9-0144-4e5b-bf24-a4ac38ccd2aa/report"
+    },
+    {
+     "rule": "mint_drip_file_withdraw_same_block",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/8c49d7c9-0144-4e5b-bf24-a4ac38ccd2aa/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "accepted_ssr_keeps_drip_live",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "accepted_ssr_keeps_drip_live",
+     "spec": "certora/specs/administration-rpow.spec",
+     "conf": "certora/confs/administration-p5.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/7d70314c-eac5-41ad-8f2a-4e1ea77a9c59/report"
+    }
+   ],
+   "findings": [
+    "F06"
+   ],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "rate_change_not_retroactive",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "file_does_not_change_current_values",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/8c49d7c9-0144-4e5b-bf24-a4ac38ccd2aa/report"
+    },
+    {
+     "rule": "rate_applies_only_after_change",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/8c49d7c9-0144-4e5b-bf24-a4ac38ccd2aa/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "file_reachable_after_any_dripping_entrypoint",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "dripping_entrypoints_leave_file_reachable",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/cf914871-6f82-420a-b2f5-dc6f00b019cb/report"
+    },
+    {
+     "rule": "chi_update_sets_rho_to_now",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/cf914871-6f82-420a-b2f5-dc6f00b019cb/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "unit_rate_mints_nothing",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "unit_rate_drip_mints_nothing",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    },
+    {
+     "rule": "unit_rate_no_party_creates_sin_or_usds",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/8c49d7c9-0144-4e5b-bf24-a4ac38ccd2aa/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "deploy_leaves_owner_sole_ward",
+   "status": "dropped",
+   "status_note": "About the SUsdsDeploy script library and ScriptTools (deploy/), not about SUsds code; outside the contract under verification.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "init_spell_checks_and_succeeds",
+   "status": "dropped",
+   "status_note": "About the SUsdsInit governance spell library (deploy/), not about SUsds code; outside the contract under verification.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "wards_change_only_via_rely_deny_initialize",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "wards_zero_or_one",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/cf914871-6f82-420a-b2f5-dc6f00b019cb/report"
+    },
+    {
+     "rule": "wards_change_only_via_rely_deny_initialize",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/cf914871-6f82-420a-b2f5-dc6f00b019cb/report"
+    },
+    {
+     "rule": "initialize_succeeds_at_most_once",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "rely_deny_exact_and_local",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "rely_exact_and_local",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    },
+    {
+     "rule": "deny_exact_and_local",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    },
+    {
+     "rule": "rely_deny_repeat_idempotent",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    },
+    {
+     "rule": "rely_deny_later_call_decides",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    },
+    {
+     "rule": "rely_deny_distinct_users_commute",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "admin_cannot_move_user_funds_without_upgrade",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "admin_calls_do_not_move_funds",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/cf914871-6f82-420a-b2f5-dc6f00b019cb/report"
+    },
+    {
+     "rule": "funds_move_only_through_token_and_vault_flows",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/cf914871-6f82-420a-b2f5-dc6f00b019cb/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "file_ssr_requires_fresh_chi",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "file_ssr_reverts_when_chi_stale",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "file_sets_exactly_ssr",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "file_sets_exactly_ssr",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    },
+    {
+     "rule": "file_repeat_idempotent_and_replaces",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "file_succeeds_when_preconditions_hold",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "file_succeeds_when_preconditions_hold",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "rely_deny_always_succeed_for_ward",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "rely_deny_always_succeed_for_ward",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "file_unknown_param_reverts",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "file_unknown_param_reverts",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "admin_events_emitted",
+   "status": "dropped",
+   "status_note": "Event emission is excluded from formal properties (Phase 4 hard rules).",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "deny_cannot_remove_last_ward",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "deny_cannot_remove_last_ward",
+     "spec": "certora/specs/administration.spec",
+     "conf": "certora/confs/administration-p1.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f2986cb6-2f5a-4852-9578-669c45394106/report"
+    }
+   ],
+   "findings": [
+    "F07"
+   ],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "zero_yield_exit_not_blocked_by_vat_auth",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "zeroYieldRedeemNotBlockedByVatAuth",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "zeroYieldWithdrawNotBlockedByVatAuth",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    }
+   ],
+   "findings": [
+    "F05"
+   ],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "initial_exchange_rate_one_to_one",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "initialRateOneToOne",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    },
+    {
+     "rule": "firstDepositorCannotInflate",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "donation_does_not_move_price",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "donationDoesNotChangeViews",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    },
+    {
+     "rule": "donationDoesNotChangeEntryPoints",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    },
+    {
+     "rule": "donationDoesNotUnblockEntryPoints",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "exits_not_blocked_by_vat_failure",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "redeemNotBlockedByVatFailure",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "withdrawNotBlockedByVatFailure",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    }
+   ],
+   "findings": [
+    "F05"
+   ],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "allowance_budget_bounded_across_paths",
+   "status": "dropped",
+   "status_note": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI. The per-path allowance consumption of the changed exit paths is covered by non_owner_exit_consumes_allowance.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "all_holders_exit_in_any_order",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "holderFullRedeemSucceeds",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    },
+    {
+     "rule": "holderFullRedeemSucceedsStrict",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    },
+    {
+     "rule": "twoHoldersExitInAnyOrder",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    }
+   ],
+   "findings": [
+    "F06"
+   ],
+   "faithfulness": "partial",
+   "status_note": "Proven when drip's arithmetic fits in 256 bits (totalSupply * chi, _rpow and its intermediates); beyond that range exits revert (finding)."
+  },
+  {
+   "id": "split_operations_no_gain",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "splitDepositNoGain",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    },
+    {
+     "rule": "splitRedeemNoGain",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    },
+    {
+     "rule": "splitMintNoCheaper",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    },
+    {
+     "rule": "splitWithdrawNoCheaper",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "exit_not_blockable_by_third_party",
+   "status": "partial",
+   "rules": [
+    {
+     "rule": "exitNotBlockableByThirdParty",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    },
+    {
+     "rule": "exitNotBlockableByThirdPartyWithdraw",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c262bc10-c1b2-45fb-ae16-93fc90e0bff8/report"
+    },
+    {
+     "rule": "exitNotBlockableByThirdPartyRedeem",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c262bc10-c1b2-45fb-ae16-93fc90e0bff8/report"
+    },
+    {
+     "rule": "exitNotBlockableByThirdPartyWithdrawBounded",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-bounded.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/33fc939e-b72a-4462-b529-c90e57bb0438/report"
+    },
+    {
+     "rule": "exitNotBlockableByThirdPartyRedeemBounded",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-bounded.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/33fc939e-b72a-4462-b529-c90e57bb0438/report"
+    },
+    {
+     "rule": "exitNotBlockableByDonation",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "partial",
+   "status_note": "Proven for every untrusted action except another holder's redeem or withdraw, which is proven only while drip's arithmetic fits in 256 bits; the unrestricted check of those two cases timed out."
+  },
+  {
+   "id": "cross_path_equivalence",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "mintOfPreviewDepositPullsAtMostAssets",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    },
+    {
+     "rule": "depositOfPreviewMintMintsAtLeastShares",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    },
+    {
+     "rule": "redeemOfPreviewWithdrawSendsAtLeastAssets",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    },
+    {
+     "rule": "withdrawOfPreviewRedeemBurnsAtMostShares",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "same_block_entries_commute",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "depositsCommute",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "redeemsCommute",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "depositAndRedeemCommute",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "dripFirstDoesNotChangeDeposit",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "dripFirstDoesNotChangeRedeem",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "max_functions_reflect_reverts",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "maxDepositIsAchievable",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "maxMintIsAchievable",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "maxWithdrawZeroWhenWithdrawReverts",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "maxRedeemZeroWhenRedeemReverts",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    }
+   ],
+   "findings": [
+    "F01",
+    "F05"
+   ],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "no_reentrancy_inconsistent_state",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "noCallbackIntoVault",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    },
+    {
+     "rule": "vaultStateConsistentAtUsdsCall",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "solvencyAfterEntryExit",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "vault_usds_balance_exact_deltas",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "vaultUsdsDeltaOnEntry",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "vaultUsdsDeltaOnExit",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "vaultUsdsDeltaOnDrip",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "vaultUsdsUnchangedByOtherEntryPoints",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    },
+    {
+     "rule": "vaultNeverApprovesUsds",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "supply_changes_only_via_vault_entry_exit",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "totalSupplyChangesOnlyViaEntryExit",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "non_owner_exit_consumes_allowance",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "withdrawConsumesAllowance",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "redeemConsumesAllowance",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "exit_burns_only_owner_shares",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "exitChangesOnlyOwnerState",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "entry_credits_only_receiver",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "entryCreditsOnlyReceiver",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "entry_exit_rounding_favours_vault",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "depositRoundingFavoursVault",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "mintRoundingFavoursVault",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "withdrawRoundingFavoursVault",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "redeemRoundingFavoursVault",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "zero_and_dust_ops_harmless",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "noSharesForZeroAssets",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "noAssetsForZeroShares",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "zeroOpsMoveNoValue",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "dustDepositOnlyCallerLoses",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "previews_match_actions",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "previewDepositMatchesDeposit",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "previewMintMatchesMint",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "previewWithdrawMatchesWithdraw",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "previewRedeemMatchesRedeem",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "previewsUnchangedByDrip",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "conversionsEqualPreviews",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "max_withdraw_redeem_achievable",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "maxWithdrawAchievable",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    },
+    {
+     "rule": "maxWithdrawAchievableStrict",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    },
+    {
+     "rule": "maxRedeemAchievable",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    },
+    {
+     "rule": "maxRedeemAchievableStrict",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    }
+   ],
+   "findings": [
+    "F06"
+   ],
+   "faithfulness": "partial",
+   "status_note": "Proven when drip's arithmetic fits in 256 bits; beyond that range exits revert (finding)."
+  },
+  {
+   "id": "return_values_equal_effects",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "depositReturnEqualsEffect",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "mintReturnEqualsEffect",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "withdrawReturnEqualsEffect",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    },
+    {
+     "rule": "redeemReturnEqualsEffect",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/15010bf4-4129-4a7f-9386-fca8eb3540c1/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "pricing_monotonic_in_amount",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "redeemMonotonic",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    },
+    {
+     "rule": "depositMonotonic",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    },
+    {
+     "rule": "mintMonotonic",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    },
+    {
+     "rule": "withdrawMonotonic",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "share_recipient_validation_consistent",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "invalidShareRecipientReverts",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    },
+    {
+     "rule": "validShareRecipientIrrelevant",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    },
+    {
+     "rule": "noSharesAtZeroOrVault",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "referral_overloads_equivalent",
+   "status": "partial",
+   "rules": [
+    {
+     "rule": "depositReferralEquivalent",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    },
+    {
+     "rule": "mintReferralEquivalent",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/89f7a74d-274f-4e74-9942-2fb579d8c00a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "partial",
+   "status_note": "Equivalence of state changes and return values is proven; the Referral event clause is out of scope because event emission is not formally checked."
+  },
+  {
+   "id": "exit_to_vault_receiver_safe",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "exitToVaultReceiverSafe",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "total_assets_definition",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "totalAssetsEqualsConvertedSupply",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/c4ed3852-dcb3-49e8-b241-2ed64e0f48f5/report"
+    },
+    {
+     "rule": "totalAssetsCoveredAfterDrip",
+     "spec": "certora/specs/erc-4626-vault.spec",
+     "conf": "certora/confs/erc-4626-vault-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/aa71b856-9b1b-4d4b-bf51-5724ca95cae0/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "ssr_never_below_ray",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "ssr_never_below_ray",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/21f2d673-32bf-4846-8bd5-cf7349163704/report"
+    },
+    {
+     "rule": "file_reverts_for_ssr_below_ray",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/21f2d673-32bf-4846-8bd5-cf7349163704/report"
+    },
+    {
+     "rule": "ssr_changes_only_via_initialize_or_ward_file",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/21f2d673-32bf-4846-8bd5-cf7349163704/report"
+    },
+    {
+     "rule": "file_sets_ssr_to_data",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/21f2d673-32bf-4846-8bd5-cf7349163704/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "chi_at_least_ray_and_non_decreasing",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "chi_at_least_ray_and_non_decreasing",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/21f2d673-32bf-4846-8bd5-cf7349163704/report"
+    },
+    {
+     "rule": "chi_never_decreases",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/21f2d673-32bf-4846-8bd5-cf7349163704/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "vault_usds_covers_all_shares",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "vault_usds_covers_all_shares",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/34530539-e300-4613-b255-e878effc3bfa/report"
+    },
+    {
+     "rule": "vault_usds_plus_pending_drip_covers_assets",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/34530539-e300-4613-b255-e878effc3bfa/report"
+    },
+    {
+     "rule": "two_holders_claims_covered",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/34530539-e300-4613-b255-e878effc3bfa/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "total_supply_equals_sum_of_balances",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "total_supply_equals_sum_of_balances",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/2d532024-ea57-4b1d-b562-c35668347ffd/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "inv_uninitialized_or_rates_at_least_ray",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "inv_uninitialized_or_rates_at_least_ray",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/21f2d673-32bf-4846-8bd5-cf7349163704/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "inv_wards_are_zero_or_one",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "inv_wards_are_zero_or_one",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/21f2d673-32bf-4846-8bd5-cf7349163704/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "inv_no_shares_at_zero_or_vault",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "inv_no_shares_at_zero_or_vault",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/21f2d673-32bf-4846-8bd5-cf7349163704/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "inv_vault_never_approves_usds",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "inv_vault_never_approves_usds",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/34530539-e300-4613-b255-e878effc3bfa/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "inv_usds_supply_covers_balances",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "inv_usds_supply_covers_balances",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/34530539-e300-4613-b255-e878effc3bfa/report"
+    },
+    {
+     "rule": "vault_usds_never_exceeds_usds_supply",
+     "spec": "certora/specs/invariants.spec",
+     "conf": "certora/confs/invariants-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/34530539-e300-4613-b255-e878effc3bfa/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "frequent_drip_compounding_drift_bounded",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "split_drip_vs_single_drip_drift_bounded",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_1_1",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_1_2",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_2_1",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_1_3",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_2_2",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_3_1",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/56cf7974-cc1b-4665-b68c-0ba2dd988a57/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_1_4",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_2_3",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/56cf7974-cc1b-4665-b68c-0ba2dd988a57/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_3_2",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/56cf7974-cc1b-4665-b68c-0ba2dd988a57/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_4_1",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_1_5",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/56cf7974-cc1b-4665-b68c-0ba2dd988a57/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_2_4",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_3_3",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/56cf7974-cc1b-4665-b68c-0ba2dd988a57/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_4_2",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_5_1",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "split_vs_single_drip_minted_telescopes",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    },
+    {
+     "rule": "split_vs_single_drip_minted_bounded_by_chi_drift",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    }
+   ],
+   "findings": [
+    "F10"
+   ],
+   "faithfulness": "partial",
+   "status_note": "Checked on the real exponentiation only for gaps up to 6 seconds (5 of 15 gap pairs timed out), with a relative bound of 10 wei per RAY of chi plus 3 wei per rounding step; the absolute reading fails (finding)."
+  },
+  {
+   "id": "drip_idempotent_within_block",
+   "status": "partial",
+   "rules": [
+    {
+     "rule": "drip_second_call_in_same_block_changes_nothing",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/4e4af1cd-7325-494b-9346-a4a8cb289f61/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "partial",
+   "status_note": "Proven assuming block.timestamp < 2^64; beyond that, the rho truncation breaks it."
+  },
+  {
+   "id": "holder_receives_accrued_yield_bounded",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "split_drip_vs_single_drip_drift_bounded",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_1_1",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_1_2",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_2_1",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_1_3",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_2_2",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_3_1",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/56cf7974-cc1b-4665-b68c-0ba2dd988a57/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_1_4",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_2_3",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/56cf7974-cc1b-4665-b68c-0ba2dd988a57/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_3_2",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/56cf7974-cc1b-4665-b68c-0ba2dd988a57/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_4_1",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_1_5",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/56cf7974-cc1b-4665-b68c-0ba2dd988a57/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_2_4",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_3_3",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/56cf7974-cc1b-4665-b68c-0ba2dd988a57/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_4_2",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "chi_drift_in_ray_precision_5_1",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "holder_gain_tracks_accumulator_and_redeem_pays",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    }
+   ],
+   "findings": [
+    "F10"
+   ],
+   "faithfulness": "partial",
+   "status_note": "Redeem pays at least floor(s * chi / RAY) for every elapsed time; the comparison with exact compounding is checked only for gaps up to 6 seconds, and the absolute bound fails (finding). Also assumes block.timestamp < 2^64."
+  },
+  {
+   "id": "drip_mints_exactly_share_value_increase",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "drip_mints_exactly_diff_to_vault",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/4e4af1cd-7325-494b-9346-a4a8cb289f61/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "drip_reverts_on_external_failure",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "drip_success_implies_vault_funded_and_vow_charged",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/4e4af1cd-7325-494b-9346-a4a8cb289f61/report"
+    },
+    {
+     "rule": "drip_reverts_when_suck_or_exit_fails",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/4e4af1cd-7325-494b-9346-a4a8cb289f61/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "drip_no_reentrant_double_mint",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "drip_no_callback_and_state_written_after_calls",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/4e4af1cd-7325-494b-9346-a4a8cb289f61/report"
+    },
+    {
+     "rule": "no_callback_into_vault_from_any_entry_point",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/4e4af1cd-7325-494b-9346-a4a8cb289f61/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "drip_vat_accounting_balanced",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "vat_accounting_balanced",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/4e4af1cd-7325-494b-9346-a4a8cb289f61/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "vat_authority_not_steerable",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "vat_calls_fixed_and_not_steerable",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/4e4af1cd-7325-494b-9346-a4a8cb289f61/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "only_drip_and_initialize_write_chi_rho",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "chi_rho_ssr_writers",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/4e4af1cd-7325-494b-9346-a4a8cb289f61/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "accrual_before_share_changes",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "deposit_accrues_then_prices_at_current_chi",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    },
+    {
+     "rule": "deposit_referral_accrues_then_prices_at_current_chi",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    },
+    {
+     "rule": "mint_accrues_then_prices_at_current_chi",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    },
+    {
+     "rule": "mint_referral_accrues_then_prices_at_current_chi",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    },
+    {
+     "rule": "withdraw_accrues_then_prices_at_current_chi",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    },
+    {
+     "rule": "redeem_accrues_then_pays_full_accrual",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "chi_cast_lossless",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "drip_stored_chi_equals_computed_nchi",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    },
+    {
+     "rule": "drip_stored_rho_equals_timestamp",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    }
+   ],
+   "findings": [
+    "F04"
+   ],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "drip_sets_chi_to_compounded_value",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "drip_compounds_chi_over_elapsed_time",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    },
+    {
+     "rule": "drip_noop_when_rho_is_current",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "views_match_post_drip_state_without_side_effects",
+   "status": "partial",
+   "rules": [
+    {
+     "rule": "views_never_write_storage",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/4e4af1cd-7325-494b-9346-a4a8cb289f61/report"
+    },
+    {
+     "rule": "convertToAssets_same_before_and_after_drip",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/0de7ec29-dacb-431c-9996-0da03c930780/report"
+    },
+    {
+     "rule": "convertToShares_same_before_and_after_drip",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/0de7ec29-dacb-431c-9996-0da03c930780/report"
+    },
+    {
+     "rule": "totalAssets_same_before_and_after_drip",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/0de7ec29-dacb-431c-9996-0da03c930780/report"
+    },
+    {
+     "rule": "previewDeposit_same_before_and_after_drip",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/0de7ec29-dacb-431c-9996-0da03c930780/report"
+    },
+    {
+     "rule": "previewMint_same_before_and_after_drip",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/0de7ec29-dacb-431c-9996-0da03c930780/report"
+    },
+    {
+     "rule": "previewWithdraw_same_before_and_after_drip",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/0de7ec29-dacb-431c-9996-0da03c930780/report"
+    },
+    {
+     "rule": "previewRedeem_same_before_and_after_drip",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/0de7ec29-dacb-431c-9996-0da03c930780/report"
+    },
+    {
+     "rule": "maxWithdraw_same_before_and_after_drip",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/0de7ec29-dacb-431c-9996-0da03c930780/report"
+    },
+    {
+     "rule": "maxRedeem_same_before_and_after_drip",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/0de7ec29-dacb-431c-9996-0da03c930780/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "partial",
+   "status_note": "Proven assuming block.timestamp < 2^64; beyond that, the rho truncation breaks it."
+  },
+  {
+   "id": "drip_locality",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "drip_changes_only_chi_and_rho",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "drip_permissionless_and_caller_independent",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "drip_succeeds_for_any_caller_when_setup_and_no_overflow",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    },
+    {
+     "rule": "drip_effects_independent_of_caller",
+     "spec": "certora/specs/rate-accumulator.spec",
+     "conf": "certora/confs/rate-accumulator-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da67fe48-1427-4fcd-99bf-e4fd11c4218a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "views_simulated_chi_monotone_in_time",
+   "status": "partial",
+   "rules": [
+    {
+     "rule": "simulated_chi_monotone_in_time",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "convertToAssets_monotone_in_time",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "convertToShares_antitone_in_time",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "partial",
+   "status_note": "Checked on the real exponentiation only for elapsed times below 16 seconds (loop bound)."
+  },
+  {
+   "id": "chi_monotone_in_ssr",
+   "status": "partial",
+   "rules": [
+    {
+     "rule": "drip_chi_monotone_in_ssr_dt_1_1",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "drip_diff_monotone_in_ssr_dt_1_1",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "drip_chi_monotone_in_ssr_dt_2_3",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "drip_diff_monotone_in_ssr_dt_2_3",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "drip_chi_monotone_in_ssr_dt_4_7",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/f5aff208-23f6-459b-a601-ec425335744d/report"
+    },
+    {
+     "rule": "drip_diff_monotone_in_ssr_dt_4_7",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/56cf7974-cc1b-4665-b68c-0ba2dd988a57/report"
+    },
+    {
+     "rule": "drip_chi_monotone_in_ssr_dt_8_15",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/56cf7974-cc1b-4665-b68c-0ba2dd988a57/report"
+    },
+    {
+     "rule": "drip_diff_monotone_in_ssr_dt_8_15",
+     "spec": "certora/specs/rate-accumulator-rpow.spec",
+     "conf": "certora/confs/rate-accumulator-p5.conf",
+     "result": "timeout",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/56cf7974-cc1b-4665-b68c-0ba2dd988a57/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "partial",
+   "status_note": "Checked on the real exponentiation for elapsed times up to 7 seconds (chi) and 3 seconds (diff); longer ranges timed out."
+  },
+  {
+   "id": "permit_frontrun_grief_harmless",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "permit_vrs_rejects_signature_over_other_terms",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes_rejects_erc1271_approval_of_other_terms",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_frontrun_yields_signed_state_then_original_reverts",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes_resubmission_reverts_for_seen_digest_signer",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "permit_not_replayable_and_sequential",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "permit_vrs_rejects_signature_over_other_terms",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes_rejects_erc1271_approval_of_other_terms",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_frontrun_yields_signed_state_then_original_reverts",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes_resubmission_reverts_for_seen_digest_signer",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_two_permits_same_nonce_second_reverts",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "domain_separator_current_chain_and_proxy",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "permit_vrs_rejects_signature_over_other_terms",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes_rejects_erc1271_approval_of_other_terms",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "domain_separator_matches_eip712_current_chain_and_address",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_digest_uses_same_block_domain_separator",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "erc1271_call_cannot_mutate_state",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "permit_vrs_external_interaction_is_static_and_vault_free",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes_external_interaction_is_static_and_vault_free",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "permit_independent_of_vault_state",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "permit_vrs_external_interaction_is_static_and_vault_free",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes_external_interaction_is_static_and_vault_free",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_makes_no_call_to_vault_dependencies",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_vrs_live_with_valid_ecdsa_signature",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes65_live_with_valid_ecdsa_signature",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    },
+    {
+     "rule": "permit_bytes_live_with_valid_erc1271_approval",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    }
+   ],
+   "findings": [
+    "F03"
+   ],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "nonces_change_only_by_one_via_permit",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "nonces_unchanged_by_non_permit_methods",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    },
+    {
+     "rule": "permit_vrs_raises_only_owner_nonce_by_one",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    },
+    {
+     "rule": "permit_bytes_raises_only_owner_nonce_by_one",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "permit_requires_valid_signature",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "permit_vrs_erc1271_raw_answer_must_be_exact",
+     "spec": "certora/specs/share-token-erc-20-and-permit-erc1271-raw.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da84cea9-453e-47a5-b566-10f0736a84c3/report"
+    },
+    {
+     "rule": "permit_bytes65_erc1271_raw_answer_must_be_exact",
+     "spec": "certora/specs/share-token-erc-20-and-permit-erc1271-raw.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da84cea9-453e-47a5-b566-10f0736a84c3/report"
+    },
+    {
+     "rule": "permit_bytes_non65_erc1271_raw_answer_must_be_exact",
+     "spec": "certora/specs/share-token-erc-20-and-permit-erc1271-raw.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/da84cea9-453e-47a5-b566-10f0736a84c3/report"
+    },
+    {
+     "rule": "permit_vrs_succeeds_only_with_valid_signature",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes65_succeeds_only_with_valid_signature",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes_non65_succeeds_only_via_erc1271",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "permit_caller_independent",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "permit_vrs_caller_independent",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    },
+    {
+     "rule": "permit_bytes_caller_independent",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "permit_sets_exact_allowance_only",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "permit_vrs_sets_exact_allowance_only",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    },
+    {
+     "rule": "permit_bytes_sets_exact_allowance_only",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "vrs_and_bytes_permit_equivalent",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "permit_vrs_equivalent_to_packed_bytes",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "permit_deadline_inclusive",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "permit_vrs_live_with_valid_ecdsa_signature",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes65_live_with_valid_ecdsa_signature",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    },
+    {
+     "rule": "permit_bytes_live_with_valid_erc1271_approval",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    },
+    {
+     "rule": "permit_vrs_reverts_after_deadline",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    },
+    {
+     "rule": "permit_bytes_reverts_after_deadline",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "permit_reverts_for_zero_owner",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "permit_vrs_reverts_for_zero_owner",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    },
+    {
+     "rule": "permit_bytes_reverts_for_zero_owner",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "split_transfer_equivalence",
+   "status": "dropped",
+   "status_note": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "allowance_change_authorization",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "permit_vrs_succeeds_only_with_valid_signature",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes65_succeeds_only_with_valid_signature",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes_non65_succeeds_only_via_erc1271",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_vrs_sets_exact_allowance_only",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    },
+    {
+     "rule": "permit_bytes_sets_exact_allowance_only",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/d988174b-2e44-4bce-9f49-e9c51085b13a/report"
+    },
+    {
+     "rule": "allowance_change_authorization_non_permit",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "balance_decrease_authorization",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "balance_decrease_authorization",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "transfer_exact_balance_deltas",
+   "status": "dropped",
+   "status_note": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "transferFrom_allowance_accounting",
+   "status": "dropped",
+   "status_note": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "transfer_reverts_insufficient_balance_or_allowance",
+   "status": "dropped",
+   "status_note": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "self_transfer_is_noop",
+   "status": "dropped",
+   "status_note": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "transfer_liveness_including_zero_value",
+   "status": "dropped",
+   "status_note": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "approve_sets_exact_allowance",
+   "status": "dropped",
+   "status_note": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "erc20_mutations_leave_vault_state_and_yield_untouched",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "erc20_mutations_leave_vault_state_untouched",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    },
+    {
+     "rule": "erc20_mutations_leave_conversion_views_unchanged",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    },
+    {
+     "rule": "erc20_mutation_does_not_change_next_drip",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "transfer_preserves_aggregate_redeemable",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "transfer_moves_max_redeem_exactly",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    },
+    {
+     "rule": "transferFrom_moves_max_redeem_exactly",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    },
+    {
+     "rule": "transfer_keeps_third_party_max_withdraw",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    },
+    {
+     "rule": "transferFrom_keeps_third_party_max_withdraw",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    },
+    {
+     "rule": "transfer_combined_assets_within_one_wei",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    },
+    {
+     "rule": "transferFrom_combined_assets_within_one_wei",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    },
+    {
+     "rule": "transfer_combined_assets_never_increase",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    },
+    {
+     "rule": "transferFrom_combined_assets_never_increase",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p3.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/751949b8-6785-4cc0-8f8c-fca244f503bc/report"
+    }
+   ],
+   "findings": [
+    "F02"
+   ],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "owner_transferFrom_needs_no_allowance",
+   "status": "dropped",
+   "status_note": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "erc20_mutations_make_no_external_calls",
+   "status": "dropped",
+   "status_note": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "approve_liveness_nonpayable",
+   "status": "dropped",
+   "status_note": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "metadata_constant",
+   "status": "dropped",
+   "status_note": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI. (name and symbol are compile-time constants.)",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "permit_codeless_owner_never_consults_erc1271",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "permit_vrs_codeless_owner_never_consults_erc1271",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    },
+    {
+     "rule": "permit_bytes_codeless_owner_never_consults_erc1271",
+     "spec": "certora/specs/share-token-erc-20-and-permit.spec",
+     "conf": "certora/confs/share-token-erc-20-and-permit-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/055b2c79-b6bf-44a5-a8b1-447a3a0a111e/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "rpow_summary_is_sound",
+   "status": "partial",
+   "rules": [
+    {
+     "rule": "rpow_zero_exponent_is_ray",
+     "spec": "certora/specs/summary-soundness.spec",
+     "conf": "certora/confs/summary-soundness-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/322a24b4-3233-4768-b721-24dbd21b6257/report"
+    },
+    {
+     "rule": "rpow_of_ray_is_ray",
+     "spec": "certora/specs/summary-soundness.spec",
+     "conf": "certora/confs/summary-soundness-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/86b745b1-fb0a-4e14-aeab-31799a5f5f05/report"
+    },
+    {
+     "rule": "rpow_at_least_ray",
+     "spec": "certora/specs/summary-soundness.spec",
+     "conf": "certora/confs/summary-soundness-p4.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/47e74dd0-9787-4892-90b6-6cb5cd97db0a/report"
+    },
+    {
+     "rule": "rpow_one_is_identity",
+     "spec": "certora/specs/summary-soundness.spec",
+     "conf": "certora/confs/summary-soundness-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/322a24b4-3233-4768-b721-24dbd21b6257/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "partial",
+   "status_note": "rpow(x,0), rpow(x,1) and rpow(RAY,n) are proven for all inputs; x >= RAY => rpow(x,n) >= RAY is proven for n < 512 seconds and argued by hand induction beyond that."
+  },
+  {
+   "id": "initialize_once_proxy_only_exact_state",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "initialize_sets_exact_state",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    },
+    {
+     "rule": "initialize_touches_only_its_fields",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    },
+    {
+     "rule": "initialize_reverts_once_initialized",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    },
+    {
+     "rule": "initialize_twice_reverts",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    },
+    {
+     "rule": "bare_initialize_always_reverts",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "upgrade_requires_ward_and_proxy_context",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "upgradeToAndCall_requires_ward",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    },
+    {
+     "rule": "implementation_slot_changes_only_by_ward_upgrade",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/341d6cb1-6d9b-400c-a289-726022af4805/report"
+    },
+    {
+     "rule": "bare_upgradeToAndCall_always_reverts",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    },
+    {
+     "rule": "proxiableUUID_reverts_when_delegated",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    },
+    {
+     "rule": "bare_never_delegatecalls",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/341d6cb1-6d9b-400c-a289-726022af4805/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "getImplementation_matches_slot",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "getImplementation_returns_slot",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/341d6cb1-6d9b-400c-a289-726022af4805/report"
+    },
+    {
+     "rule": "getImplementation_after_plain_upgrade",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    },
+    {
+     "rule": "getImplementation_after_upgrade_with_call",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    }
+   ],
+   "findings": [
+    "F09"
+   ],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "upgrade_without_drip_retroactive_accrual",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "plain_upgrade_requires_current_accumulator",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    },
+    {
+     "rule": "upgrade_with_call_requires_current_accumulator",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    }
+   ],
+   "findings": [
+    "F08"
+   ],
+   "faithfulness": "partial",
+   "status_note": "The comparison of share values across an upgrade depends on the unknown new implementation; only the part SUsds controls (chi must be current at upgrade time) is checked, and it fails (finding)."
+  },
+  {
+   "id": "initialize_reverts_atomically_if_hope_fails",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "initialize_reverts_if_hope_reverts",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "initializable_storage_disjoint_from_layout",
+   "status": "dropped",
+   "status_note": "Overlap between the ERC-7201/ERC-1967 slots (keccak-derived constants) and the sequential layout or keccak-derived mapping slots requires a full keccak256 collision (>= 2^128 work); excluded by the hash-collision rule.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "immutable_wiring_consistent",
+   "status": "dropped",
+   "status_note": "vat and usds are immutables read directly from usdsJoin in the constructor (src/SUsds.sol:113-115) and cannot change. The verification setup links sUsds.vat/usds and usdsJoin.vat/usds to the same contracts, so a rule would check the setup rather than the code.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "packed_chi_rho_slot_integrity",
+   "status": "dropped",
+   "status_note": "Packing of chi (uint192) and rho (uint64) into one slot is done by the compiler; a write to one field preserving the other is a compiler guarantee, not contract logic. The cast-correctness part is covered by chi_cast_lossless and drip_sets_chi_to_compounded_value.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "plain_upgrade_preserves_state",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "plain_upgrade_preserves_state",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "upgrade_rejects_non_uups_implementation",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "upgrade_rejects_non_uups_implementation",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "upgrade_call_cannot_rerun_initialize",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "upgrade_with_initialize_call_reverts",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "upgrade_with_call_is_atomic",
+   "status": "dropped",
+   "status_note": "All-or-nothing behaviour of a reverting delegatecall is an EVM guarantee (ERC1967Utils reverts on a failed delegatecall), and the delegatecall target is an arbitrary future implementation the setup cannot model.",
+   "rules": [],
+   "findings": [],
+   "faithfulness": null
+  },
+  {
+   "id": "rho_never_in_future_and_monotonic",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "initialize_sets_exact_state",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    },
+    {
+     "rule": "plain_upgrade_preserves_state",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p1.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/bca1958b-b046-44ae-a445-7830ae0f3aa1/report"
+    },
+    {
+     "rule": "rho_never_in_future_and_monotonic",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/341d6cb1-6d9b-400c-a289-726022af4805/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "bare_implementation_cannot_issue_shares",
+   "status": "verified",
+   "rules": [
+    {
+     "rule": "bare_implementation_cannot_issue_shares",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/341d6cb1-6d9b-400c-a289-726022af4805/report"
+    }
+   ],
+   "findings": [],
+   "faithfulness": "exact"
+  },
+  {
+   "id": "upgrade_without_call_rejects_eth",
+   "status": "violated",
+   "rules": [
+    {
+     "rule": "upgrade_without_call_rejects_eth",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/341d6cb1-6d9b-400c-a289-726022af4805/report"
+    },
+    {
+     "rule": "eth_balance_never_grows",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p2.conf",
+     "result": "verified",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/341d6cb1-6d9b-400c-a289-726022af4805/report"
+    },
+    {
+     "rule": "upgrade_with_call_eth_balance_never_grows",
+     "spec": "certora/specs/upgradeability.spec",
+     "conf": "certora/confs/upgradeability-p2.conf",
+     "result": "violated",
+     "job_url": "https://app.certora.com/orgs/certora/jobs/341d6cb1-6d9b-400c-a289-726022af4805/report"
+    }
+   ],
+   "findings": [
+    "F09"
+   ],
+   "faithfulness": "exact"
+  }
+ ],
+ "models": [
+  {
+   "name": "Vat (VatMock)",
+   "source": "test/mocks/VatMock.sol in the project; compared with dss src/vat.sol at makerdao/dss fa4f6630 (suck, move, hope)",
+   "assumptions": [
+    {
+     "text": "suck, move and hope behave as in dss vat.sol, including the auth check on suck (also for amount 0) and the wish check on move.",
+     "justified": true,
+     "justification": "The mock's code for these functions has the same checks; dss vat.sol uses checked adds where the mock uses 0.8 checked arithmetic."
+    },
+    {
+     "text": "The Vat is live; cage is not modelled as blocking suck or move.",
+     "justified": true,
+     "justification": "In dss vat.sol, suck and move have no live check."
+    }
+   ],
+   "properties": [
+    "drip_mints_exactly_share_value_increase",
+    "drip_vat_accounting_balanced",
+    "drip_reverts_on_external_failure",
+    "drip_permissionless_and_caller_independent",
+    "vault_usds_covers_all_shares",
+    "exits_not_blocked_by_vat_failure",
+    "zero_yield_exit_not_blocked_by_vat_auth",
+    "drip_failure_must_not_lock_rate_changes",
+    "max_withdraw_redeem_achievable",
+    "all_holders_exit_in_any_order",
+    "exit_not_blockable_by_third_party"
+   ]
+  },
+  {
+   "name": "UsdsJoin (UsdsJoinMock)",
+   "source": "test/mocks/UsdsJoinMock.sol; identical to sky-ecosystem/usds src/UsdsJoin.sol at d65551db except event fields",
+   "assumptions": [
+    {
+     "text": "exit(usr, wad) moves wad * RAY internal balance from the caller to the join and mints wad USDS to usr.",
+     "justified": true,
+     "justification": "Same code as the real UsdsJoin."
+    }
+   ],
+   "properties": [
+    "drip_mints_exactly_share_value_increase",
+    "drip_vat_accounting_balanced",
+    "vault_usds_covers_all_shares"
+   ]
+  },
+  {
+   "name": "USDS token (UsdsMock)",
+   "source": "test/mocks/UsdsMock.sol; token logic identical to sky-ecosystem/usds src/Usds.sol at d65551db, without the upgradeable wrapper",
+   "assumptions": [
+    {
+     "text": "USDS transfer, transferFrom, mint and burn behave as in Usds.sol (address checks, balance and allowance checks, auth on mint).",
+     "justified": true,
+     "justification": "Same code as the real token."
+    },
+    {
+     "text": "The USDS token is not upgraded during the verified behaviour.",
+     "justified": false,
+     "justification": "The real Usds is upgradeable by its own governance; an upgrade could change these rules."
+    },
+    {
+     "text": "No USDS permit is ever valid with the vault as owner.",
+     "justified": true,
+     "justification": "SUsds has no isValidSignature and no fallback, and an ECDSA signature for the vault's address would need about 2^160 work."
+    }
+   ],
+   "properties": [
+    "vault_usds_covers_all_shares",
+    "inv_vault_never_approves_usds",
+    "inv_usds_supply_covers_balances",
+    "vault_usds_balance_exact_deltas",
+    "donation_does_not_move_price"
+   ]
+  },
+  {
+   "name": "SUsds._rpow (CVL summary)",
+   "source": "src/SUsds.sol:160-182; replaced by a deterministic function with four facts checked on the real code (certora/specs/summary-soundness.spec)",
+   "assumptions": [
+    {
+     "text": "rpow(x,0) = RAY, rpow(x,1) = x and rpow(RAY,n) = RAY.",
+     "justified": true,
+     "justification": "Proven on the real _rpow for all inputs."
+    },
+    {
+     "text": "x >= RAY implies rpow(x,n) >= RAY.",
+     "justified": true,
+     "justification": "Proven on the real _rpow for n < 512 seconds; for larger n by a hand induction (each squaring and multiplication step keeps values >= RAY; overflow reverts)."
+    },
+    {
+     "text": "The summary never reverts, while the real _rpow reverts on overflow.",
+     "justified": true,
+     "justification": "This only adds successful executions; rules that claim a call does not revert state a no-overflow premise or run the real _rpow."
+    }
+   ],
+   "properties": [
+    "drip_sets_chi_to_compounded_value",
+    "previews_match_actions",
+    "views_match_post_drip_state_without_side_effects",
+    "rate_change_not_retroactive",
+    "chi_at_least_ray_and_non_decreasing",
+    "vault_usds_covers_all_shares",
+    "entry_exit_rounding_favours_vault"
+   ]
+  },
+  {
+   "name": "ERC-1271 signer",
+   "source": "interface and EIP-1271 only (arbitrary contract)",
+   "assumptions": [
+    {
+     "text": "isValidSignature may revert or return any 32-byte word, deterministically per (signer, digest, signature), without changing state.",
+     "justified": true,
+     "justification": "A static call cannot change state (EIP-214); a separate signer contract returning data of any length and content checks the length and padding checks."
+    }
+   ],
+   "properties": [
+    "permit_requires_valid_signature",
+    "permit_codeless_owner_never_consults_erc1271",
+    "erc1271_call_cannot_mutate_state",
+    "permit_not_replayable_and_sequential",
+    "donation_does_not_move_price"
+   ]
+  },
+  {
+   "name": "New UUPS implementation",
+   "source": "interface only (arbitrary contract chosen by a ward)",
+   "assumptions": [
+    {
+     "text": "proxiableUUID may return any value or revert; its code size is any value; the delegated call runs arbitrary code.",
+     "justified": true,
+     "justification": "The implementation is unknown, so every behaviour is allowed."
+    }
+   ],
+   "properties": [
+    "upgrade_requires_ward_and_proxy_context",
+    "upgrade_rejects_non_uups_implementation",
+    "plain_upgrade_preserves_state",
+    "getImplementation_matches_slot"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "description": "The real _rpow is a loop over the bits of the elapsed time. Rules that need its exact arithmetic run it only for elapsed times below 16 seconds; all other rules use a summary whose facts are proven for all inputs, except x >= RAY => rpow >= RAY, which is proven for n < 512 seconds and argued by hand beyond.",
+   "properties": [
+    "views_simulated_chi_monotone_in_time",
+    "chi_monotone_in_ssr",
+    "frequent_drip_compounding_drift_bounded",
+    "holder_receives_accrued_yield_bounded",
+    "accepted_ssr_keeps_drip_live",
+    "rpow_summary_is_sound"
+   ]
+  },
+  {
+   "description": "Timeouts after two reformulations: monotonicity of chi in ssr for 8-15 s and of diff for 4-15 s; five of fifteen drift gap pairs; a third party's redeem or withdraw blocking an owner's exit without an arithmetic bound.",
+   "properties": [
+    "chi_monotone_in_ssr",
+    "frequent_drip_compounding_drift_bounded",
+    "exit_not_blockable_by_third_party"
+   ]
+  },
+  {
+   "description": "Exit liveness is proven only while drip's arithmetic fits in 256 bits (totalSupply * chi, _rpow and its intermediates).",
+   "properties": [
+    "all_holders_exit_in_any_order",
+    "max_withdraw_redeem_achievable",
+    "exit_not_blockable_by_third_party"
+   ]
+  },
+  {
+   "description": "upgradeToAndCall is removed by the setup's base summary in most specs, so parametric rules outside the upgrade specs do not range over it; the upgrade specs cover it, and calls with data are treated as running arbitrary new code.",
+   "properties": [
+    "rho_never_in_future_and_monotonic",
+    "only_drip_and_initialize_write_chi_rho",
+    "nonces_change_only_by_one_via_permit",
+    "balance_decrease_authorization"
+   ]
+  },
+  {
+   "description": "Several rules assume block.timestamp < 2^64 and block.timestamp > 0, and that SUsds never calls itself.",
+   "properties": [
+    "drip_idempotent_within_block",
+    "views_match_post_drip_state_without_side_effects",
+    "holder_receives_accrued_yield_bounded",
+    "bare_implementation_cannot_issue_shares"
+   ]
+  }
+ ]
+}

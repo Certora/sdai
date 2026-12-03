@@ -1,0 +1,110 @@
+{
+ "component": {
+  "name": "Rate accumulator",
+  "description": "Keeps the rate accumulator chi, the time of the last accrual rho and the savings rate ssr; drip() compounds chi to the current time and funds the yield accrued on the outstanding shares by sucking internal debt from the vow and exiting it as USDS into the vault."
+ },
+ "properties": [
+  {
+   "id": "frequent_drip_compounding_drift_bounded",
+   "sort": "attack_vector",
+   "description": "Take t0 < t1 < t2 at constant ssr. Compare drip at t1 then at t2 against a single drip at t2. The resulting chi differs by at most a few wei of ray per extra drip. The total USDS minted differs by at most a bounded rounding amount. Yield does not materially depend on how often drip is called. (Involves: Savings Rate Accumulator (drip), Vat, UsdsJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "drip_idempotent_within_block",
+   "sort": "safety_property",
+   "description": "A second drip() in the same block changes no storage (chi, rho, totalSupply, balances). It mints nothing (diff == 0) and changes neither the vault's USDS balance nor the Vow's sin. (Involves: Savings Rate Accumulator (drip), Vat, UsdsJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "holder_receives_accrued_yield_bounded",
+   "sort": "safety_property",
+   "description": "Take a holder of s shares with no share changes between t1 and t2. Its gain convertToAssets(s)@t2 - convertToAssets(s)@t1 is within a small rounding bound of s*(chi_exact(t2)-chi_exact(t1))/RAY, whatever drips others make in between. Redeeming s at t2 delivers at least floor(s*chi(t2)/RAY). (Involves: ERC-4626 Vault Logic, Savings Rate Accumulator (drip), USDS Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "drip_mints_exactly_share_value_increase",
+   "sort": "safety_property",
+   "description": "drip() raises usds.balanceOf(proxy) by exactly diff = floor(totalSupply*newChi/RAY) - floor(totalSupply*oldChi/RAY). It sends USDS to no other address and leaves totalSupply unchanged. (Involves: Savings Rate Accumulator (drip), UsdsJoin, USDS Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "drip_reverts_on_external_failure",
+   "sort": "safety_property",
+   "description": "If vat.suck or usdsJoin.exit reverts, drip() reverts entirely. chi and rho never advance without the corresponding USDS reaching the vault. (Involves: Savings Rate Accumulator (drip), Vat, UsdsJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "drip_no_reentrant_double_mint",
+   "sort": "safety_property",
+   "description": "chi and rho are written after the external calls. Across any nested execution, the total USDS minted by drip calls over an interval never exceeds what one drip over that interval mints. No share operation nested in vat.suck or usdsJoin.exit can be priced at the stale chi. (Involves: Savings Rate Accumulator (drip), Vat, UsdsJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "drip_vat_accounting_balanced",
+   "sort": "safety_property",
+   "description": "After any SUsds entry point, including drip, the vault's internal Vat dai balance is unchanged: suck credits diff*RAY and exit debits exactly diff*RAY. The Vow's sin and the Vat's vice and debt grow by exactly diff*RAY, equal to the USDS minted scaled by RAY. No other Vat account is debited. (Involves: Savings Rate Accumulator (drip), Vat, UsdsJoin, Vow.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "vat_authority_not_steerable",
+   "sort": "invariant",
+   "description": "Across every SUsds entry point, the only privileged Vat call is suck(vow, address(this), diff*RAY). Its debtor is the immutable vow, its recipient is the vault, and diff depends only on totalSupply, chi, ssr and elapsed time. No caller-supplied argument can choose the debtor, recipient or amount. Apart from hope(usdsJoin) in initialize, SUsds makes no other Vat call, and in particular no nope. So no user or ward call short of an upgrade can revoke the join permission drip relies on. (Involves: Savings Rate Accumulator (drip), ERC-4626 Vault Logic, Initialization & UUPS Upgradeability, Vat, Vow, UsdsJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "only_drip_and_initialize_write_chi_rho",
+   "sort": "safety_property",
+   "description": "chi and rho change only through drip() (called directly or from deposit, mint, withdraw or redeem) and through the one-time initialize(). ssr changes only through a ward's file(\"ssr\",\u00b7). No ERC-20, permit, rely or deny call changes chi, rho or ssr. (Involves: Savings Rate Accumulator (drip), Admin / Wards & Parameter Filing, ERC-20 Share Token, Permit (ERC-2612 + ERC-1271).)",
+   "source": "property_generator"
+  },
+  {
+   "id": "accrual_before_share_changes",
+   "sort": "safety_property",
+   "description": "Every entry point that changes totalSupply (deposit, mint and their referral overloads, withdraw, redeem) first brings chi current. Yield for time before the call is minted against the pre-operation totalSupply, and the shares or assets are priced at the current chi. Shares minted by a deposit earn nothing for earlier time. Shares burned by an exit receive their full accrual up to now. (Involves: ERC-4626 Vault Logic, Savings Rate Accumulator (drip).)",
+   "source": "property_generator"
+  },
+  {
+   "id": "chi_cast_lossless",
+   "sort": "safety_property",
+   "description": "In drip, the uint192 cast of nChi and the uint64 cast of block.timestamp are lossless, or drip reverts. The stored chi always equals the computed nChi, and the stored rho equals block.timestamp.",
+   "source": "property_generator"
+  },
+  {
+   "id": "drip_sets_chi_to_compounded_value",
+   "sort": "safety_property",
+   "description": "When block.timestamp > rho, drip() sets chi to old chi compounded at the current ssr over exactly block.timestamp - rho seconds, in ray precision, and returns the stored value. When block.timestamp == rho, chi, rho and all balances are unchanged, and drip returns the stored chi.",
+   "source": "property_generator"
+  },
+  {
+   "id": "views_match_post_drip_state_without_side_effects",
+   "sort": "safety_property",
+   "description": "The views are convertToAssets, convertToShares, totalAssets, the four previews, maxWithdraw and maxRedeem. They never write storage. In any block they return the same values before drip() is called as right after it runs, because they simulate chi exactly as drip computes it. (Involves: ERC-4626 Vault Logic, Savings Rate Accumulator (drip).)",
+   "source": "property_generator"
+  },
+  {
+   "id": "drip_locality",
+   "sort": "safety_property",
+   "description": "drip() changes no balanceOf, allowance, nonce or wards entry, and neither totalSupply nor ssr. Its only SUsds storage writes are chi and rho.",
+   "source": "property_generator"
+  },
+  {
+   "id": "drip_permissionless_and_caller_independent",
+   "sort": "safety_property",
+   "description": "drip() has no access control. When the Vat ward and hope setup is in place and nothing overflows, it succeeds for any caller. Its effects (chi, diff, recipient) do not depend on msg.sender. (Involves: Savings Rate Accumulator (drip), Users / Integrators.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "views_simulated_chi_monotone_in_time",
+   "sort": "safety_property",
+   "description": "Fix the storage state. For any rho <= t1 <= t2:\n- the chi the views simulate at t2 is >= the chi at t1;\n- convertToAssets(s) does not decrease from t1 to t2;\n- convertToShares(a) does not increase from t1 to t2. (Involves: ERC-4626 Vault Logic, Savings Rate Accumulator (drip).)",
+   "source": "property_generator"
+  },
+  {
+   "id": "chi_monotone_in_ssr",
+   "sort": "safety_property",
+   "description": "From the same (chi, rho) and the same dt > 0, a drip under a larger ssr yields a new chi and a diff that are each >= those under a smaller ssr.",
+   "source": "property_generator"
+  }
+ ]
+}

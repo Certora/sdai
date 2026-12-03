@@ -1,0 +1,196 @@
+{
+ "permit_frontrun_grief_harmless": {
+  "rules": [
+   "permit_frontrun_yields_signed_state_then_original_reverts",
+   "permit_vrs_rejects_signature_over_other_terms",
+   "permit_bytes_rejects_erc1271_approval_of_other_terms",
+   "permit_bytes_resubmission_reverts_for_seen_digest_signer"
+  ],
+  "status": "formalized",
+  "note": "Sequence: copied permit by a third party yields allowance==value and nonce+1, then the owner's identical submission reverts; altering spender/value/deadline is rejected (signature over other terms).",
+  "requires_invariants": []
+ },
+ "permit_not_replayable_and_sequential": {
+  "rules": [
+   "permit_vrs_rejects_signature_over_other_terms",
+   "permit_bytes_rejects_erc1271_approval_of_other_terms",
+   "permit_frontrun_yields_signed_state_then_original_reverts",
+   "permit_bytes_resubmission_reverts_for_seen_digest_signer",
+   "permit_two_permits_same_nonce_second_reverts"
+  ],
+  "status": "formalized",
+  "note": "Signature over any nonce other than the current one (n+1 or older) rejected; two different permits cannot both take effect for one nonce; re-submission reverts even for an ERC-1271 owner that approves every digest it has seen (deterministic model).",
+  "requires_invariants": []
+ },
+ "domain_separator_current_chain_and_proxy": {
+  "rules": [
+   "domain_separator_matches_eip712_current_chain_and_address",
+   "permit_digest_uses_same_block_domain_separator",
+   "permit_vrs_rejects_signature_over_other_terms",
+   "permit_bytes_rejects_erc1271_approval_of_other_terms"
+  ],
+  "status": "formalized",
+  "note": "DOMAIN_SEPARATOR equals an independent EIP-712 computation over (Savings USDS, 1, observed block.chainid, address(this)); permit digests use the same-block separator; signatures for another chain id or verifying contract (implementation, L2 token) are rejected.",
+  "requires_invariants": []
+ },
+ "erc1271_call_cannot_mutate_state": {
+  "rules": [
+   "permit_vrs_external_interaction_is_static_and_vault_free",
+   "permit_bytes_external_interaction_is_static_and_vault_free"
+  ],
+  "status": "formalized",
+  "note": "permit executes no CALL/DELEGATECALL/CALLCODE; its only external calls are STATICCALLs (ecrecover precompile, owner's isValidSignature). EVM static-context semantics (EIP-214) then forbid any state change or permit re-entry by the signer; trust assumption recorded.",
+  "requires_invariants": []
+ },
+ "permit_independent_of_vault_state": {
+  "rules": [
+   "permit_vrs_live_with_valid_ecdsa_signature",
+   "permit_bytes65_live_with_valid_ecdsa_signature",
+   "permit_bytes_live_with_valid_erc1271_approval",
+   "permit_vrs_external_interaction_is_static_and_vault_free",
+   "permit_bytes_external_interaction_is_static_and_vault_free",
+   "permit_makes_no_call_to_vault_dependencies"
+  ],
+  "status": "formalized",
+  "note": "Liveness from an arbitrary state; no drip (no chi/rho/ssr read), no state-changing call. Strict 'no call to Vat/UsdsJoin/USDS' rule is expected to fail (informational finding): when owner IS one of those addresses, the ERC-1271 fallback staticcalls it.",
+  "requires_invariants": []
+ },
+ "nonces_change_only_by_one_via_permit": {
+  "rules": [
+   "nonces_unchanged_by_non_permit_methods",
+   "permit_vrs_raises_only_owner_nonce_by_one",
+   "permit_bytes_raises_only_owner_nonce_by_one"
+  ],
+  "status": "formalized",
+  "note": "Reverting calls leave storage unchanged by EVM semantics. 'Never decreases' uses the justified premise nonces[owner] < 2^256-1 (unchecked ++ at SUsds.sol:450 cannot wrap in practice). upgradeToAndCall is removed (DELETE) by the shared base summaries.",
+  "requires_invariants": []
+ },
+ "permit_requires_valid_signature": {
+  "rules": [
+   "permit_vrs_succeeds_only_with_valid_signature",
+   "permit_bytes65_succeeds_only_with_valid_signature",
+   "permit_bytes_non65_succeeds_only_via_erc1271",
+   "permit_vrs_erc1271_raw_answer_must_be_exact",
+   "permit_bytes65_erc1271_raw_answer_must_be_exact",
+   "permit_bytes_non65_erc1271_raw_answer_must_be_exact"
+  ],
+  "status": "formalized",
+  "note": "Main spec: ECDSA and ERC-1271 checked against an independently computed EIP-712 digest. The CVL signer model can revert and can return any 32-byte word. Second spec share-token-erc-20-and-permit-erc1271-raw.spec (part 4): a real signer harness returns data of any length/content or reverts. There, success without valid ECDSA implies the expected digest was presented and the answer was exactly 32 bytes of the exact magic word, so the wrong-length case is covered.",
+  "requires_invariants": []
+ },
+ "permit_caller_independent": {
+  "rules": [
+   "permit_vrs_caller_independent",
+   "permit_bytes_caller_independent"
+  ],
+  "status": "formalized",
+  "note": "Two runs from the same state differing only in msg.sender: same revert status, same SUsds storage, allowance at (owner,spender).",
+  "requires_invariants": []
+ },
+ "permit_sets_exact_allowance_only": {
+  "rules": [
+   "permit_vrs_sets_exact_allowance_only",
+   "permit_bytes_sets_exact_allowance_only"
+  ],
+  "status": "formalized",
+  "note": "Exact overwrite; every other allowance/nonce/balance/ward, totalSupply, chi, rho, ssr, Initializable flag and ERC-1967 implementation slot unchanged.",
+  "requires_invariants": []
+ },
+ "vrs_and_bytes_permit_equivalent": {
+  "rules": [
+   "permit_vrs_equivalent_to_packed_bytes"
+  ],
+  "status": "formalized",
+  "note": "Same revert status, same storage, same ERC-1271 consultation (signer, digest, signature).",
+  "requires_invariants": []
+ },
+ "permit_deadline_inclusive": {
+  "rules": [
+   "permit_vrs_reverts_after_deadline",
+   "permit_bytes_reverts_after_deadline",
+   "permit_vrs_live_with_valid_ecdsa_signature",
+   "permit_bytes65_live_with_valid_ecdsa_signature",
+   "permit_bytes_live_with_valid_erc1271_approval"
+  ],
+  "status": "formalized",
+  "note": "Liveness rules cover every timestamp <= deadline, including == deadline.",
+  "requires_invariants": []
+ },
+ "permit_reverts_for_zero_owner": {
+  "rules": [
+   "permit_vrs_reverts_for_zero_owner",
+   "permit_bytes_reverts_for_zero_owner"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": []
+ },
+ "allowance_change_authorization": {
+  "rules": [
+   "allowance_change_authorization_non_permit",
+   "permit_vrs_succeeds_only_with_valid_signature",
+   "permit_bytes65_succeeds_only_with_valid_signature",
+   "permit_bytes_non65_succeeds_only_via_erc1271",
+   "permit_vrs_sets_exact_allowance_only",
+   "permit_bytes_sets_exact_allowance_only"
+  ],
+  "status": "formalized",
+  "note": "Parametric over all non-permit SUsds entry points; permit half: permit writes only allowance[owner][spender] and succeeds only with owner's valid signature.",
+  "requires_invariants": []
+ },
+ "balance_decrease_authorization": {
+  "rules": [
+   "balance_decrease_authorization"
+  ],
+  "status": "formalized",
+  "note": "Parametric over all SUsds entry points (upgradeToAndCall removed by the shared DELETE summary).",
+  "requires_invariants": [
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:ssr_never_below_ray"
+  ]
+ },
+ "erc20_mutations_leave_vault_state_and_yield_untouched": {
+  "rules": [
+   "erc20_mutations_leave_vault_state_untouched",
+   "erc20_mutations_leave_conversion_views_unchanged",
+   "erc20_mutation_does_not_change_next_drip"
+  ],
+  "status": "formalized",
+  "note": "Storage rule has no pre-call view calls. Conversion views are compared with @withrevert before and after (same revert status, same value). The next drip is compared with and without the mutation.",
+  "requires_invariants": []
+ },
+ "transfer_preserves_aggregate_redeemable": {
+  "rules": [
+   "transfer_moves_max_redeem_exactly",
+   "transferFrom_moves_max_redeem_exactly",
+   "transfer_keeps_third_party_max_withdraw",
+   "transferFrom_keeps_third_party_max_withdraw",
+   "transfer_combined_assets_within_one_wei",
+   "transferFrom_combined_assets_within_one_wei",
+   "transfer_combined_assets_never_increase",
+   "transferFrom_combined_assets_never_increase"
+  ],
+  "status": "formalized",
+  "note": "'never increases' rules are expected to fail (finding): floor rounding of convertToAssets lets the combined value rise by 1 wei. The 1-wei bound (stated by the property) holds.",
+  "requires_invariants": [
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_no_shares_at_zero_or_vault"
+  ]
+ },
+ "permit_codeless_owner_never_consults_erc1271": {
+  "rules": [
+   "permit_vrs_codeless_owner_never_consults_erc1271",
+   "permit_bytes_codeless_owner_never_consults_erc1271"
+  ],
+  "status": "formalized",
+  "note": "Every isValidSignature call is preceded by an observed positive EXTCODESIZE of the signer; success without ECDSA implies observed code.",
+  "requires_invariants": []
+ }
+}

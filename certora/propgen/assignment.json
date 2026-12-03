@@ -1,0 +1,758 @@
+[
+ {
+  "title": "drip_failure_must_not_lock_rate_changes",
+  "rank": 1,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "admin_functions_require_ward",
+  "rank": 7,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "initialize_once_proxy_only_exact_state",
+  "rank": 8,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Upgradeability",
+  "dropped": null
+ },
+ {
+  "title": "same_block_round_trip_not_profitable",
+  "rank": 9,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "accepted_ssr_keeps_drip_live",
+  "rank": 12,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "rate_change_not_retroactive",
+  "rank": 14,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "file_reachable_after_any_dripping_entrypoint",
+  "rank": 15,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "unit_rate_mints_nothing",
+  "rank": 16,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "deploy_leaves_owner_sole_ward",
+  "rank": 27,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": "About the SUsdsDeploy script library and ScriptTools (deploy/), not about SUsds code; outside the contract under verification."
+ },
+ {
+  "title": "init_spell_checks_and_succeeds",
+  "rank": 33,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": "About the SUsdsInit governance spell library (deploy/), not about SUsds code; outside the contract under verification."
+ },
+ {
+  "title": "wards_change_only_via_rely_deny_initialize",
+  "rank": 37,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "upgrade_requires_ward_and_proxy_context",
+  "rank": 51,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Upgradeability",
+  "dropped": null
+ },
+ {
+  "title": "rely_deny_exact_and_local",
+  "rank": 60,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "admin_cannot_move_user_funds_without_upgrade",
+  "rank": 61,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "ssr_never_below_ray",
+  "rank": 71,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Structural invariants",
+  "dropped": null
+ },
+ {
+  "title": "file_ssr_requires_fresh_chi",
+  "rank": 73,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "file_sets_exactly_ssr",
+  "rank": 74,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "file_succeeds_when_preconditions_hold",
+  "rank": 75,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "rely_deny_always_succeed_for_ward",
+  "rank": 76,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "file_unknown_param_reverts",
+  "rank": 93,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": null
+ },
+ {
+  "title": "getImplementation_matches_slot",
+  "rank": 94,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Upgradeability",
+  "dropped": null
+ },
+ {
+  "title": "admin_events_emitted",
+  "rank": 108,
+  "generator_component": "Admin / Wards & Parameter Filing",
+  "component": "Administration",
+  "dropped": "Event emission is excluded from formal properties (Phase 4 hard rules)."
+ },
+ {
+  "title": "upgrade_without_drip_retroactive_accrual",
+  "rank": 2,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "Upgradeability",
+  "dropped": null
+ },
+ {
+  "title": "initialize_reverts_atomically_if_hope_fails",
+  "rank": 28,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "Upgradeability",
+  "dropped": null
+ },
+ {
+  "title": "zero_yield_exit_not_blocked_by_vat_auth",
+  "rank": 34,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "initializable_storage_disjoint_from_layout",
+  "rank": 38,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "Upgradeability",
+  "dropped": "Overlap between the ERC-7201/ERC-1967 slots (keccak-derived constants) and the sequential layout or keccak-derived mapping slots requires a full keccak256 collision (>= 2^128 work); excluded by the hash-collision rule."
+ },
+ {
+  "title": "chi_at_least_ray_and_non_decreasing",
+  "rank": 43,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "Structural invariants",
+  "dropped": null
+ },
+ {
+  "title": "immutable_wiring_consistent",
+  "rank": 44,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "Upgradeability",
+  "dropped": "vat and usds are immutables read directly from usdsJoin in the constructor (src/SUsds.sol:113-115) and cannot change. The verification setup links sUsds.vat/usds and usdsJoin.vat/usds to the same contracts, so a rule would check the setup rather than the code."
+ },
+ {
+  "title": "packed_chi_rho_slot_integrity",
+  "rank": 45,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "Upgradeability",
+  "dropped": "Packing of chi (uint192) and rho (uint64) into one slot is done by the compiler; a write to one field preserving the other is a compiler guarantee, not contract logic. The cast-correctness part is covered by chi_cast_lossless and drip_sets_chi_to_compounded_value."
+ },
+ {
+  "title": "plain_upgrade_preserves_state",
+  "rank": 62,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "Upgradeability",
+  "dropped": null
+ },
+ {
+  "title": "upgrade_rejects_non_uups_implementation",
+  "rank": 63,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "Upgradeability",
+  "dropped": null
+ },
+ {
+  "title": "upgrade_call_cannot_rerun_initialize",
+  "rank": 64,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "Upgradeability",
+  "dropped": null
+ },
+ {
+  "title": "upgrade_with_call_is_atomic",
+  "rank": 65,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "Upgradeability",
+  "dropped": "All-or-nothing behaviour of a reverting delegatecall is an EVM guarantee (ERC1967Utils reverts on a failed delegatecall), and the delegatecall target is an arbitrary future implementation the setup cannot model."
+ },
+ {
+  "title": "rho_never_in_future_and_monotonic",
+  "rank": 72,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "Upgradeability",
+  "dropped": null
+ },
+ {
+  "title": "initial_exchange_rate_one_to_one",
+  "rank": 77,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "bare_implementation_cannot_issue_shares",
+  "rank": 95,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "Upgradeability",
+  "dropped": null
+ },
+ {
+  "title": "upgrade_without_call_rejects_eth",
+  "rank": 96,
+  "generator_component": "Initialization & UUPS Upgradeability",
+  "component": "Upgradeability",
+  "dropped": null
+ },
+ {
+  "title": "frequent_drip_compounding_drift_bounded",
+  "rank": 3,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "drip_idempotent_within_block",
+  "rank": 17,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "holder_receives_accrued_yield_bounded",
+  "rank": 18,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "drip_mints_exactly_share_value_increase",
+  "rank": 29,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "drip_reverts_on_external_failure",
+  "rank": 30,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "drip_no_reentrant_double_mint",
+  "rank": 31,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "drip_vat_accounting_balanced",
+  "rank": 35,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "vat_authority_not_steerable",
+  "rank": 42,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "vault_usds_covers_all_shares",
+  "rank": 46,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Structural invariants",
+  "dropped": null
+ },
+ {
+  "title": "only_drip_and_initialize_write_chi_rho",
+  "rank": 47,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "accrual_before_share_changes",
+  "rank": 52,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "chi_cast_lossless",
+  "rank": 66,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "drip_sets_chi_to_compounded_value",
+  "rank": 78,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "views_match_post_drip_state_without_side_effects",
+  "rank": 79,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "drip_locality",
+  "rank": 80,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "drip_permissionless_and_caller_independent",
+  "rank": 81,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "views_simulated_chi_monotone_in_time",
+  "rank": 82,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "chi_monotone_in_ssr",
+  "rank": 97,
+  "generator_component": "Savings Rate Accumulator (drip)",
+  "component": "Rate accumulator",
+  "dropped": null
+ },
+ {
+  "title": "donation_does_not_move_price",
+  "rank": 4,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "exits_not_blocked_by_vat_failure",
+  "rank": 6,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "allowance_budget_bounded_across_paths",
+  "rank": 10,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI. The per-path allowance consumption of the changed exit paths is covered by non_owner_exit_consumes_allowance."
+ },
+ {
+  "title": "all_holders_exit_in_any_order",
+  "rank": 13,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "split_operations_no_gain",
+  "rank": 19,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "exit_not_blockable_by_third_party",
+  "rank": 20,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "cross_path_equivalence",
+  "rank": 21,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "same_block_entries_commute",
+  "rank": 22,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "max_functions_reflect_reverts",
+  "rank": 24,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "no_reentrancy_inconsistent_state",
+  "rank": 25,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "vault_usds_balance_exact_deltas",
+  "rank": 41,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "total_supply_equals_sum_of_balances",
+  "rank": 48,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "Structural invariants",
+  "dropped": null
+ },
+ {
+  "title": "supply_changes_only_via_vault_entry_exit",
+  "rank": 49,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "non_owner_exit_consumes_allowance",
+  "rank": 53,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "exit_burns_only_owner_shares",
+  "rank": 54,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "entry_credits_only_receiver",
+  "rank": 55,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "entry_exit_rounding_favours_vault",
+  "rank": 67,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "zero_and_dust_ops_harmless",
+  "rank": 68,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "previews_match_actions",
+  "rank": 83,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "max_withdraw_redeem_achievable",
+  "rank": 84,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "return_values_equal_effects",
+  "rank": 85,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "pricing_monotonic_in_amount",
+  "rank": 92,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "share_recipient_validation_consistent",
+  "rank": 98,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "referral_overloads_equivalent",
+  "rank": 99,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "exit_to_vault_receiver_safe",
+  "rank": 100,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "total_assets_definition",
+  "rank": 101,
+  "generator_component": "ERC-4626 Vault Logic",
+  "component": "ERC-4626 vault",
+  "dropped": null
+ },
+ {
+  "title": "permit_frontrun_grief_harmless",
+  "rank": 5,
+  "generator_component": "Permit (ERC-2612 + ERC-1271)",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "permit_not_replayable_and_sequential",
+  "rank": 11,
+  "generator_component": "Permit (ERC-2612 + ERC-1271)",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "domain_separator_current_chain_and_proxy",
+  "rank": 26,
+  "generator_component": "Permit (ERC-2612 + ERC-1271)",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "erc1271_call_cannot_mutate_state",
+  "rank": 32,
+  "generator_component": "Permit (ERC-2612 + ERC-1271)",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "permit_independent_of_vault_state",
+  "rank": 36,
+  "generator_component": "Permit (ERC-2612 + ERC-1271)",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "nonces_change_only_by_one_via_permit",
+  "rank": 50,
+  "generator_component": "Permit (ERC-2612 + ERC-1271)",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "permit_requires_valid_signature",
+  "rank": 59,
+  "generator_component": "Permit (ERC-2612 + ERC-1271)",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "permit_caller_independent",
+  "rank": 70,
+  "generator_component": "Permit (ERC-2612 + ERC-1271)",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "permit_sets_exact_allowance_only",
+  "rank": 90,
+  "generator_component": "Permit (ERC-2612 + ERC-1271)",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "vrs_and_bytes_permit_equivalent",
+  "rank": 91,
+  "generator_component": "Permit (ERC-2612 + ERC-1271)",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "permit_deadline_inclusive",
+  "rank": 105,
+  "generator_component": "Permit (ERC-2612 + ERC-1271)",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "permit_reverts_for_zero_owner",
+  "rank": 106,
+  "generator_component": "Permit (ERC-2612 + ERC-1271)",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "split_transfer_equivalence",
+  "rank": 23,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+ },
+ {
+  "title": "allowance_change_authorization",
+  "rank": 39,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "balance_decrease_authorization",
+  "rank": 40,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "transfer_exact_balance_deltas",
+  "rank": 56,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+ },
+ {
+  "title": "transferFrom_allowance_accounting",
+  "rank": 57,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+ },
+ {
+  "title": "transfer_reverts_insufficient_balance_or_allowance",
+  "rank": 58,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+ },
+ {
+  "title": "self_transfer_is_noop",
+  "rank": 69,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+ },
+ {
+  "title": "transfer_liveness_including_zero_value",
+  "rank": 86,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+ },
+ {
+  "title": "approve_sets_exact_allowance",
+  "rank": 87,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+ },
+ {
+  "title": "erc20_mutations_leave_vault_state_and_yield_untouched",
+  "rank": 88,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "transfer_preserves_aggregate_redeemable",
+  "rank": 89,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": null
+ },
+ {
+  "title": "owner_transferFrom_needs_no_allowance",
+  "rank": 102,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+ },
+ {
+  "title": "erc20_mutations_make_no_external_calls",
+  "rank": 103,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+ },
+ {
+  "title": "approve_liveness_nonpayable",
+  "rank": 104,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+ },
+ {
+  "title": "metadata_constant",
+  "rank": 107,
+  "generator_component": "ERC-20 Share Token",
+  "component": "Share token (ERC-20 and permit)",
+  "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI. (name and symbol are compile-time constants.)"
+ }
+]

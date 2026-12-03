@@ -1,0 +1,102 @@
+{
+ "component": {
+  "name": "Upgradeability",
+  "description": "UUPS upgradeability: the implementation disables initializers in its constructor; the proxy is initialised once (setting chi, rho, ssr, the Vat permission for UsdsJoin and the first ward) and upgrades go through upgradeToAndCall guarded by the ward check in _authorizeUpgrade."
+ },
+ "properties": [
+  {
+   "id": "initialize_once_proxy_only_exact_state",
+   "sort": "safety_property",
+   "description": "initialize() succeeds at most once per proxy, and the initialized flag is already set by the end of proxy construction. After it runs:\n- chi == RAY, rho == block.timestamp and ssr == RAY;\n- wards[msg.sender] == 1 and wards[x] == 0 for every other x;\n- totalSupply == 0, and every balanceOf, allowance and nonce is 0;\n- no USDS has moved, and the vault has hope'd usdsJoin in the Vat.\nOn the bare implementation, initialize always reverts. A later call through the proxy, by any caller, reverts. So no address other than the constructing caller ever gets wards == 1 through initialize. (Involves: Initialization & UUPS Upgradeability, Delegating Proxy, SUsds Deploy (L1), Deployer EOA.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "upgrade_requires_ward_and_proxy_context",
+   "sort": "safety_property",
+   "description": "Through the proxy, upgradeToAndCall(newImpl,data) reverts unless wards[msg.sender]==1, so the ERC-1967 implementation slot changes only on a ward's call. Called directly on the bare SUsds implementation (not by delegatecall), upgradeToAndCall always reverts. proxiableUUID() reverts when reached through delegatecall. The implementation can never be made to delegatecall arbitrary code in its own context. (Involves: Initialization & UUPS Upgradeability, Delegating Proxy.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "getImplementation_matches_slot",
+   "sort": "safety_property",
+   "description": "Through the proxy, getImplementation() always returns the address in the ERC-1967 implementation slot. After a ward's successful upgradeToAndCall(newImpl,data), it returns newImpl. (Involves: Initialization & UUPS Upgradeability, Delegating Proxy, SUsds Init (governance spell library).)",
+   "source": "property_generator"
+  },
+  {
+   "id": "upgrade_without_drip_retroactive_accrual",
+   "sort": "attack_vector",
+   "description": "Consider an upgrade that changes accrual semantics: the formula, the chi encoding or the meaning of ssr. For it, chi and rho are brought current first (rho == block.timestamp at upgrade time, or drip runs in the upgrade data). So convertToAssets(s) immediately after the upgrade equals its value immediately before, for every s. The interval [rho, now] is never repriced by the new logic. (Involves: Initialization & UUPS Upgradeability, Savings Rate Accumulator (drip), Delegating Proxy, Vat, Vow.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "initialize_reverts_atomically_if_hope_fails",
+   "sort": "safety_property",
+   "description": "If vat.hope(usdsJoin) reverts during initialize, initialize and the proxy construction revert entirely. No proxy is ever left initialized, with a ward, but without the join permission. (Involves: Initialization & UUPS Upgradeability, Delegating Proxy, Vat, UsdsJoin, SUsds Deploy (L1).)",
+   "source": "property_generator"
+  },
+  {
+   "id": "initializable_storage_disjoint_from_layout",
+   "sort": "invariant",
+   "description": "The following never overlap the sequential storage layout (wards, totalSupply, balanceOf, allowance, nonces, the chi/rho slot, ssr):\n- the Initializable flags (_initialized, _initializing);\n- the ERC-1967 implementation slot.\nWriting any layout variable never changes the initialized flag or the implementation address, and the reverse also holds. (Involves: Initialization & UUPS Upgradeability, Delegating Proxy.)",
+   "source": "property_generator",
+   "dropped": "Overlap between the ERC-7201/ERC-1967 slots (keccak-derived constants) and the sequential layout or keccak-derived mapping slots requires a full keccak256 collision (>= 2^128 work); excluded by the hash-collision rule."
+  },
+  {
+   "id": "immutable_wiring_consistent",
+   "sort": "invariant",
+   "description": "For the deployed implementation, vat == usdsJoin.vat(), usds == usdsJoin.usds(), and vow equals its constructor argument. These values change only by upgrading to an implementation built with different arguments. asset(), and the targets of hope, suck and exit, all resolve to the same vat, usds and usdsJoin. (Involves: Initialization & UUPS Upgradeability, UsdsJoin, Vat, SUsds Init (governance spell library).)",
+   "source": "property_generator",
+   "dropped": "vat and usds are immutables read directly from usdsJoin in the constructor (src/SUsds.sol:113-115) and cannot change. The verification setup links sUsds.vat/usds and usdsJoin.vat/usds to the same contracts, so a rule would check the setup rather than the code."
+  },
+  {
+   "id": "packed_chi_rho_slot_integrity",
+   "sort": "invariant",
+   "description": "chi (uint192) and rho (uint64) share one storage slot. Every write to one of them, in initialize or in drip, leaves the other exactly as intended. No write to ssr, totalSupply or any mapping changes either packed field. (Involves: Savings Rate Accumulator (drip), Initialization & UUPS Upgradeability, Delegating Proxy.)",
+   "source": "property_generator",
+   "dropped": "Packing of chi (uint192) and rho (uint64) into one slot is done by the compiler; a write to one field preserving the other is a compiler guarantee, not contract logic. The cast-correctness part is covered by chi_cast_lossless and drip_sets_chi_to_compounded_value."
+  },
+  {
+   "id": "plain_upgrade_preserves_state",
+   "sort": "safety_property",
+   "description": "upgradeToAndCall(newImpl,\"\") by a ward changes only the implementation slot. It leaves unchanged:\n- wards and totalSupply;\n- every balanceOf, allowance and nonce;\n- chi, rho and ssr;\n- the proxy's USDS balance and its Vat dai. (Involves: Initialization & UUPS Upgradeability, Delegating Proxy.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "upgrade_rejects_non_uups_implementation",
+   "sort": "safety_property",
+   "description": "upgradeToAndCall reverts when newImplementation has no code, or when its proxiableUUID() does not return the ERC-1967 implementation slot. (Involves: Initialization & UUPS Upgradeability, Delegating Proxy.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "upgrade_call_cannot_rerun_initialize",
+   "sort": "safety_property",
+   "description": "upgradeToAndCall(newImpl, abi.encodeCall(initialize,())) with an SUsds-compatible newImpl reverts. Through this path chi, rho and ssr can never be reset to their initial values, and no new ward can be granted. (Involves: Initialization & UUPS Upgradeability, Delegating Proxy.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "upgrade_with_call_is_atomic",
+   "sort": "safety_property",
+   "description": "Take upgradeToAndCall(newImpl,data) with non-empty data. Either it sets the implementation slot and runs data in the proxy's context, or the delegatecalled data reverts and the whole call reverts. In the second case the slot, wards, balances, chi, rho and ssr all keep their pre-call values. (Involves: Initialization & UUPS Upgradeability, Delegating Proxy.)",
+   "source": "property_generator",
+   "dropped": "All-or-nothing behaviour of a reverting delegatecall is an EVM guarantee (ERC1967Utils reverts on a failed delegatecall), and the delegatecall target is an arbitrary future implementation the setup cannot model."
+  },
+  {
+   "id": "rho_never_in_future_and_monotonic",
+   "sort": "invariant",
+   "description": "After initialize(), rho <= block.timestamp holds and rho never decreases. initialize sets rho to the current time, so no yield is charged for time before the vault existed. (Involves: Savings Rate Accumulator (drip), Initialization & UUPS Upgradeability.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "bare_implementation_cannot_issue_shares",
+   "sort": "safety_property",
+   "description": "On the never-initialized implementation (chi == 0, rho == 0), deposit, mint, withdraw, redeem and drip each either revert or leave totalSupply == 0. In particular, mint(shares>0,r) never credits shares for 0 assets. (Involves: ERC-4626 Vault Logic, Initialization & UUPS Upgradeability, Vat.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "upgrade_without_call_rejects_eth",
+   "sort": "safety_property",
+   "description": "upgradeToAndCall(newImpl,\"\") with msg.value > 0 reverts. The proxy's ETH balance never grows through any SUsds entry point. (Involves: Initialization & UUPS Upgradeability, Delegating Proxy.)",
+   "source": "property_generator"
+  }
+ ]
+}

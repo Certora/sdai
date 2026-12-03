@@ -1,0 +1,187 @@
+{
+ "component": {
+  "name": "Share token (ERC-20 and permit)",
+  "description": "ERC-20 share accounting and approvals, plus EIP-2612 style permit with ECDSA signatures, or EIP-1271 contract signatures when the owner has code, over a domain separator computed on every call from the current chain id and address."
+ },
+ "properties": [
+  {
+   "id": "permit_frontrun_grief_harmless",
+   "sort": "attack_vector",
+   "description": "A third party submitting a copied pending permit first produces exactly the signed state: allowance[owner][spender]==value and the nonce raised by 1. It cannot alter spender or value. The only effect is that the owner's own permit call then reverts.",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_not_replayable_and_sequential",
+   "sort": "safety_property",
+   "description": "A signature binds exactly one nonce. While nonces[owner]==n:\n- a signature over n+1 is rejected;\n- a signature over any nonce below the current one is rejected forever;\n- no two different signed permits can both take effect for the same nonce.\nRe-submitting an accepted permit always reverts, even for an ERC-1271 owner that approves every digest it has ever seen. (Involves: Permit (ERC-2612 + ERC-1271), ERC-1271 Signer Contract.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "domain_separator_current_chain_and_proxy",
+   "sort": "safety_property",
+   "description": "The permit digest uses a domain separator built from the current block.chainid, the name, the version and address(this), which is the proxy. It equals DOMAIN_SEPARATOR() in the same block. Signatures made for another chainid or another verifying contract are rejected; this includes the implementation and the L2 sUSDS token. (Involves: Permit (ERC-2612 + ERC-1271), Delegating Proxy, SUsds L2 token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "erc1271_call_cannot_mutate_state",
+   "sort": "safety_property",
+   "description": "During the isValidSignature staticcall made by permit, the signer cannot change any SUsds state: balances, allowances, nonces or chi. It cannot re-enter permit. (Involves: Permit (ERC-2612 + ERC-1271), ERC-1271 Signer Contract.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_independent_of_vault_state",
+   "sort": "safety_property",
+   "description": "A permit with a valid signature, a non-zero owner and an unexpired deadline succeeds regardless of:\n- the Vat's status, the vault's Vat ward status or the hope;\n- ssr, or chi and rho being stale;\n- balances, totalSupply or the current allowance.\nIt makes no call to drip, the Vat, UsdsJoin or USDS. (Involves: Permit (ERC-2612 + ERC-1271), Vat, UsdsJoin, USDS Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "nonces_change_only_by_one_via_permit",
+   "sort": "invariant",
+   "description": "nonces[x] never decreases. It changes only through a successful permit with owner == x, which raises it by exactly one. A reverting permit and every other entry point leave all nonces unchanged.",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_requires_valid_signature",
+   "sort": "safety_property",
+   "description": "permit succeeds only if one of these holds:\n- the signature has length 65 and ecrecover(digest)==owner;\n- owner has code, and a staticcall to isValidSignature(digest,signature) succeeds and returns exactly 32 bytes equal to the magic value 0x1626ba7e.\nHere digest is the EIP-712 hash over PERMIT_TYPEHASH, owner, spender, value, the pre-call nonces[owner] and deadline. Otherwise permit reverts with no change. This holds for an ERC-1271 owner whose isValidSignature reverts, returns data of the wrong length or returns the wrong value, and for a codeless owner with a non-65-byte signature. (Involves: Permit (ERC-2612 + ERC-1271), ERC-1271 Signer Contract.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_caller_independent",
+   "sort": "safety_property",
+   "description": "Whether permit succeeds, and its effect, do not depend on msg.sender. The allowance is always recorded for the signed owner and spender.",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_sets_exact_allowance_only",
+   "sort": "safety_property",
+   "description": "After a successful permit, allowance[owner][spender] == value, as an exact overwrite. No other storage changes apart from nonces[owner].",
+   "source": "property_generator"
+  },
+  {
+   "id": "vrs_and_bytes_permit_equivalent",
+   "sort": "safety_property",
+   "description": "permit(...,v,r,s) behaves exactly like permit(...,abi.encodePacked(r,s,v)): the same revert conditions, the same allowance and nonce effects, and the same fallback to ERC-1271 for contract owners. (Involves: Permit (ERC-2612 + ERC-1271), ERC-1271 Signer Contract.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_deadline_inclusive",
+   "sort": "safety_property",
+   "description": "Both permit variants revert whenever block.timestamp > deadline. They succeed at block.timestamp == deadline when the signature is otherwise valid.",
+   "source": "property_generator"
+  },
+  {
+   "id": "permit_reverts_for_zero_owner",
+   "sort": "safety_property",
+   "description": "permit reverts when owner == address(0), whatever the signature, including a malformed signature for which ecrecover returns 0. No allowance under address(0) is ever written through permit.",
+   "source": "property_generator"
+  },
+  {
+   "id": "split_transfer_equivalence",
+   "sort": "safety_property",
+   "description": "transfer(to,a) followed by transfer(to,b) gives the same balances as transfer(to,a+b), and one sequence succeeds exactly when the other does. The same holds for transferFrom by one spender with a finite allowance, and the two calls consume exactly a+b of allowance.",
+   "source": "property_generator",
+   "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+  },
+  {
+   "id": "allowance_change_authorization",
+   "sort": "invariant",
+   "description": "allowance[o][s] increases only through approve by o or a valid permit signed by o. It decreases only through those calls or through a spend by s itself (transferFrom, withdraw or redeem on o). No third party can change allowance[o][s] except by submitting o's valid permit. (Involves: ERC-20 Share Token, ERC-4626 Vault Logic, Permit (ERC-2612 + ERC-1271).)",
+   "source": "property_generator"
+  },
+  {
+   "id": "balance_decrease_authorization",
+   "sort": "invariant",
+   "description": "balanceOf[o] decreases only in a call by o, or by a spender with sufficient (or infinite) allowance through transferFrom, withdraw or redeem. No other actor, including drip or a ward through any non-upgrade function, can reduce it. (Involves: ERC-20 Share Token, ERC-4626 Vault Logic, Admin / Wards & Parameter Filing.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "transfer_exact_balance_deltas",
+   "sort": "safety_property",
+   "description": "A successful transfer(to,v) by msg.sender != to, or transferFrom(from,to,v) with from != to, decreases the sender's balance by exactly v, increases to's balance by exactly v and returns true. It changes no other balance, no totalSupply, chi, rho, ssr or wards, and no allowance other than the spent one.",
+   "source": "property_generator",
+   "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+  },
+  {
+   "id": "transferFrom_allowance_accounting",
+   "sort": "safety_property",
+   "description": "A successful transferFrom(from,to,v) by a spender != from decreases allowance[from][spender] by exactly v, unless the allowance is type(uint256).max, in which case it is unchanged. Every other allowance entry is unchanged.",
+   "source": "property_generator",
+   "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+  },
+  {
+   "id": "transfer_reverts_insufficient_balance_or_allowance",
+   "sort": "safety_property",
+   "description": "transfer and transferFrom revert, with no state change, in either case:\n- v exceeds the source balance;\n- for a non-owner spender, v exceeds a finite allowance.",
+   "source": "property_generator",
+   "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+  },
+  {
+   "id": "self_transfer_is_noop",
+   "sort": "safety_property",
+   "description": "transfer to msg.sender, or transferFrom with from == to, leaves the balance unchanged when it succeeds, and still reverts when v exceeds the balance.",
+   "source": "property_generator",
+   "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+  },
+  {
+   "id": "transfer_liveness_including_zero_value",
+   "sort": "safety_property",
+   "description": "transfer(to,v) succeeds whenever all of these hold: v <= balance, to is not address(0) or the proxy, and msg.value == 0. This includes v == 0 with a zero balance. transferFrom succeeds under the same conditions when msg.sender == from, the allowance is max, or the allowance is >= v. Zero-value calls change no balance, allowance or supply. No vault state (chi, rho, ssr, Vat status) can block transfers.",
+   "source": "property_generator",
+   "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+  },
+  {
+   "id": "approve_sets_exact_allowance",
+   "sort": "safety_property",
+   "description": "approve(spender,v) sets allowance[msg.sender][spender] = v (an overwrite, not an increment) and returns true. It changes no other allowance, balance or supply, and succeeds for any spender, including address(0).",
+   "source": "property_generator",
+   "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+  },
+  {
+   "id": "erc20_mutations_leave_vault_state_and_yield_untouched",
+   "sort": "safety_property",
+   "description": "A successful transfer, transferFrom or approve leaves unchanged:\n- chi, rho, ssr, wards, nonces and totalSupply;\n- the vault's USDS balance and its Vat dai.\nSo every conversion view reads the same before and after in the same block. The diff minted by the next drip, and the resulting chi, are the same whether or not transfers occurred in the interval. (Involves: ERC-20 Share Token, Savings Rate Accumulator (drip), USDS Token, Vat.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "transfer_preserves_aggregate_redeemable",
+   "sort": "safety_property",
+   "description": "A successful transfer of v shares from `from` to `to`, with from != to:\n- moves maxRedeem exactly: maxRedeem(from) decreases by v and maxRedeem(to) increases by v;\n- leaves every other account's maxRedeem and maxWithdraw unchanged;\n- changes the combined convertToAssets of the two parties' balances by at most 1 wei, and never increases it. (Involves: ERC-20 Share Token, ERC-4626 Vault Logic.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "owner_transferFrom_needs_no_allowance",
+   "sort": "safety_property",
+   "description": "transferFrom(from,to,v) with msg.sender == from succeeds without any allowance when balanceOf[from] >= v and to is valid. It leaves allowance[from][from] unchanged.",
+   "source": "property_generator",
+   "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+  },
+  {
+   "id": "erc20_mutations_make_no_external_calls",
+   "sort": "safety_property",
+   "description": "transfer, transferFrom and approve make no external call: no USDS, Vat or UsdsJoin call and no recipient hook.",
+   "source": "property_generator",
+   "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+  },
+  {
+   "id": "approve_liveness_nonpayable",
+   "sort": "safety_property",
+   "description": "approve(spender,v) always succeeds for any spender and any value when msg.value == 0, independent of vault state. transfer, transferFrom and approve revert whenever msg.value > 0. (Involves: ERC-20 Share Token, Delegating Proxy.)",
+   "source": "property_generator",
+   "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI."
+  },
+  {
+   "id": "metadata_constant",
+   "sort": "safety_property",
+   "description": "Through the proxy, at all times: name()=='Savings USDS', symbol()=='sUSDS', version()=='1' and decimals()==18. (Involves: ERC-20 Share Token, Delegating Proxy.)",
+   "source": "property_generator",
+   "dropped": "Unchanged from SavingsDai (sDAI at Certora/sdai 64bdcb2, verified separately) and not touched by the changed logic; out of scope by the user's focus on the logic that changed relative to sDAI. (name and symbol are compile-time constants.)"
+  },
+  {
+   "id": "permit_codeless_owner_never_consults_erc1271",
+   "sort": "attack_vector",
+   "description": "When the owner address has no code (an EOA, an undeployed address, or a precompile), permit never calls isValidSignature on it and succeeds only if ecrecover over the EIP-712 digest returns the owner. A codeless address that answers a staticcall with 32 bytes (such as a precompile) can therefore never authorize an allowance.",
+   "source": "added"
+  }
+ ]
+}

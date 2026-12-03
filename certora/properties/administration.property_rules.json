@@ -1,0 +1,98 @@
+{
+  "drip_failure_must_not_lock_rate_changes": {
+    "rules": ["ward_can_always_drip_then_file", "ward_can_always_drip_then_file_without_overflow"],
+    "status": "formalized",
+    "note": "Strict rule plus a variant with every overflow excluded as a premise (shows the non-overflow causes). Both expected to fail: finding.",
+    "requires_invariants": []
+  },
+  "admin_functions_require_ward": {
+    "rules": ["admin_calls_by_non_ward_revert", "non_ward_upgrade_reverts", "denied_account_locked_out_until_rely", "initialize_reverts_once_a_ward_exists"],
+    "status": "formalized",
+    "note": "upgradeToAndCall parts in administration-upgrade.spec (no base summaries). Sequence rule: deny(u), one arbitrary intermediate call (not rely(u), not upgradeToAndCall, initialize shown to revert separately), then u's call reverts; longer sequences by induction with wards_change_only_via_rely_deny_initialize. Uses administration.spec helper invariant ward_implies_initialized as a require.",
+    "requires_invariants": ["administration.spec:ward_implies_initialized"]
+  },
+  "same_block_round_trip_not_profitable": {
+    "rules": ["same_block_step_never_increases_caller_value", "deposit_drip_file_redeem_same_block", "mint_drip_file_withdraw_same_block"],
+    "status": "formalized",
+    "note": "Step rule (value in RAY units, chi in force constant) gives any same-block sequence by induction; two explicit sequences with drip and file interleaved. Exits are of the caller's own shares (owner == caller).",
+    "requires_invariants": ["invariants.spec:inv_uninitialized_or_rates_at_least_ray", "invariants.spec:inv_uninitialized_vault_cannot_drip"]
+  },
+  "accepted_ssr_keeps_drip_live": {
+    "rules": ["accepted_ssr_keeps_drip_live"],
+    "status": "formalized",
+    "note": "Real _rpow (administration-rpow.spec, no rpowG summary); horizon bounded to <= 15 s by loop_iter 3. Expected to fail: finding (violated already at a few seconds).",
+    "requires_invariants": []
+  },
+  "rate_change_not_retroactive": {
+    "rules": ["file_does_not_change_current_values", "rate_applies_only_after_change"],
+    "status": "formalized",
+    "note": "Later-time rule has no accrual between file and t (as the property's formula implies). _rpow is the rpowG summary.",
+    "requires_invariants": []
+  },
+  "file_reachable_after_any_dripping_entrypoint": {
+    "rules": ["dripping_entrypoints_leave_file_reachable", "chi_update_sets_rho_to_now"],
+    "status": "formalized",
+    "note": "Assumes block.timestamp < 2^64 (rho is uint64) and monotone time (rho <= now).",
+    "requires_invariants": []
+  },
+  "unit_rate_mints_nothing": {
+    "rules": ["unit_rate_drip_mints_nothing", "unit_rate_no_party_creates_sin_or_usds"],
+    "status": "formalized",
+    "note": "No party = any caller that is not a ward (governance is the only ward before the init spell). Uses rpowG(RAY,n)==RAY axiom (summary-soundness unit).",
+    "requires_invariants": []
+  },
+  "wards_change_only_via_rely_deny_initialize": {
+    "rules": ["wards_zero_or_one", "wards_change_only_via_rely_deny_initialize", "initialize_succeeds_at_most_once"],
+    "status": "formalized",
+    "note": "upgradeToAndCall is DELETEd in this spec; it is ward-only (non_ward_upgrade_reverts).",
+    "requires_invariants": []
+  },
+  "rely_deny_exact_and_local": {
+    "rules": ["rely_exact_and_local", "deny_exact_and_local", "rely_deny_repeat_idempotent", "rely_deny_later_call_decides", "rely_deny_distinct_users_commute"],
+    "status": "formalized",
+    "note": "",
+    "requires_invariants": []
+  },
+  "admin_cannot_move_user_funds_without_upgrade": {
+    "rules": ["admin_calls_do_not_move_funds", "funds_move_only_through_token_and_vault_flows"],
+    "status": "formalized",
+    "note": "drip (the accrual step of the ERC-4626 flow) may only increase the vault's USDS.",
+    "requires_invariants": ["invariants.spec:inv_usds_supply_covers_balances"]
+  },
+  "file_ssr_requires_fresh_chi": {
+    "rules": ["file_ssr_reverts_when_chi_stale"],
+    "status": "formalized",
+    "note": "",
+    "requires_invariants": []
+  },
+  "file_sets_exactly_ssr": {
+    "rules": ["file_sets_exactly_ssr", "file_repeat_idempotent_and_replaces"],
+    "status": "formalized",
+    "note": "",
+    "requires_invariants": []
+  },
+  "file_succeeds_when_preconditions_hold": {
+    "rules": ["file_succeeds_when_preconditions_hold"],
+    "status": "formalized",
+    "note": "",
+    "requires_invariants": []
+  },
+  "rely_deny_always_succeed_for_ward": {
+    "rules": ["rely_deny_always_succeed_for_ward"],
+    "status": "formalized",
+    "note": "",
+    "requires_invariants": []
+  },
+  "file_unknown_param_reverts": {
+    "rules": ["file_unknown_param_reverts"],
+    "status": "formalized",
+    "note": "",
+    "requires_invariants": []
+  },
+  "deny_cannot_remove_last_ward": {
+    "rules": ["deny_cannot_remove_last_ward"],
+    "status": "formalized",
+    "note": "Expected to fail: finding (sole ward can deny itself).",
+    "requires_invariants": []
+  }
+}

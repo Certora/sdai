@@ -1,0 +1,217 @@
+{
+ "frequent_drip_compounding_drift_bounded": {
+  "rules": [
+   "split_drip_vs_single_drip_drift_bounded",
+   "chi_drift_in_ray_precision_1_1",
+   "chi_drift_in_ray_precision_1_2",
+   "chi_drift_in_ray_precision_2_1",
+   "chi_drift_in_ray_precision_1_3",
+   "chi_drift_in_ray_precision_2_2",
+   "chi_drift_in_ray_precision_3_1",
+   "chi_drift_in_ray_precision_1_4",
+   "chi_drift_in_ray_precision_2_3",
+   "chi_drift_in_ray_precision_3_2",
+   "chi_drift_in_ray_precision_4_1",
+   "chi_drift_in_ray_precision_1_5",
+   "chi_drift_in_ray_precision_2_4",
+   "chi_drift_in_ray_precision_3_3",
+   "chi_drift_in_ray_precision_4_2",
+   "chi_drift_in_ray_precision_5_1",
+   "split_vs_single_drip_minted_telescopes",
+   "split_vs_single_drip_minted_bounded_by_chi_drift"
+  ],
+  "status": "narrower",
+  "note": "Narrower. Chi clause on the real _rpow (rate-accumulator-rpow.spec, loop_iter 3). (a) Literal absolute reading |chi drift| <= 10 wei, checked on one instance (gaps (1,2), ssr = 2^92 which a ward can file, chi free): VIOLATED, expected-to-fail finding (informational). Run-8 counterexample: chi = RAY+1, gaps 1 and 2 s, ssr = 2^92 (~4.95*RAY per second, filed by a ward), drift 23 wei. The violation holds for any constant bound because drift scales with chi and the rpow factors. At realistic rates the drift is 10-17 wei per extra drip over gaps of months; this is outside the proven scope, and the <=8 wei calibration covered only gaps under 16 s. (b) Generator's ray-precision reading |chi drift|*RAY <= 10*chiSingle + 3*RAY (the 3*RAY term is the three final floors of drip), split by concrete (t1-t0, t2-t1) pairs with t2-t0 <= 6. VERIFIED: pairs (1,1),(1,2),(1,3),(1,4),(2,1),(2,2),(2,4),(4,1),(4,2),(5,1). TIMEOUT, expected-to-fail prover limitation (third formulation): (1,5),(2,3),(3,1),(3,2),(3,3). Gaps t2-t0 >= 7 are not covered. Minted clause (rate-accumulator.spec, rpowG summary, every elapsed time): split_vs_single_drip_minted_telescopes (exact identity) and split_vs_single_drip_minted_bounded_by_chi_drift are VERIFIED.",
+  "requires_invariants": [
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray"
+  ]
+ },
+ "drip_idempotent_within_block": {
+  "rules": [
+   "drip_second_call_in_same_block_changes_nothing"
+  ],
+  "status": "formalized",
+  "note": "Whole-scene storage equality after the second drip; revert iff value attached. Environment assumption block.timestamp < 2^64 (the truncation beyond it is the chi_cast_lossless finding).",
+  "requires_invariants": []
+ },
+ "holder_receives_accrued_yield_bounded": {
+  "rules": [
+   "holder_gain_tracks_accumulator_and_redeem_pays",
+   "split_drip_vs_single_drip_drift_bounded",
+   "chi_drift_in_ray_precision_1_1",
+   "chi_drift_in_ray_precision_1_2",
+   "chi_drift_in_ray_precision_2_1",
+   "chi_drift_in_ray_precision_1_3",
+   "chi_drift_in_ray_precision_2_2",
+   "chi_drift_in_ray_precision_3_1",
+   "chi_drift_in_ray_precision_1_4",
+   "chi_drift_in_ray_precision_2_3",
+   "chi_drift_in_ray_precision_3_2",
+   "chi_drift_in_ray_precision_4_1",
+   "chi_drift_in_ray_precision_1_5",
+   "chi_drift_in_ray_precision_2_4",
+   "chi_drift_in_ray_precision_3_3",
+   "chi_drift_in_ray_precision_4_2",
+   "chi_drift_in_ray_precision_5_1"
+  ],
+  "status": "narrower",
+  "note": "Holder rule (summary spec, VERIFIED): gain within the two floors of convertToAssets of s*(chi(t2)-chi(t1))/RAY where chi(t) is the accumulator the contract computes, with an optional intermediate drip by anyone; redeem at t2 pays >= floor(s*chi(t2)/RAY); receiver != vault; block.timestamp < 2^64. The gap between that path-dependent accumulator and chi_exact is the drift rules, which are not proven (absolute reading violated, ray-precision reading timed out): hence narrower.",
+  "requires_invariants": [
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_usds_supply_covers_balances"
+  ]
+ },
+ "drip_mints_exactly_share_value_increase": {
+  "rules": [
+   "drip_mints_exactly_diff_to_vault"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_usds_supply_covers_balances"
+  ]
+ },
+ "drip_reverts_on_external_failure": {
+  "rules": [
+   "drip_success_implies_vault_funded_and_vow_charged",
+   "drip_reverts_when_suck_or_exit_fails"
+  ],
+  "status": "formalized",
+  "note": "Failure conditions of Vat.suck (auth, 4 checked adds) and UsdsJoin.exit (Vat.move permission + checked add, Usds.mint auth + checked supply add) each force a revert of drip; and success implies the vault got exactly diff USDS and the vow exactly diff*RAY sin.",
+  "requires_invariants": [
+   "invariants.spec:inv_usds_supply_covers_balances"
+  ]
+ },
+ "drip_no_reentrant_double_mint": {
+  "rules": [
+   "drip_no_callback_and_state_written_after_calls",
+   "no_callback_into_vault_from_any_entry_point"
+  ],
+  "status": "formalized",
+  "note": "CALL and STATICCALL hooks: no scene contract calls back into SUsds from any SUsds entry point; chi/rho are written once, after both of drip's external calls. Reachability of the hooked calls: drip_external_calls_are_observed (satisfy).",
+  "requires_invariants": []
+ },
+ "drip_vat_accounting_balanced": {
+  "rules": [
+   "vat_accounting_balanced"
+  ],
+  "status": "formalized",
+  "note": "Parametric over every SUsds method (upgradeToAndCall is DELETEd by the shared UUPS summary; covered by the upgradeability unit).",
+  "requires_invariants": []
+ },
+ "vat_authority_not_steerable": {
+  "rules": [
+   "vat_calls_fixed_and_not_steerable"
+  ],
+  "status": "formalized",
+  "note": "Parametric over every SUsds method (upgradeToAndCall DELETEd; the property excludes upgrades). CALL hook classifies SUsds->Vat calls by selector; sin delta of the vow is 0 or the diff*RAY computed from pre-state storage and timestamp only.",
+  "requires_invariants": []
+ },
+ "only_drip_and_initialize_write_chi_rho": {
+  "rules": [
+   "chi_rho_ssr_writers"
+  ],
+  "status": "formalized",
+  "note": "ssr writers: ward's file, plus the one-time initialize() setting ssr = RAY (named in the property as the other accumulator writer).",
+  "requires_invariants": []
+ },
+ "accrual_before_share_changes": {
+  "rules": [
+   "deposit_accrues_then_prices_at_current_chi",
+   "deposit_referral_accrues_then_prices_at_current_chi",
+   "mint_accrues_then_prices_at_current_chi",
+   "mint_referral_accrues_then_prices_at_current_chi",
+   "withdraw_accrues_then_prices_at_current_chi",
+   "redeem_accrues_then_pays_full_accrual"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": []
+ },
+ "chi_cast_lossless": {
+  "rules": [
+   "drip_stored_chi_equals_computed_nchi",
+   "drip_stored_rho_equals_timestamp"
+  ],
+  "status": "formalized",
+  "note": "chi cast VERIFIED. rho cast VIOLATED, expected-to-fail (finding, informational): from an initialized vault (requireInvariant inv_uninitialized_or_rates_at_least_ray, inv_uninitialized_vault_cannot_drip), block.timestamp = 2^65 stores rho = uint64(2^65) = 0 without reverting.",
+  "requires_invariants": [
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip"
+  ]
+ },
+ "drip_sets_chi_to_compounded_value": {
+  "rules": [
+   "drip_compounds_chi_over_elapsed_time",
+   "drip_noop_when_rho_is_current"
+  ],
+  "status": "formalized",
+  "note": "Compounding stated through rpowG, the soundness-checked summary of _rpow (summary-soundness unit).",
+  "requires_invariants": []
+ },
+ "views_match_post_drip_state_without_side_effects": {
+  "rules": [
+   "views_never_write_storage",
+   "convertToAssets_same_before_and_after_drip",
+   "convertToShares_same_before_and_after_drip",
+   "totalAssets_same_before_and_after_drip",
+   "previewDeposit_same_before_and_after_drip",
+   "previewMint_same_before_and_after_drip",
+   "previewWithdraw_same_before_and_after_drip",
+   "previewRedeem_same_before_and_after_drip",
+   "maxWithdraw_same_before_and_after_drip",
+   "maxRedeem_same_before_and_after_drip"
+  ],
+  "status": "formalized",
+  "note": "Environment assumption block.timestamp < 2^64 (beyond it the rho truncation finding makes views and drip disagree).",
+  "requires_invariants": []
+ },
+ "drip_locality": {
+  "rules": [
+   "drip_changes_only_chi_and_rho"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": []
+ },
+ "drip_permissionless_and_caller_independent": {
+  "rules": [
+   "drip_succeeds_for_any_caller_when_setup_and_no_overflow",
+   "drip_effects_independent_of_caller"
+  ],
+  "status": "formalized",
+  "note": "Liveness: _rpow's own overflow revert is absent under the summary; 'nothing overflows' premise covers it (commentary).",
+  "requires_invariants": [
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray"
+  ]
+ },
+ "views_simulated_chi_monotone_in_time": {
+  "rules": [
+   "simulated_chi_monotone_in_time",
+   "convertToAssets_monotone_in_time",
+   "convertToShares_antitone_in_time"
+  ],
+  "status": "narrower",
+  "note": "Real _rpow, loop_iter 3: t2 - rho < 16 s. Rates state restated as require of inv_uninitialized_or_rates_at_least_ray (requireRatesInvariant).",
+  "requires_invariants": [
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray"
+  ]
+ },
+ "chi_monotone_in_ssr": {
+  "rules": [
+   "drip_chi_monotone_in_ssr_dt_1_1",
+   "drip_diff_monotone_in_ssr_dt_1_1",
+   "drip_chi_monotone_in_ssr_dt_2_3",
+   "drip_diff_monotone_in_ssr_dt_2_3",
+   "drip_chi_monotone_in_ssr_dt_4_7",
+   "drip_diff_monotone_in_ssr_dt_4_7",
+   "drip_chi_monotone_in_ssr_dt_8_15",
+   "drip_diff_monotone_in_ssr_dt_8_15"
+  ],
+  "status": "narrower",
+  "note": "Real _rpow, loop_iter 3: dt < 16 s, split into dt buckets 1, 2-3, 4-7, 8-15 after the unsplit rules timed out in run 2. VERIFIED: chi for dt 1..7, diff for dt 1..3. TIMEOUT (expected-to-fail, prover limitation, second attempt): chi dt 8-15, diff dt 4-7 and 8-15. ssr/chi rates state restated as require of inv_uninitialized_or_rates_at_least_ray.",
+  "requires_invariants": [
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray"
+  ]
+ }
+}

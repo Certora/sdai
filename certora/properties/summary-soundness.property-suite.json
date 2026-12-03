@@ -1,0 +1,14 @@
+{
+ "component": {
+  "name": "Summary soundness",
+  "description": "Facts assumed by the Phase 5 summary of SUsds._rpow, checked against the real _rpow."
+ },
+ "properties": [
+  {
+   "id": "rpow_summary_is_sound",
+   "sort": "safety_property",
+   "description": "The real _rpow satisfies every fact the CVL summary of _rpow assumes: rpow(x, 0) == RAY, rpow(RAY, n) == RAY, rpow(x, n) >= RAY whenever x >= RAY, and rpow(x, 1) == x.",
+   "source": "added"
+  }
+ ]
+}

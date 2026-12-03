@@ -1,0 +1,1 @@
+{"source":{"repository_url":"https://github.com/sky-ecosystem/sdai","commit_sha":"dfc7f41cb7599afcb0f0eb1ddaadbf9dd4015dce","authentication":{"type":"public"}},"contract":{"path":"src/SUsds.sol","name":"SUsds"},"run_mode":"property_generation","client_reference":"propgen-sdai-dfc7f41cb7599afcb0f0eb1ddaadbf9dd4015dce-SUsds"}

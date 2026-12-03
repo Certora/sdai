@@ -1,0 +1,71 @@
+{
+ "main": "src/SUsds.sol:SUsds",
+ "closure": [
+  {
+   "contract": "SUsds",
+   "path": "src/SUsds.sol",
+   "role": "main; inherits OZ 5.0.2 UUPSUpgradeable/Initializable/ERC1967Utils"
+  },
+  {
+   "contract": "VatMock",
+   "path": "test/mocks/VatMock.sol",
+   "role": "in-repo implementation of VatLike (suck, hope, move); same semantics as dss vat.sol for these functions"
+  },
+  {
+   "contract": "UsdsJoinMock",
+   "path": "test/mocks/UsdsJoinMock.sol",
+   "role": "in-repo implementation of UsdsJoinLike; identical to usds/src/UsdsJoin.sol except event fields"
+  },
+  {
+   "contract": "UsdsMock",
+   "path": "test/mocks/UsdsMock.sol",
+   "role": "in-repo implementation of UsdsLike; token logic identical to usds/src/Usds.sol (minus UUPS wrapper)"
+  }
+ ],
+ "excluded": [
+  {
+   "contract": "ERC1967Proxy",
+   "reason": "drives the main contract (delegates into it); SUsds never calls it. Proxy context is modelled by verifying SUsds directly as the storage owner."
+  },
+  {
+   "contract": "IERC1271 signer",
+   "reason": "arbitrary external contract; left unresolved (havoc-able staticcall, view-only)."
+  },
+  {
+   "contract": "newImplementation in upgradeToAndCall",
+   "reason": "arbitrary contract chosen by a ward; its delegatecall cannot be resolved."
+  }
+ ],
+ "decisions": [
+  "Use the project's test mocks as the scene implementations of Vat/UsdsJoin/Usds: the real Vat is solc 0.6 (outside the build plan) and the mocks match the real code for every function SUsds reaches.",
+  "No --proxy-mapping: no closure contract forwards calls with delegatecall to SUsds."
+ ],
+ "external_sources": {
+  "Vat": {
+   "source": "https://github.com/makerdao/dss",
+   "commit": "fa4f6630afb0624d04a003e920b0d71a00331d98",
+   "path": "certora/.external-src/dss/src/vat.sol"
+  },
+  "UsdsJoin": {
+   "source": "https://github.com/sky-ecosystem/usds",
+   "commit": "d65551dbc11cfe1afcc4718ab790663b99d766af",
+   "path": "certora/.external-src/usds/src/UsdsJoin.sol"
+  },
+  "Usds": {
+   "source": "https://github.com/sky-ecosystem/usds",
+   "commit": "d65551dbc11cfe1afcc4718ab790663b99d766af",
+   "path": "certora/.external-src/usds/src/Usds.sol"
+  },
+  "SavingsDai (reference baseline)": {
+   "source": "https://github.com/Certora/sdai",
+   "commit": "64bdcb24009fb4c858e8058c452ffa1bfba57027",
+   "path": "certora/.external-src/sdai"
+  },
+  "Vow": {
+   "source": "none needed: only an address that receives sin"
+  },
+  "ERC-1271 signer": {
+   "source": "none: arbitrary contract"
+  }
+ }
+}

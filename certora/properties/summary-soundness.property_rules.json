@@ -1,0 +1,8 @@
+{
+ "rpow_summary_is_sound": {
+  "rules": ["rpow_zero_exponent_is_ray", "rpow_one_is_identity", "rpow_of_ray_is_ray", "rpow_at_least_ray"],
+  "status": "narrower",
+  "note": "Checked on the real SUsds._rpow (via SUsdsRpowHarness.rpowExternal) with optimistic loops. Axioms rpow(x,0)==RAY and rpow(x,1)==x: complete for every uint256 x (no loop iteration for n in {0,1}). Axiom rpow(RAY,n)==RAY: complete for every uint256 n (loop_iter 255 >= the at most 255 iterations of a 256-bit n). Axiom x>=RAY => rpow(x,n)>=RAY: proved only for n < 2^9 = 512 (loop_iter 8); loop_iter 31 and 16 both TIMED OUT (prover limitation, nonlinear mul/div). Larger n rests on the hand induction argument in the commentary.",
+  "requires_invariants": []
+ }
+}

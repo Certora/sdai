@@ -1,0 +1,101 @@
+{
+ "ssr_never_below_ray": {
+  "rules": [
+   "ssr_never_below_ray",
+   "file_reverts_for_ssr_below_ray",
+   "ssr_changes_only_via_initialize_or_ward_file",
+   "file_sets_ssr_to_data"
+  ],
+  "status": "formalized",
+  "note": "invariant: ssr in {0} or >= RAY always, and >= RAY once initialize() ran (Initializable flag == 1); rules: file reverts for data < RAY (any `what`), ssr changes only via initialize (to RAY) or a ward's file (to data).",
+  "requires_invariants": [
+   "invariants.spec:inv_init_flag_zero_means_uninitialized"
+  ]
+ },
+ "chi_at_least_ray_and_non_decreasing": {
+  "rules": [
+   "chi_at_least_ray_and_non_decreasing",
+   "chi_never_decreases"
+  ],
+  "status": "formalized",
+  "note": "invariant: Initializable flag == 1 (initialize ran) => chi >= RAY; parametric rule: stored chi never lower after any SUsds entry point.",
+  "requires_invariants": [
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_init_flag_zero_means_uninitialized"
+  ]
+ },
+ "vault_usds_covers_all_shares": {
+  "rules": [
+   "vault_usds_covers_all_shares",
+   "vault_usds_plus_pending_drip_covers_assets",
+   "two_holders_claims_covered"
+  ],
+  "status": "formalized",
+  "note": "invariant with the STORED chi (holds in every state, not only when chi is current); rule for the pending-drip form; consequence on holders' claims shown for any two distinct holders (bounded instance of the sum consequence).",
+  "requires_invariants": [
+   "invariants.spec:inv_vault_never_approves_usds",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:total_supply_equals_sum_of_balances"
+  ]
+ },
+ "total_supply_equals_sum_of_balances": {
+  "rules": [
+   "total_supply_equals_sum_of_balances"
+  ],
+  "status": "formalized",
+  "note": "usum over an Sstore/Sload-mirrored ghost of balanceOf.",
+  "requires_invariants": [
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:vault_usds_covers_all_shares",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray"
+  ]
+ },
+ "inv_uninitialized_or_rates_at_least_ray": {
+  "rules": [
+   "inv_uninitialized_or_rates_at_least_ray"
+  ],
+  "status": "formalized",
+  "note": "ward count = usum of an Sstore/Sload-mirrored 0/1 ghost of (wards[a] == 1).",
+  "requires_invariants": []
+ },
+ "inv_wards_are_zero_or_one": {
+  "rules": [
+   "inv_wards_are_zero_or_one"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": []
+ },
+ "inv_no_shares_at_zero_or_vault": {
+  "rules": [
+   "inv_no_shares_at_zero_or_vault"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": []
+ },
+ "inv_vault_never_approves_usds": {
+  "rules": [
+   "inv_vault_never_approves_usds"
+  ],
+  "status": "formalized",
+  "note": "checked over SUsds, UsdsMock and UsdsJoinMock methods; permit with owner == SUsds excluded with a cryptographic + code justification.",
+  "requires_invariants": []
+ },
+ "inv_usds_supply_covers_balances": {
+  "rules": [
+   "inv_usds_supply_covers_balances",
+   "vault_usds_never_exceeds_usds_supply"
+  ],
+  "status": "formalized",
+  "note": "invariant: Usds.totalSupply == usum of an Sstore/Sload-mirrored ghost of Usds.balanceOf (checked over SUsds, UsdsMock, UsdsJoinMock, VatMock methods); rule vault_usds_never_exceeds_usds_supply derives the vault-balance consequence.",
+  "requires_invariants": []
+ }
+}

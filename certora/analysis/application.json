@@ -1,0 +1,253 @@
+{
+ "application_type": "Yield-bearing vault (ERC-4626 savings token)",
+ "description": "Savings USDS (sUSDS) is an upgradeable (UUPS) ERC-4626 vault over the USDS stablecoin. Depositors receive shares whose USDS value grows with an in-contract rate accumulator chi, compounded at the governance-set savings rate ssr; drip() realises the accrued yield by generating unbacked internal debt in the Vat charged to the vow and minting the corresponding USDS into the vault through UsdsJoin.",
+ "explicit_contracts": [
+  {
+   "name": "SUsds",
+   "solidity_identifier": "SUsds",
+   "path": "src/SUsds.sol",
+   "sort": "singleton",
+   "description": "The savings vault: ERC-20 share token with permit, ERC-4626 entry points, the rate accumulator (chi, rho, ssr), ward-based administration and the UUPS upgrade hook. Deployed as the implementation behind an ERC1967Proxy.",
+   "components": [
+    {
+     "name": "Rate accumulator",
+     "description": "Keeps the rate accumulator chi, the time of the last accrual rho and the savings rate ssr; drip() compounds chi to the current time and funds the yield accrued on the outstanding shares by sucking internal debt from the vow and exiting it as USDS into the vault.",
+     "entry_points": [
+      "drip()",
+      "chi()",
+      "rho()",
+      "ssr()"
+     ],
+     "state_variables": [
+      "chi",
+      "rho",
+      "ssr",
+      "totalSupply"
+     ],
+     "requirements": [
+      "The implementation must compound chi as ssr to the power of the elapsed seconds times the old chi, rounded down, whenever time has passed since rho, and must leave chi unchanged otherwise.",
+      "The implementation must set rho to the current time on every accrual and must never move rho or chi backwards.",
+      "The implementation must mint into the vault exactly the increase of the USDS value of the outstanding shares, and charge the same amount (in rad) as debt to the vow, and nothing to anyone else.",
+      "The implementation must let anyone call drip and must not let the result depend on the caller."
+     ],
+     "interactions": [
+      {
+       "target": "Vat",
+       "description": "Calls suck(vow, vault, diff*RAY) to create the internal USDS that backs the accrued yield and the matching sin on the vow."
+      },
+      {
+       "target": "UsdsJoin",
+       "description": "Calls exit(vault, diff) to turn the internal balance into USDS tokens held by the vault."
+      }
+     ]
+    },
+    {
+     "name": "ERC-4626 vault",
+     "description": "Converts between USDS assets and shares at the current accumulator, both in previews (which compute chi as of now from storage without writing it) and in deposit, mint, withdraw and redeem (which drip first), moving USDS between users and the vault.",
+     "entry_points": [
+      "deposit(uint256,address)",
+      "deposit(uint256,address,uint16)",
+      "mint(uint256,address)",
+      "mint(uint256,address,uint16)",
+      "withdraw(uint256,address,address)",
+      "redeem(uint256,address,address)",
+      "totalAssets()",
+      "convertToShares(uint256)",
+      "convertToAssets(uint256)",
+      "previewDeposit(uint256)",
+      "previewMint(uint256)",
+      "previewWithdraw(uint256)",
+      "previewRedeem(uint256)",
+      "maxDeposit(address)",
+      "maxMint(address)",
+      "maxWithdraw(address)",
+      "maxRedeem(address)",
+      "asset()"
+     ],
+     "state_variables": [
+      "totalSupply",
+      "balanceOf",
+      "allowance",
+      "chi",
+      "rho",
+      "ssr"
+     ],
+     "requirements": [
+      "The implementation must keep the USDS held by the vault at least equal to the USDS value of all shares at the stored accumulator.",
+      "The implementation must round every conversion in favour of the vault: deposit and redeem round the user's result down, mint and withdraw round the user's cost up.",
+      "The implementation must make each preview return exactly what the matching action would return if executed in the same block.",
+      "The implementation must report conversions that already include the yield accrued since the last drip, without requiring a drip.",
+      "The implementation must let a holder redeem their shares for USDS whenever the vault can fund the drip, and must not let third parties block it.",
+      "The implementation must respect allowances when a caller withdraws or redeems on behalf of an owner."
+     ],
+     "interactions": [
+      {
+       "target": "Rate accumulator",
+       "description": "Every state-changing entry point calls drip() first and uses its returned chi."
+      },
+      {
+       "target": "Usds",
+       "description": "Pulls USDS from the caller with transferFrom on deposit and mint, and sends USDS with transfer on withdraw and redeem."
+      }
+     ]
+    },
+    {
+     "name": "Share token (ERC-20 and permit)",
+     "description": "ERC-20 share accounting and approvals, plus EIP-2612 style permit with ECDSA signatures, or EIP-1271 contract signatures when the owner has code, over a domain separator computed on every call from the current chain id and address.",
+     "entry_points": [
+      "transfer(address,uint256)",
+      "transferFrom(address,address,uint256)",
+      "approve(address,uint256)",
+      "permit(address,address,uint256,uint256,bytes)",
+      "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "DOMAIN_SEPARATOR()",
+      "nonces(address)",
+      "balanceOf(address)",
+      "totalSupply()",
+      "allowance(address,address)"
+     ],
+     "state_variables": [
+      "totalSupply",
+      "balanceOf",
+      "allowance",
+      "nonces"
+     ],
+     "requirements": [
+      "The implementation must keep totalSupply equal to the sum of all balances.",
+      "The implementation must only set an allowance by permit when the owner signed the exact permit message, under the current domain separator and the owner's current nonce, and must consume the nonce.",
+      "The implementation must only consult EIP-1271 when the owner has code, and must accept a contract signature only when the call succeeds and returns the magic value.",
+      "The implementation must compute the domain separator from the current chain id and the contract's own address."
+     ],
+     "interactions": [
+      {
+       "target": "ERC-1271 signer",
+       "description": "Static-calls isValidSignature on an owner with code when the ECDSA check fails."
+      }
+     ]
+    },
+    {
+     "name": "Administration",
+     "description": "Ward-based access control: wards can add and remove wards and set the savings rate ssr through file, which requires the new rate to be at least RAY and the accumulator to be up to date (rho equal to now).",
+     "entry_points": [
+      "rely(address)",
+      "deny(address)",
+      "file(bytes32,uint256)",
+      "wards(address)"
+     ],
+     "state_variables": [
+      "wards",
+      "ssr",
+      "rho"
+     ],
+     "requirements": [
+      "The implementation must allow only wards to rely, deny, file and upgrade.",
+      "The implementation must accept only the parameter ssr in file, only values of at least RAY, and only when drip has already run in the current block, so a rate change never applies retroactively.",
+      "The implementation must not let any other function change wards or ssr."
+     ],
+     "interactions": [
+      {
+       "target": "Governance",
+       "description": "Wards call rely, deny and file."
+      }
+     ]
+    },
+    {
+     "name": "Upgradeability",
+     "description": "UUPS upgradeability: the implementation disables initializers in its constructor; the proxy is initialised once (setting chi, rho, ssr, the Vat permission for UsdsJoin and the first ward) and upgrades go through upgradeToAndCall guarded by the ward check in _authorizeUpgrade.",
+     "entry_points": [
+      "initialize()",
+      "upgradeToAndCall(address,bytes)",
+      "proxiableUUID()",
+      "getImplementation()"
+     ],
+     "state_variables": [
+      "Initializable storage (ERC-7201)",
+      "ERC-1967 implementation slot",
+      "wards",
+      "chi",
+      "rho",
+      "ssr"
+     ],
+     "requirements": [
+      "The implementation must allow initialize to succeed at most once per proxy and never on the implementation contract itself.",
+      "The implementation must make initialize set chi to RAY, ssr to RAY, rho to the current time and make the caller a ward.",
+      "The implementation must allow only wards to upgrade the implementation."
+     ],
+     "interactions": [
+      {
+       "target": "Vat",
+       "description": "initialize calls hope(usdsJoin) so UsdsJoin may move the vault's internal balance."
+      },
+      {
+       "target": "ERC1967Proxy",
+       "description": "The proxy delegates every call to the implementation; upgradeToAndCall rewrites the implementation slot."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "external_actors": [
+  {
+   "name": "Vat",
+   "role": "Maker/Sky CDP engine holding internal USDS (dai) and system debt (sin).",
+   "interface_path": "src/SUsds.sol (VatLike)",
+   "assumptions": [
+    "suck(u, v, rad) increases sin[u] and dai[v] by rad and succeeds when the vault is a ward of the Vat and nothing overflows.",
+    "move only moves internal balances with the source's permission (hope).",
+    "The Vat is live (shutdown is excluded by design, README)."
+   ]
+  },
+  {
+   "name": "UsdsJoin",
+   "role": "Adapter converting internal Vat USDS into USDS tokens.",
+   "interface_path": "src/SUsds.sol (UsdsJoinLike)",
+   "assumptions": [
+    "exit(usr, wad) moves wad*RAY internal USDS from the caller to the join and mints wad USDS to usr.",
+    "It is a ward of the Usds token.",
+    "vat() and usds() return the deployed Vat and Usds."
+   ]
+  },
+  {
+   "name": "Usds",
+   "role": "The underlying ERC-20 asset.",
+   "interface_path": "src/SUsds.sol (UsdsLike)",
+   "assumptions": [
+    "Standard ERC-20 transfer/transferFrom semantics that revert on failure.",
+    "Rejects transfers to the zero address and to itself."
+   ]
+  },
+  {
+   "name": "Vow",
+   "role": "System surplus/debt account that is charged for the savings yield.",
+   "interface_path": null,
+   "assumptions": [
+    "Only receives sin; never calls the vault."
+   ]
+  },
+  {
+   "name": "Governance",
+   "role": "Wards of the vault (Maker/Sky governance via the pause proxy).",
+   "interface_path": null,
+   "assumptions": [
+    "Trusted; sets ssr within the deployment bounds (RAY to about 100% APY)."
+   ]
+  },
+  {
+   "name": "ERC-1271 signer",
+   "role": "Contract account that validates signatures for permit.",
+   "interface_path": "src/SUsds.sol (IERC1271)",
+   "assumptions": [
+    "Arbitrary; may return anything or revert."
+   ]
+  },
+  {
+   "name": "ERC1967Proxy",
+   "role": "The proxy in front of the implementation; holds storage.",
+   "interface_path": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+   "assumptions": [
+    "Deployed with initialize() as its construction call (SUsdsDeploy), so initialisation is atomic."
+   ]
+  }
+ ]
+}

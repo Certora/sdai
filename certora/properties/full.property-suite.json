@@ -1,0 +1,1 @@
+{"imports": ["administration.property-suite.json", "erc-4626-vault.property-suite.json", "invariants.property-suite.json", "rate-accumulator.property-suite.json", "share-token-erc-20-and-permit.property-suite.json", "summary-soundness.property-suite.json", "upgradeability.property-suite.json"]}

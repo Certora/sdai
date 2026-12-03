@@ -1,0 +1,62 @@
+{
+ "component": {
+  "name": "Structural invariants",
+  "description": "Inductive sane-state facts about SUsds and the USDS token it holds that rule out infeasible starting states (supply accounting, initialization state, rate bounds, solvency)."
+ },
+ "properties": [
+  {
+   "id": "ssr_never_below_ray",
+   "sort": "invariant",
+   "description": "file(\"ssr\",data) reverts for every data < RAY. Once the proxy is initialized, ssr >= RAY holds in every reachable state. ssr changes only through initialize (which sets it to RAY) or through a ward's file(\"ssr\",\u00b7). (Involves: Admin / Wards & Parameter Filing, Initialization & UUPS Upgradeability.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "chi_at_least_ray_and_non_decreasing",
+   "sort": "invariant",
+   "description": "From initialize on, chi >= RAY after every operation. Across every entry point (drip, deposit, mint, withdraw, redeem, file, transfers, permit, rely, deny), the stored chi is never lower after a call than before it. (Involves: Savings Rate Accumulator (drip), Initialization & UUPS Upgradeability.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "vault_usds_covers_all_shares",
+   "sort": "invariant",
+   "description": "In every state where chi is current, usds.balanceOf(proxy) >= floor(totalSupply*chi/RAY). In every state, the vault's USDS balance plus what drip would mint now is >= convertToAssets(totalSupply). Consequences:\n- the sum of floor(balanceOf[u]*chi/RAY) over all holders never exceeds the vault's USDS balance;\n- the invariant holds across any sequence of drips at arbitrary times and any deposits, mints, withdrawals and redemptions. (Involves: Savings Rate Accumulator (drip), ERC-4626 Vault Logic, USDS Token, UsdsJoin.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "total_supply_equals_sum_of_balances",
+   "sort": "invariant",
+   "description": "totalSupply equals the sum of balanceOf over all accounts after every operation. (Involves: ERC-20 Share Token, ERC-4626 Vault Logic.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "inv_uninitialized_or_rates_at_least_ray",
+   "sort": "invariant",
+   "description": "Either the vault is uninitialized (chi == 0, ssr == 0 and no address is a ward) or both chi and ssr are at least RAY.",
+   "source": "added"
+  },
+  {
+   "id": "inv_wards_are_zero_or_one",
+   "sort": "invariant",
+   "description": "Every wards entry is 0 or 1.",
+   "source": "added"
+  },
+  {
+   "id": "inv_no_shares_at_zero_or_vault",
+   "sort": "invariant",
+   "description": "balanceOf[address(0)] == 0 and balanceOf[vault] == 0.",
+   "source": "added"
+  },
+  {
+   "id": "inv_vault_never_approves_usds",
+   "sort": "invariant",
+   "description": "The vault has a zero USDS allowance for every spender, so no one but the vault itself can move the vault's USDS.",
+   "source": "added"
+  },
+  {
+   "id": "inv_usds_supply_covers_balances",
+   "sort": "invariant",
+   "description": "The USDS totalSupply equals the sum of all USDS balances, so the vault's USDS balance never exceeds USDS totalSupply.",
+   "source": "added"
+  }
+ ]
+}

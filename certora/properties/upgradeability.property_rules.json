@@ -1,0 +1,68 @@
+{
+ "initialize_once_proxy_only_exact_state": {
+  "rules": ["initialize_sets_exact_state", "initialize_touches_only_its_fields", "initialize_reverts_once_initialized", "initialize_twice_reverts", "bare_initialize_always_reverts"],
+  "status": "formalized",
+  "note": "Exact post-state from fresh proxy storage (symbolic keys); from any state initialize only grants wards[msg.sender]; once _initialized != 0 any later call (proxy has code) reverts; on the bare implementation it always reverts (helper invariant bare_initializers_disabled). The 'construction' branch of OZ initializer (initialized==1 && code.length==0) only exists inside the proxy constructor, which makes exactly one delegatecall.",
+  "requires_invariants": ["upgradeability.spec:bare_initializers_disabled"]
+ },
+ "upgrade_requires_ward_and_proxy_context": {
+  "rules": ["upgradeToAndCall_requires_ward", "implementation_slot_changes_only_by_ward_upgrade", "bare_upgradeToAndCall_always_reverts", "proxiableUUID_reverts_when_delegated", "bare_never_delegatecalls"],
+  "status": "formalized",
+  "note": "Contexts distinguished by direct immutable access to UUPSUpgradeable.__self. delegatecall_hook_is_live (untagged) shows the DELEGATECALL hook fires.",
+  "requires_invariants": []
+ },
+ "getImplementation_matches_slot": {
+  "rules": ["getImplementation_returns_slot", "getImplementation_after_plain_upgrade", "getImplementation_after_upgrade_with_call"],
+  "status": "formalized",
+  "note": "getImplementation_after_upgrade_with_call is expected-to-fail (finding, by design/informational): with non-empty data the delegated newImpl code runs in the proxy context and can rewrite the slot (e.g. a chained upgradeToAndCall by the same ward).",
+  "requires_invariants": []
+ },
+ "upgrade_without_drip_retroactive_accrual": {
+  "rules": ["plain_upgrade_requires_current_accumulator", "upgrade_with_call_requires_current_accumulator"],
+  "status": "formalized",
+  "note": "Both expected-to-fail (finding): _authorizeUpgrade does not require rho == block.timestamp (unlike file('ssr')); a ward can upgrade with a stale accumulator. The equality of convertToAssets before/after is about the new implementation's code, outside the scene; its SUsds-side precondition (rho current at hand-over) is what is checked.",
+  "requires_invariants": []
+ },
+ "initialize_reverts_atomically_if_hope_fails": {
+  "rules": ["initialize_reverts_if_hope_reverts"],
+  "status": "formalized",
+  "note": "Vat.hope modelled as real VatMock.hope or a revert (ghost hopeRevertsG).",
+  "requires_invariants": []
+ },
+ "plain_upgrade_preserves_state": {
+  "rules": ["plain_upgrade_preserves_state"],
+  "status": "formalized",
+  "note": "Symbolic keys for every mapping; also Initializable flags; implementation slot becomes newImpl.",
+  "requires_invariants": []
+ },
+ "upgrade_rejects_non_uups_implementation": {
+  "rules": ["upgrade_rejects_non_uups_implementation"],
+  "status": "formalized",
+  "note": "newImpl.proxiableUUID modelled as arbitrary value or revert per callee; code size via EXTCODESIZE hook ghost.",
+  "requires_invariants": []
+ },
+ "upgrade_call_cannot_rerun_initialize": {
+  "rules": ["upgrade_with_initialize_call_reverts"],
+  "status": "formalized",
+  "note": "Sequence: upgrade steps before the delegatecall (upgradeToAndCall with empty data, value 0) then SUsds.initialize on the same storage with the original env (the delegatecalled SUsds-compatible initialize).",
+  "requires_invariants": ["upgradeability.spec:uninitialized_has_no_wards"]
+ },
+ "rho_never_in_future_and_monotonic": {
+  "rules": ["rho_never_in_future_and_monotonic", "plain_upgrade_preserves_state", "initialize_sets_exact_state"],
+  "status": "formalized",
+  "note": "Base: initialize sets rho = block.timestamp (initialize_sets_exact_state). Step: every entry point except upgradeToAndCall (parametric); upgradeToAndCall with empty data keeps rho (plain_upgrade_preserves_state). With non-empty data the delegated code is newImpl's; for an SUsds-compatible newImpl it is one of the entry points of the parametric rule. Assumes block.timestamp < 2^64.",
+  "requires_invariants": []
+ },
+ "bare_implementation_cannot_issue_shares": {
+  "rules": ["bare_implementation_cannot_issue_shares"],
+  "status": "formalized",
+  "note": "Assumes block.timestamp > 0. Relies on helper invariants bare_initializers_disabled and bare_vat_permission_never_granted (implementation never hope'd usdsJoin, so drip's usdsJoin.exit -> vat.move reverts).",
+  "requires_invariants": ["upgradeability.spec:bare_initializers_disabled", "upgradeability.spec:bare_vat_permission_never_granted"]
+ },
+ "upgrade_without_call_rejects_eth": {
+  "rules": ["upgrade_without_call_rejects_eth", "eth_balance_never_grows", "upgrade_with_call_eth_balance_never_grows"],
+  "status": "formalized",
+  "note": "upgrade_with_call_eth_balance_never_grows is expected-to-fail (finding, informational): upgradeToAndCall is payable and with non-empty data skips _checkNonPayable, so a ward can send ETH to the proxy.",
+  "requires_invariants": []
+ }
+}

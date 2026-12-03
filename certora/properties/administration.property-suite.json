@@ -1,0 +1,125 @@
+{
+ "component": {
+  "name": "Administration",
+  "description": "Ward-based access control: wards can add and remove wards and set the savings rate ssr through file, which requires the new rate to be at least RAY and the accumulator to be up to date (rho equal to now)."
+ },
+ "properties": [
+  {
+   "id": "drip_failure_must_not_lock_rate_changes",
+   "sort": "attack_vector",
+   "description": "rho advances only through a successful drip(), which calls vat.suck and usdsJoin.exit. file(\"ssr\") requires rho == block.timestamp. Suppose drip reverts while block.timestamp > rho, for example because:\n- the vault is no longer a Vat ward;\n- the hope is gone;\n- the Vat is caged;\n- the _rpow or product computation overflows.\nThen governance cannot change ssr, not even to RAY for shutdown, except by upgrade. Check: from every reachable state with block.timestamp > rho, a ward can make drip() followed by file(\"ssr\",RAY) succeed in one block. (Involves: Admin / Wards & Parameter Filing, Savings Rate Accumulator (drip), Vat, UsdsJoin, Governance PauseProxy.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "admin_functions_require_ward",
+   "sort": "safety_property",
+   "description": "rely(usr), deny(usr) and file(what,data) revert whenever wards[msg.sender] != 1 at call time, and a reverting call leaves wards and ssr unchanged. After a successful deny(u), every later call by u to rely, deny, file or upgradeToAndCall reverts until some ward calls rely(u) again. This includes the case where u denied itself. (Involves: Admin / Wards & Parameter Filing, Initialization & UUPS Upgradeability, Governance PauseProxy.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "same_block_round_trip_not_profitable",
+   "sort": "safety_property",
+   "description": "Within one block, consider any sequence of entries (deposit or mint, either overload) and exits (withdraw or redeem) by a caller, with any number of drip() calls and any file(\"ssr\") interleaved. The sequence never increases the caller's USDS plus the value of its shares at current chi. In particular:\n- deposit(a) then redeeming the received shares returns <= a;\n- mint(s) then withdrawing the paid assets burns >= s shares.\nA caller cannot sandwich a drip or a pending rate change to capture yield that accrued before its entry. (Involves: ERC-4626 Vault Logic, Savings Rate Accumulator (drip), Admin / Wards & Parameter Filing, USDS Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "accepted_ssr_keeps_drip_live",
+   "sort": "safety_property",
+   "description": "file accepts every ssr >= RAY with no upper bound. For no ssr value that file accepts may drip(), over the operational time horizon and at any reachable totalSupply, revert from overflow in _rpow(ssr,elapsed) or in the totalSupply*chi products. Such a revert would permanently block drip and with it:\n- deposit, mint, withdraw and redeem, which call drip first;\n- file, which requires a fresh drip.\nEither file bounds ssr, or every accepted value keeps drip computable. (Involves: Admin / Wards & Parameter Filing, Savings Rate Accumulator (drip), ERC-4626 Vault Logic, Governance PauseProxy.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "rate_change_not_retroactive",
+   "sort": "safety_property",
+   "description": "In the block where file(\"ssr\",x) succeeds, the following are identical before and after the call, for every s: chi, convertToAssets(s), previewRedeem(s), previewWithdraw and totalAssets(). At any later time t, the chi used by views and by drip equals chi_at_file * rpow(x, t - rho_at_file) / RAY. So the new rate applies only to time after the change. (Involves: Admin / Wards & Parameter Filing, Savings Rate Accumulator (drip), ERC-4626 Vault Logic.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "file_reachable_after_any_dripping_entrypoint",
+   "sort": "safety_property",
+   "description": "After any successful call in the current block to drip(), deposit (either overload), mint (either overload), withdraw or redeem, rho == block.timestamp. A ward's file(\"ssr\",x) with x>=RAY then succeeds in that same block. No path updates chi without also setting rho to the current time. (Involves: Savings Rate Accumulator (drip), Admin / Wards & Parameter Filing, ERC-4626 Vault Logic.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "unit_rate_mints_nothing",
+   "sort": "safety_property",
+   "description": "While ssr == RAY (from initialize until the init spell, or after a shutdown), drip() at any later timestamp leaves chi exactly unchanged, with diff == 0. The vault's USDS balance and the Vow's sin are unchanged, and only rho advances. Between initialize and the governance init spell, no party can make ssr differ from RAY or cause any Vat sin or USDS to be created. (Involves: Savings Rate Accumulator (drip), Initialization & UUPS Upgradeability, Vat, Vow, SUsds Init (governance spell library), Governance PauseProxy.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "deploy_leaves_owner_sole_ward",
+   "sort": "safety_property",
+   "description": "After SUsdsDeploy.deploy(deployer,owner,usdsJoin) returns:\n- the proxy has wards[owner]==1;\n- no other address is a ward, neither deployer nor the actual initializer (even if it differs from the deployer argument);\n- the implementation slot equals the returned implementation;\n- vow equals chainlog MCD_VOW;\n- vat and usds equal usdsJoin.vat() and usdsJoin.usds(). (Involves: Initialization & UUPS Upgradeability, Delegating Proxy, SUsds Deploy (L1), ScriptTools (dss-test), Deployer EOA, Chainlog.)",
+   "source": "property_generator",
+   "dropped": "About the SUsdsDeploy script library and ScriptTools (deploy/), not about SUsds code; outside the contract under verification."
+  },
+  {
+   "id": "init_spell_checks_and_succeeds",
+   "sort": "safety_property",
+   "description": "SUsdsInit.init reverts unless all of these hold:\n- RAY <= cfg.ssr <= RATES_ONE_HUNDRED_PCT;\n- version()==\"1\";\n- getImplementation()==sUsdsImp;\n- vat, usdsJoin, usds and vow equal the expected addresses.\nOn a correctly deployed instance it succeeds at any time after deploy, with any totalSupply minted in the meantime. It relies the vault on the Vat before drip. Afterwards ssr == cfg.ssr, rho == block.timestamp and chi == RAY. (Involves: SUsds Init (governance spell library), Savings Rate Accumulator (drip), Admin / Wards & Parameter Filing, Vat, Chainlog, Governance PauseProxy.)",
+   "source": "property_generator",
+   "dropped": "About the SUsdsInit governance spell library (deploy/), not about SUsds code; outside the contract under verification."
+  },
+  {
+   "id": "wards_change_only_via_rely_deny_initialize",
+   "sort": "invariant",
+   "description": "wards[u] is always 0 or 1. It changes only in three ways: rely(u) by a ward sets it to 1, deny(u) by a ward sets it to 0, and the single initialize() sets it to 1 for msg.sender. No ERC-20, ERC-4626, permit, drip or file function changes any wards entry. (Involves: Admin / Wards & Parameter Filing, Initialization & UUPS Upgradeability.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "rely_deny_exact_and_local",
+   "sort": "safety_property",
+   "description": "A successful rely(usr) leaves wards[usr]==1, and a successful deny(usr) leaves wards[usr]==0, whatever the prior value. Neither call changes:\n- wards[x] for any x != usr;\n- ssr, chi or rho;\n- totalSupply, any balanceOf, any allowance or any nonce;\n- the vault's USDS balance.\nAs a consequence, repeating either call is idempotent, the later of rely(u) and deny(u) decides wards[u], and calls on distinct users commute.",
+   "source": "property_generator"
+  },
+  {
+   "id": "admin_cannot_move_user_funds_without_upgrade",
+   "sort": "safety_property",
+   "description": "No call to rely, deny or file can change any user's balanceOf, any allowance, totalSupply or the vault's USDS balance. Only an upgrade can change these outside the user-facing ERC-20 and ERC-4626 flows. (Involves: Admin / Wards & Parameter Filing, USDS Token.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "file_ssr_requires_fresh_chi",
+   "sort": "safety_property",
+   "description": "file(\"ssr\",data) reverts whenever rho != block.timestamp. So a successful rate change is always preceded, in the same block, by an accrual of all elapsed time at the old rate. (Involves: Admin / Wards & Parameter Filing, Savings Rate Accumulator (drip), Governance PauseProxy.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "file_sets_exactly_ssr",
+   "sort": "safety_property",
+   "description": "A successful file(\"ssr\",data) sets ssr == data and changes nothing else: not chi, rho, totalSupply, any balanceOf, allowance or nonce, not wards, and not the vault's USDS balance or Vat dai. Repeating file(\"ssr\",x) in the same block leaves the same state as one call. A later file(\"ssr\",y) in the same block fully replaces x, leaving no accrual computed at x.",
+   "source": "property_generator"
+  },
+  {
+   "id": "file_succeeds_when_preconditions_hold",
+   "sort": "safety_property",
+   "description": "file(what,data) does not revert when all of these hold:\n- wards[msg.sender]==1;\n- what==\"ssr\";\n- data>=RAY;\n- rho==block.timestamp;\n- msg.value==0.\nNo other condition can block it: not chi, totalSupply, balances or any external contract's state. (Involves: Admin / Wards & Parameter Filing, Governance PauseProxy.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "rely_deny_always_succeed_for_ward",
+   "sort": "safety_property",
+   "description": "rely(usr) and deny(usr) do not revert when wards[msg.sender]==1 and msg.value==0, for any usr, including msg.sender, address(0) and address(this). Their success does not depend on rho, chi, the Vat or UsdsJoin. (Involves: Admin / Wards & Parameter Filing, Governance PauseProxy.)",
+   "source": "property_generator"
+  },
+  {
+   "id": "file_unknown_param_reverts",
+   "sort": "safety_property",
+   "description": "file(what,data) with what != \"ssr\" always reverts, even when called by a ward. It leaves ssr, chi, rho and wards unchanged.",
+   "source": "property_generator"
+  },
+  {
+   "id": "admin_events_emitted",
+   "sort": "safety_property",
+   "description": "Every successful call emits its event:\n- rely(usr) emits Rely(usr);\n- deny(usr) emits Deny(usr);\n- file(what,data) emits File(what,data) with the stored value.\nReverting calls emit none of these.",
+   "source": "property_generator",
+   "dropped": "Event emission is excluded from formal properties (Phase 4 hard rules)."
+  },
+  {
+   "id": "deny_cannot_remove_last_ward",
+   "sort": "safety_property",
+   "description": "A deny(usr) call never leaves the vault with no ward at all, so the ability to change ssr, add wards and upgrade is never lost.",
+   "source": "added"
+  }
+ ]
+}

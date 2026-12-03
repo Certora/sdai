@@ -1,0 +1,432 @@
+{
+ "zero_yield_exit_not_blocked_by_vat_auth": {
+  "rules": [
+   "zeroYieldRedeemNotBlockedByVatAuth",
+   "zeroYieldWithdrawNotBlockedByVatAuth"
+  ],
+  "status": "formalized",
+  "note": "Both rules expected-to-fail (FINDING): drip() calls vat.suck even for diff == 0 and suck is auth, so exits revert when the vault is not a Vat ward.",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "initial_exchange_rate_one_to_one": {
+  "rules": [
+   "initialRateOneToOne",
+   "firstDepositorCannotInflate"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": []
+ },
+ "donation_does_not_move_price": {
+  "rules": [
+   "donationDoesNotChangeViews",
+   "donationDoesNotChangeEntryPoints",
+   "donationDoesNotUnblockEntryPoints"
+  ],
+  "status": "formalized",
+  "note": "permit is covered under the deterministic ERC-1271 model (same model as share-token-erc-20-and-permit.spec). donationDoesNotChangeEntryPoints: a succeeding call still succeeds and leaves identical vault storage. donationDoesNotUnblockEntryPoints: on a solvent vault, a reverting call still reverts. Together they give equal revert status.",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray"
+  ]
+ },
+ "exits_not_blocked_by_vat_failure": {
+  "rules": [
+   "redeemNotBlockedByVatFailure",
+   "withdrawNotBlockedByVatFailure"
+  ],
+  "status": "formalized",
+  "note": "Both rules expected-to-fail (FINDING): exits always run drip(); a reverting vat.suck/usdsJoin.exit reverts the exit.",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "all_holders_exit_in_any_order": {
+  "rules": [
+   "holderFullRedeemSucceeds",
+   "holderFullRedeemSucceedsStrict",
+   "twoHoldersExitInAnyOrder"
+  ],
+  "status": "narrower",
+  "note": "VERIFIED rules (holderFullRedeemSucceeds, twoHoldersExitInAnyOrder) assume the premise vatJoinWontRevert from the property and the arithmetic premise dripFits: totalSupply*chi_now <= 2^256-1, rpow*chi <= 2^256-1 and rpow*RAY+RAY-1 <= 2^256-1. Left out: states where SUsds's own checked products overflow, which needs vault liabilities above about 1.16e32 USDS. The strict companion holderFullRedeemSucceedsStrict drops dripFits and keeps only rpowFits, because the rpowG summary cannot revert. It is expected to fail on that overflow: a low-severity finding, since exits freeze for good.",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "split_operations_no_gain": {
+  "rules": [
+   "splitDepositNoGain",
+   "splitRedeemNoGain",
+   "splitMintNoCheaper",
+   "splitWithdrawNoCheaper"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray"
+  ]
+ },
+ "exit_not_blockable_by_third_party": {
+  "rules": [
+   "exitNotBlockableByThirdParty",
+   "exitNotBlockableByThirdPartyWithdraw",
+   "exitNotBlockableByThirdPartyRedeem",
+   "exitNotBlockableByThirdPartyWithdrawBounded",
+   "exitNotBlockableByDonation",
+   "exitNotBlockableByThirdPartyRedeemBounded"
+  ],
+  "status": "narrower",
+  "note": "Induction step over one untrusted action in the same block. Rules: exitNotBlockableByThirdParty (parametric over all SUsds entry points; rely/deny/file/initialize filtered with reasons; redeem and withdraw are checked by the dedicated rules exitNotBlockableByThirdPartyRedeem and exitNotBlockableByThirdPartyWithdraw), plus the USDS donation rule. After the step there is no arithmetic premise, only vatJoinWontRevert (the property's own exception); two lemmas are asserted. Recorded as narrower because the rpowG summary never reverts, so the model cannot show an _rpow overflow revert of O's redeem after the step; O's success in S fixes the same rpowG value whenever rho is unchanged, so no real case is believed excluded. The dedicated strict rules exitNotBlockableByThirdPartyRedeem and exitNotBlockableByThirdPartyWithdraw are closed as expected-to-fail, prover limitation (TIMEOUT in every attempt). Their narrower companions exitNotBlockableByThirdPartyRedeemBounded and exitNotBlockableByThirdPartyWithdrawBounded add the dripFits arithmetic premise after the step and are VERIFIED (run 11, same spec as final run 10). So an attacker's redeem or withdraw is proven not to block O only within the dripFits range.",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "cross_path_equivalence": {
+  "rules": [
+   "mintOfPreviewDepositPullsAtMostAssets",
+   "depositOfPreviewMintMintsAtLeastShares",
+   "redeemOfPreviewWithdrawSendsAtLeastAssets",
+   "withdrawOfPreviewRedeemBurnsAtMostShares"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray"
+  ]
+ },
+ "same_block_entries_commute": {
+  "rules": [
+   "depositsCommute",
+   "redeemsCommute",
+   "depositAndRedeemCommute",
+   "dripFirstDoesNotChangeDeposit",
+   "dripFirstDoesNotChangeRedeem"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray"
+  ]
+ },
+ "max_functions_reflect_reverts": {
+  "rules": [
+   "maxDepositIsAchievable",
+   "maxMintIsAchievable",
+   "maxWithdrawZeroWhenWithdrawReverts",
+   "maxRedeemZeroWhenRedeemReverts"
+  ],
+  "status": "formalized",
+  "note": "All four rules expected-to-fail (FINDING): maxDeposit/maxMint return type(uint256).max which overflows deposit/mint; maxWithdraw/maxRedeem are > 0 while the exit reverts in vat.suck (vault not a ward). The 'maxDeposit/maxMint return 0 when drip reverts' case needs no separate rule: both are constant type(uint256).max, and the overflow finding shows the property fails in every state.",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "no_reentrancy_inconsistent_state": {
+  "rules": [
+   "noCallbackIntoVault",
+   "vaultStateConsistentAtUsdsCall",
+   "solvencyAfterEntryExit"
+  ],
+  "status": "formalized",
+  "note": "CALL/STATICCALL hooks: no callback into the vault; state final/consistent at the vault's USDS call; post-state solvency.",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "vault_usds_balance_exact_deltas": {
+  "rules": [
+   "vaultUsdsDeltaOnEntry",
+   "vaultUsdsDeltaOnExit",
+   "vaultUsdsDeltaOnDrip",
+   "vaultUsdsUnchangedByOtherEntryPoints",
+   "vaultNeverApprovesUsds"
+  ],
+  "status": "formalized",
+  "note": "Entry/exit deltas include drip's diff (computed from the pre-state); receiver == vault case is exit_to_vault_receiver_safe.",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "supply_changes_only_via_vault_entry_exit": {
+  "rules": [
+   "totalSupplyChangesOnlyViaEntryExit"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "non_owner_exit_consumes_allowance": {
+  "rules": [
+   "withdrawConsumesAllowance",
+   "redeemConsumesAllowance"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "exit_burns_only_owner_shares": {
+  "rules": [
+   "exitChangesOnlyOwnerState"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "entry_credits_only_receiver": {
+  "rules": [
+   "entryCreditsOnlyReceiver"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "entry_exit_rounding_favours_vault": {
+  "rules": [
+   "depositRoundingFavoursVault",
+   "mintRoundingFavoursVault",
+   "withdrawRoundingFavoursVault",
+   "redeemRoundingFavoursVault"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "zero_and_dust_ops_harmless": {
+  "rules": [
+   "noSharesForZeroAssets",
+   "noAssetsForZeroShares",
+   "zeroOpsMoveNoValue",
+   "dustDepositOnlyCallerLoses"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "previews_match_actions": {
+  "rules": [
+   "previewDepositMatchesDeposit",
+   "previewMintMatchesMint",
+   "previewWithdrawMatchesWithdraw",
+   "previewRedeemMatchesRedeem",
+   "previewsUnchangedByDrip",
+   "conversionsEqualPreviews"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray"
+  ]
+ },
+ "max_withdraw_redeem_achievable": {
+  "rules": [
+   "maxWithdrawAchievable",
+   "maxWithdrawAchievableStrict",
+   "maxRedeemAchievable",
+   "maxRedeemAchievableStrict"
+  ],
+  "status": "narrower",
+  "note": "VERIFIED rules (maxWithdrawAchievable, maxRedeemAchievable) assume vatJoinWontRevert (a property premise) and the dripFits arithmetic premise. Left out: states where totalSupply*chi_now or rpow*chi overflows, above about 1.16e32 USDS of liabilities. The strict companions maxWithdrawAchievableStrict and maxRedeemAchievableStrict have no dripFits and are expected to fail on SUsds's own checked overflow: a low-severity finding.",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "return_values_equal_effects": {
+  "rules": [
+   "depositReturnEqualsEffect",
+   "mintReturnEqualsEffect",
+   "withdrawReturnEqualsEffect",
+   "redeemReturnEqualsEffect"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "pricing_monotonic_in_amount": {
+  "rules": [
+   "redeemMonotonic",
+   "depositMonotonic",
+   "mintMonotonic",
+   "withdrawMonotonic"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": []
+ },
+ "share_recipient_validation_consistent": {
+  "rules": [
+   "invalidShareRecipientReverts",
+   "validShareRecipientIrrelevant",
+   "noSharesAtZeroOrVault"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": []
+ },
+ "referral_overloads_equivalent": {
+  "rules": [
+   "depositReferralEquivalent",
+   "mintReferralEquivalent"
+  ],
+  "status": "formalized",
+  "note": "Same revert behaviour, return value and full storage are proven. The event-emission clause (Referral(ref, r, assets, shares)) is out of scope: the Phase 4 hard rules exclude event emission from formal properties (orchestrator decision, round 2).",
+  "requires_invariants": []
+ },
+ "exit_to_vault_receiver_safe": {
+  "rules": [
+   "exitToVaultReceiverSafe"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ },
+ "total_assets_definition": {
+  "rules": [
+   "totalAssetsEqualsConvertedSupply",
+   "totalAssetsCoveredAfterDrip"
+  ],
+  "status": "formalized",
+  "note": "",
+  "requires_invariants": [
+   "invariants.spec:inv_no_shares_at_zero_or_vault",
+   "invariants.spec:inv_uninitialized_or_rates_at_least_ray",
+   "invariants.spec:inv_uninitialized_vault_cannot_drip",
+   "invariants.spec:inv_usds_supply_covers_balances",
+   "invariants.spec:ssr_never_below_ray",
+   "invariants.spec:total_supply_equals_sum_of_balances",
+   "invariants.spec:vault_usds_covers_all_shares"
+  ]
+ }
+}
