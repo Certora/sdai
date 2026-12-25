@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Formal verification report — SavingsDai</title>
+<style>
+:root {
+    --bg: #ffffff;
+    --fg: #1d2125;
+    --muted-fg: #5b6770;
+    --border: #e4e8ec;
+    --bg-card: #fafbfc;
+    --bg-pre: #f4f6f8;
+    --link: #1a73e8;
+    --ok-fg: #0a6b2a;
+    --ok-bg: #e6f6ec;
+    --bad-fg: #a8071a;
+    --bad-bg: #fde7e9;
+    --warn-fg: #8a5500;
+    --warn-bg: #fff1d6;
+    --info-fg: #054a8c;
+    --info-bg: #e3effb;
+    --muted-bg: #eef0f3;
+}
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    font-size: 14px;
+}
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 28px 48px;
+}
+.muted { color: var(--muted-fg); }
+header.report-head {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 16px;
+    margin-bottom: 28px;
+}
+header.report-head h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    font-weight: 600;
+}
+header.report-head .subtitle {
+    color: var(--muted-fg);
+    font-size: 13px;
+}
+.meta-grid {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 18px;
+    margin-top: 14px;
+    font-size: 13px;
+}
+.meta-grid dt {
+    color: var(--muted-fg);
+    font-weight: 500;
+    margin: 0;
+}
+.meta-grid dd {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 12.5px;
+    word-break: break-all;
+}
+.counts-label {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted-fg);
+}
+.counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+.count-chip {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 12.5px;
+    color: var(--muted-fg);
+    background: var(--bg-card);
+}
+.count-chip strong {
+    color: var(--fg);
+    margin-left: 4px;
+}
+section.prop, section.gaps {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+}
+section.prop h2, section.gaps h2 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+section.prop h2 .id {
+    color: var(--muted-fg);
+    font-weight: 500;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+section.prop .desc {
+    color: var(--fg);
+    margin: 8px 0 12px;
+}
+.badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.badge-ok    { color: var(--ok-fg);    background: var(--ok-bg); }
+.badge-bad   { color: var(--bad-fg);   background: var(--bad-bg); }
+.badge-warn  { color: var(--warn-fg);  background: var(--warn-bg); }
+.badge-info  { color: var(--info-fg);  background: var(--info-bg); }
+.badge-muted { color: var(--muted-fg); background: var(--muted-bg); }
+.findings-head { margin: 20px 0 12px; }
+.findings-head h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+section.finding {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--bad-fg);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+}
+section.finding h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.finding-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 12px;
+    color: var(--muted-fg);
+    margin-bottom: 10px;
+}
+.finding-meta code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 11.5px;
+    word-break: break-all;
+}
+.finding-meta a { color: var(--link); text-decoration: none; }
+.finding-meta a:hover { text-decoration: underline; }
+.finding-summary { margin: 0 0 12px; }
+dl.finding-body {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 16px;
+    margin: 0;
+    font-size: 13px;
+}
+dl.finding-body dt { color: var(--muted-fg); font-weight: 600; }
+dl.finding-body dd { margin: 0; white-space: pre-wrap; }
+table.rules {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+    font-size: 13px;
+}
+table.rules th, table.rules td {
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px;
+    vertical-align: top;
+}
+table.rules th {
+    color: var(--muted-fg);
+    font-weight: 500;
+    background: var(--bg);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+table.rules td.col-name {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 12.5px;
+    white-space: nowrap;
+    width: 1%;
+}
+table.rules td.col-status { white-space: nowrap; width: 1%; }
+table.rules td.col-link { width: 1%; white-space: nowrap; }
+table.rules td.col-link a { color: var(--link); text-decoration: none; font-size: 12px; }
+table.rules td.col-link a:hover { text-decoration: underline; }
+section.gaps h3 {
+    margin: 18px 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+section.gaps h3:first-of-type { margin-top: 8px; }
+section.gaps h4 {
+    margin: 14px 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+ul.claims { margin: 4px 0 0 18px; padding: 0; font-size: 13px; }
+ul.claims li { margin-bottom: 4px; }
+.finding {
+    margin-top: 6px;
+    padding: 4px 8px;
+    background: var(--bg-pre);
+    border-radius: 3px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+section.gaps .desc { color: var(--muted-fg); margin: 6px 0 12px; font-size: 13px; }
+section.gaps p.note { margin: 4px 0 8px; font-size: 13px; }
+section.gaps details { margin: 8px 0 14px; }
+section.gaps details > summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--muted-fg);
+    user-select: none;
+}
+code.unit {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    background: var(--bg-pre);
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+.sort-tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 3px;
+    background: var(--bg-pre);
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: var(--muted-fg);
+}
+footer.report-foot {
+    margin-top: 36px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted-fg);
+}
+.warnings {
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 14px 0;
+    font-size: 13px;
+}
+.warnings ul { margin: 4px 0 0 18px; padding: 0; }
+.warnings .refusal { white-space: pre-wrap; }
+a.badge { text-decoration: none; }
+section.gaps details { margin: 10px 0 18px; }
+section.gaps summary { cursor: pointer; font-size: 13px; color: var(--muted-fg); }
+pre.diff {
+    background: var(--bg-pre);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 0;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.45;
+}
+pre.diff .d-line { display: block; min-height: 1.45em; padding: 0 14px; }
+pre.diff .d-add  { background: var(--ok-bg);  color: var(--ok-fg); }
+pre.diff .d-del  { background: var(--bad-bg); color: var(--bad-fg); }
+pre.diff .d-hunk { background: var(--info-bg); color: var(--info-fg); }
+pre.diff .d-file { color: var(--muted-fg); font-weight: 600; }
+.md p { margin: 6px 0; }
+.md ol, .md ul { margin: 6px 0 6px 22px; padding: 0; }
+.md li { margin-bottom: 4px; }
+.md code {
+    background: var(--bg-pre);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+}
+.md pre {
+    background: var(--bg-pre);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 12px;
+}
+.md pre code { background: none; padding: 0; }
+.md-label { font-weight: 600; font-size: 13px; margin: 12px 0 2px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="report-head">
+  <h1>Formal verification report — SavingsDai</h1>
+  <div class="subtitle">
+    50 properties &middot;
+    66 CVL rules &middot;
+    7 high-level properties
+  </div>
+  <dl class="meta-grid">
+    <dt>Contract</dt><dd>SavingsDai</dd>
+    <dt>Run timestamp</dt><dd>2026-12-25T17:40:59.305809+00:00</dd>
+    <dt>Prover runs</dt>
+    <dd><a href="https://app.certora.com/orgs/certora/jobs/9d57c292-047c-4a7e-8ad4-e0878d202f3f/report" target="_blank" rel="noopener">certora/confs/deployment.conf</a><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">certora/confs/erc-20-share-token.conf</a><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">certora/confs/erc-4626-conversions.conf</a><a href="https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report" target="_blank" rel="noopener">certora/confs/erc-4626-operations-p1.conf</a><a href="https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report" target="_blank" rel="noopener">certora/confs/erc-4626-operations-p2.conf</a><a href="https://app.certora.com/orgs/certora/jobs/b1baebaf-b242-48bb-8c80-36dc908dfba9/report" target="_blank" rel="noopener">certora/confs/invariants.conf</a><a href="https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report" target="_blank" rel="noopener">certora/confs/permit.conf</a><a href="https://app.certora.com/orgs/certora/jobs/cd0ad8ac-9a66-4aff-9ee8-812e430138a5/report" target="_blank" rel="noopener">certora/confs/referral.conf</a>
+    </dd>
+  </dl>
+  <div class="counts-label">Rule outcomes:</div>
+  <div class="counts"><span class="count-chip"><span class="badge badge-ok">Verified</span><strong>65</strong></span><span class="count-chip"><span class="badge badge-bad">Violated</span><strong>1</strong></span>
+  </div>
+  <div class="counts-label">High-level property outcomes:</div>
+  <div class="counts"><span class="count-chip"><span class="badge badge-ok">Verified</span><strong>6</strong></span><span class="count-chip"><span class="badge badge-bad">Violated</span><strong>1</strong></span>
+  </div>
+</header>
+<div class="warnings"><strong>Coverage warnings:</strong>
+  <ul><li>Results-file scope: built 8 of 10 confs, the ones the verification results file lists.</li></ul>
+</div>
+<section class="findings-head">
+  <h2>Findings <span class="badge badge-bad">1</span></h2>
+  <div class="subtitle muted">Violated CVL rules surfaced as audit issues — fields follow the standard issue-submission format.</div>
+</section>
+<section class="finding">
+  <h3><span class="badge badge-muted">informational</span> Permit replay protection for ERC-1271 owners depends entirely on the owner wallet&#39;s digest validation</h3>
+  <div class="finding-meta"><span>rule <code>permit_replay_protection</code> in <code>certora/specs/permit.spec</code></span><a href="https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report" target="_blank" rel="noopener">prover run</a>
+  </div>
+  <p class="finding-summary">The permit replay-protection rule is violated through the ERC-1271 path. A second permit call with identical arguments succeeds because the owner contract&#39;s isValidSignature accepts the new digest. SavingsDai does advance the nonce and bind it into the digest, so replay protection only holds as far as the owner wallet refuses digests it did not sign.</p>
+  <dl class="finding-body"><dt>Severity rationale</dt><dd>Impact none &times; Likelihood low &mdash; The counterexample shows SavingsDai correctly incrementing the nonce and changing the digest. The second success comes solely from a havoced ERC-1271 response, which would require a permissive or misbehaving owner wallet. No token-level flaw puts funds at risk, and reaching the behaviour needs an unusual wallet configuration.</dd>
+    <dt>Impact</dt><dd>There is no exploitable defect in SavingsDai. A smart-contract-wallet owner whose isValidSignature accepts a signature blob regardless of digest can have the same signature bytes reused across permits. Any party could then re-set the allowance to the signed value after it has been spent or reduced. That risk comes from the wallet&#39;s own validation logic, which the owner controls, not from the token&#39;s nonce handling. ECDSA owners are unaffected.</dd>
+    <dt>Description</dt><dd>Both failing instantiations share one root cause and show the same trace.
+
+Owner 0x4e92 starts with nonce 19589. permit(owner=0x4e92, spender=0x7d72, value=14, deadline=15) is called with a 3-byte signature. Because the signature is not 65 bytes, _isValidSignature takes the ERC-1271 path: signer.staticcall(isValidSignature(digest, signature)) at SavingsDai.sol:381.
+
+- First call: the nonce is read (19589) and stored as 19590. The digest is 0x8e7f. The external check returns valid, and the allowance is set to 14.
+- Second call: the same arguments are repeated. The nonce moves 19590 → 19591 and the digest becomes 0x63ba. The external check again returns valid, so the call does not revert. The assertion `lastReverted` fails.
+
+The contract behaves as intended. The nonce is consumed and is part of the digest, so the two calls are checked against different messages. The second acceptance comes only from the owner contract (modelled by an unconstrained AUTO summary) approving the second digest.
+
+The property&#39;s own assumption is that the owner&#39;s signature validation accepts at most one digest per signature. That holds for ECDSA but is not enforced for contract signers, and the token cannot enforce it. The rule is therefore stronger than what SavingsDai can guarantee for ERC-1271 owners.</dd><dt>Attack path</dt><dd>1. The owner is a contract wallet whose isValidSignature returns the magic value for a given signature blob irrespective of digest.
+2. Anyone submits permit(owner, spender, 14, deadline, sig). The nonce advances and the allowance is set to 14.
+3. Anyone resubmits the identical call. A new digest is computed with the incremented nonce, the wallet still accepts it, and the allowance is set to 14 again.</dd><dt>Assumptions &amp; uncertainties</dt><dd>The counterexample relies on an AUTO/havoc summary of the external ERC-1271 call. A real wallet that validates digests correctly would reject the second call. The trace shows only the staticcall line of _isValidSignature, not its full structure. The finding is best treated as a specification gap or informational note about ERC-1271 trust. The rule should be restricted to the ECDSA path, or restated as &#34;each successful permit consumes exactly one nonce and binds it into the digest&#34;.</dd>
+  </dl>
+</section>
+<section class="prop" id="erc-20-share-token">
+  <h2><span class="id">erc-20-share-token</span> ERC-20 share token <span class="badge badge-ok">Verified</span></h2>
+  <p class="desc">The sDAI share ledger: balances, total supply, allowances, and the transfer/approve entry points that move shares between accounts.</p>
+  <table class="rules">
+    <thead><tr><th>Rule</th><th>Status</th><th>Description</th><th></th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="col-name">transfer_exact_and_supply_preserved<span class="muted">:6</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>A successful transfer(to, value) decreases the caller&#39;s balance and increases the receiver&#39;s balance by exactly value, leaves every other balance unchanged, and leaves totalSupply unchanged.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">transfer_rejects_zero_receiver<span class="muted">:29</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>A transfer to the zero address or to the SavingsDai contract itself reverts and changes no state.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">transfer_rejects_self_receiver<span class="muted">:40</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>A transfer to the zero address or to the SavingsDai contract itself reverts and changes no state.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">transfer_insufficient_balance_reverts_atomically<span class="muted">:51</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>A transfer of more shares than the caller holds reverts and changes no balance or totalSupply.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">transfer_to_self_is_accounting_neutral<span class="muted">:67</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>A successful transfer from an account to itself leaves that account&#39;s balance and totalSupply unchanged.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">transferFrom_exact_and_supply_preserved<span class="muted">:79</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>A successful transferFrom(from, to, value) decreases from&#39;s balance and increases to&#39;s balance by exactly value, leaves every other balance unchanged, and leaves totalSupply unchanged.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">transferFrom_finite_allowance_consumed_exactly<span class="muted">:98</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>When the caller is not from and from&#39;s allowance for the caller is finite, a successful transferFrom reduces that allowance by exactly value.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">transferFrom_infinite_allowance_unchanged<span class="muted">:113</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>When from&#39;s allowance for the caller is type(uint256).max, a successful transferFrom leaves it at type(uint256).max.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">transferFrom_self_consumes_no_allowance<span class="muted">:125</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>When the caller is from, transferFrom succeeds without consulting or changing any allowance, even when the allowance is zero.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">transferFrom_insufficient_allowance_reverts_atomically<span class="muted">:136</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>When the caller is not from and from&#39;s finite allowance for the caller is below value, transferFrom reverts and changes no balance, totalSupply or allowance.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">transfer_unrelated_balances_unchanged<span class="muted">:156</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>A transfer or transferFrom changes only the balances of the sender/from and the receiver; the balance of every other account is unchanged.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">transferFrom_unrelated_balances_unchanged<span class="muted">:166</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>A transfer or transferFrom changes only the balances of the sender/from and the receiver; the balance of every other account is unchanged.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">approve_replaces_only_callers_allowance<span class="muted">:175</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>approve(spender, value) sets the caller&#39;s allowance for spender to exactly value, leaves every other allowance unchanged, and changes no balance or totalSupply.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">increase_allowance_exact<span class="muted">:190</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>increaseAllowance(spender, addedValue) increases only the caller&#39;s allowance for spender by exactly addedValue and changes no balance or totalSupply.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">decrease_allowance_exact<span class="muted">:200</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>decreaseAllowance(spender, subtractedValue) reduces only the caller&#39;s allowance for spender by exactly subtractedValue, and reverts without changing state when the allowance is below subtractedValue.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">decrease_allowance_below_zero_reverts<span class="muted">:210</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>decreaseAllowance(spender, subtractedValue) reduces only the caller&#39;s allowance for spender by exactly subtractedValue, and reverts without changing state when the allowance is below subtractedValue.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Property coverage</h3>
+  <table class="rules">
+    <thead><tr><th>Property</th><th>Coverage</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>A successful transfer(to, value) decreases the caller&#39;s balance and increases the receiver&#39;s balance by exactly value, leaves every other balance unchanged, and leaves totalSupply unchanged.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A transfer to the zero address or to the SavingsDai contract itself reverts and changes no state.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A transfer of more shares than the caller holds reverts and changes no balance or totalSupply.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A successful transfer from an account to itself leaves that account&#39;s balance and totalSupply unchanged.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A successful transferFrom(from, to, value) decreases from&#39;s balance and increases to&#39;s balance by exactly value, leaves every other balance unchanged, and leaves totalSupply unchanged.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>When the caller is not from and from&#39;s allowance for the caller is finite, a successful transferFrom reduces that allowance by exactly value.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>When from&#39;s allowance for the caller is type(uint256).max, a successful transferFrom leaves it at type(uint256).max.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>When the caller is from, transferFrom succeeds without consulting or changing any allowance, even when the allowance is zero.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>When the caller is not from and from&#39;s finite allowance for the caller is below value, transferFrom reverts and changes no balance, totalSupply or allowance.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A transfer or transferFrom changes only the balances of the sender/from and the receiver; the balance of every other account is unchanged.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>approve(spender, value) sets the caller&#39;s allowance for spender to exactly value, leaves every other allowance unchanged, and changes no balance or totalSupply.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>increaseAllowance(spender, addedValue) increases only the caller&#39;s allowance for spender by exactly addedValue and changes no balance or totalSupply.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>decreaseAllowance(spender, subtractedValue) reduces only the caller&#39;s allowance for spender by exactly subtractedValue, and reverts without changing state when the allowance is below subtractedValue.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="prop" id="erc-4626-operations">
+  <h2><span class="id">erc-4626-operations</span> ERC-4626 operations <span class="badge badge-ok">Verified</span></h2>
+  <p class="desc">The four state-changing vault operations and the internal mint/burn path that pairs share creation with Pot join and share destruction with Pot exit.</p>
+  <table class="rules">
+    <thead><tr><th>Rule</th><th>Status</th><th>Description</th><th></th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="col-name">deposit_effects<span class="muted">:7</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>
+          <ul class="claims"><li>A successful deposit(assets, receiver) returns shares = floor(assets * RAY / chi), increases totalSupply and balanceOf[receiver] by exactly shares, increases the vault&#39;s Pot pie by exactly shares, and leaves every other share balance unchanged.</li><li>A successful deposit(assets, receiver) pulls exactly assets DAI from the caller and leaves SavingsDai holding no ERC-20 DAI from the operation: the DAI transfer in and the DaiJoin burn out cancel exactly.</li></ul>
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">mint_effects<span class="muted">:30</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>
+          <ul class="claims"><li>A successful mint(shares, receiver) returns assets = ceil(shares * chi / RAY), increases totalSupply and balanceOf[receiver] by exactly shares, increases the vault&#39;s Pot pie by exactly shares, and leaves every other share balance unchanged.</li><li>A successful mint(shares, receiver) pulls exactly assets DAI from the caller and leaves SavingsDai holding no ERC-20 DAI from the operation.</li></ul>
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">withdraw_effects<span class="muted">:51</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>
+          <ul class="claims"><li>A successful withdraw(assets, receiver, owner) burns shares = ceil(assets * RAY / chi), decreases totalSupply, balanceOf[owner] and the vault&#39;s Pot pie by exactly shares, and leaves every other share balance unchanged.</li><li>A successful withdraw(assets, receiver, owner) sends exactly assets ERC-20 DAI to receiver.</li></ul>
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">redeem_effects<span class="muted">:67</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>
+          <ul class="claims"><li>A successful redeem(shares, receiver, owner) burns exactly shares, decreases totalSupply, balanceOf[owner] and the vault&#39;s Pot pie by exactly shares, and leaves every other share balance unchanged.</li><li>A successful redeem(shares, receiver, owner) returns assets = floor(shares * chi / RAY) and sends exactly assets ERC-20 DAI to receiver.</li></ul>
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">deposit_zero_receiver_reverts<span class="muted">:83</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>deposit or mint to the zero address or to the SavingsDai contract itself reverts and changes no balance, totalSupply, allowance or Pot pie.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">deposit_self_receiver_reverts<span class="muted">:96</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>deposit or mint to the zero address or to the SavingsDai contract itself reverts and changes no balance, totalSupply, allowance or Pot pie.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">mint_zero_receiver_reverts<span class="muted">:109</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>deposit or mint to the zero address or to the SavingsDai contract itself reverts and changes no balance, totalSupply, allowance or Pot pie.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">mint_self_receiver_reverts<span class="muted">:122</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>deposit or mint to the zero address or to the SavingsDai contract itself reverts and changes no balance, totalSupply, allowance or Pot pie.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">withdraw_insufficient_balance_reverts<span class="muted">:135</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>withdraw or redeem whose owner holds fewer shares than the operation would burn reverts and changes no balance, totalSupply, allowance or Pot pie.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">redeem_insufficient_balance_reverts<span class="muted">:159</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>withdraw or redeem whose owner holds fewer shares than the operation would burn reverts and changes no balance, totalSupply, allowance or Pot pie.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">withdraw_delegated_allowance_consumed<span class="muted">:179</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>When the caller is not the owner, a successful withdraw or redeem consumes exactly the burned shares from the owner&#39;s finite allowance and leaves a type(uint256).max allowance unchanged; when the finite allowance is insufficient the call reverts and changes no state.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">withdraw_infinite_allowance_unchanged<span class="muted">:195</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>When the caller is not the owner, a successful withdraw or redeem consumes exactly the burned shares from the owner&#39;s finite allowance and leaves a type(uint256).max allowance unchanged; when the finite allowance is insufficient the call reverts and changes no state.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">withdraw_insufficient_allowance_reverts<span class="muted">:210</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>When the caller is not the owner, a successful withdraw or redeem consumes exactly the burned shares from the owner&#39;s finite allowance and leaves a type(uint256).max allowance unchanged; when the finite allowance is insufficient the call reverts and changes no state.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">redeem_delegated_allowance_consumed<span class="muted">:234</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>When the caller is not the owner, a successful withdraw or redeem consumes exactly the burned shares from the owner&#39;s finite allowance and leaves a type(uint256).max allowance unchanged; when the finite allowance is insufficient the call reverts and changes no state.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">redeem_infinite_allowance_unchanged<span class="muted">:247</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>When the caller is not the owner, a successful withdraw or redeem consumes exactly the burned shares from the owner&#39;s finite allowance and leaves a type(uint256).max allowance unchanged; when the finite allowance is insufficient the call reverts and changes no state.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">redeem_insufficient_allowance_reverts<span class="muted">:259</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>When the caller is not the owner, a successful withdraw or redeem consumes exactly the burned shares from the owner&#39;s finite allowance and leaves a type(uint256).max allowance unchanged; when the finite allowance is insufficient the call reverts and changes no state.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">deposit_unrelated_balance_unchanged<span class="muted">:280</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>Each vault operation changes only the named receiver&#39;s or owner&#39;s share balance; no other account&#39;s balance changes.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">mint_unrelated_balance_unchanged<span class="muted">:288</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>Each vault operation changes only the named receiver&#39;s or owner&#39;s share balance; no other account&#39;s balance changes.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">withdraw_unrelated_balance_unchanged<span class="muted">:296</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>Each vault operation changes only the named receiver&#39;s or owner&#39;s share balance; no other account&#39;s balance changes.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">redeem_unrelated_balance_unchanged<span class="muted">:304</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>Each vault operation changes only the named receiver&#39;s or owner&#39;s share balance; no other account&#39;s balance changes.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Property coverage</h3>
+  <table class="rules">
+    <thead><tr><th>Property</th><th>Coverage</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>A successful deposit(assets, receiver) returns shares = floor(assets * RAY / chi), increases totalSupply and balanceOf[receiver] by exactly shares, increases the vault&#39;s Pot pie by exactly shares, and leaves every other share balance unchanged.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A successful deposit(assets, receiver) pulls exactly assets DAI from the caller and leaves SavingsDai holding no ERC-20 DAI from the operation: the DAI transfer in and the DaiJoin burn out cancel exactly.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A successful mint(shares, receiver) returns assets = ceil(shares * chi / RAY), increases totalSupply and balanceOf[receiver] by exactly shares, increases the vault&#39;s Pot pie by exactly shares, and leaves every other share balance unchanged.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A successful mint(shares, receiver) pulls exactly assets DAI from the caller and leaves SavingsDai holding no ERC-20 DAI from the operation.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A successful withdraw(assets, receiver, owner) burns shares = ceil(assets * RAY / chi), decreases totalSupply, balanceOf[owner] and the vault&#39;s Pot pie by exactly shares, and leaves every other share balance unchanged.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A successful withdraw(assets, receiver, owner) sends exactly assets ERC-20 DAI to receiver.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A successful redeem(shares, receiver, owner) burns exactly shares, decreases totalSupply, balanceOf[owner] and the vault&#39;s Pot pie by exactly shares, and leaves every other share balance unchanged.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A successful redeem(shares, receiver, owner) returns assets = floor(shares * chi / RAY) and sends exactly assets ERC-20 DAI to receiver.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>deposit or mint to the zero address or to the SavingsDai contract itself reverts and changes no balance, totalSupply, allowance or Pot pie.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>withdraw or redeem whose owner holds fewer shares than the operation would burn reverts and changes no balance, totalSupply, allowance or Pot pie.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>When the caller is not the owner, a successful withdraw or redeem consumes exactly the burned shares from the owner&#39;s finite allowance and leaves a type(uint256).max allowance unchanged; when the finite allowance is insufficient the call reverts and changes no state.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Each vault operation changes only the named receiver&#39;s or owner&#39;s share balance; no other account&#39;s balance changes.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="prop" id="erc-4626-conversions">
+  <h2><span class="id">erc-4626-conversions</span> ERC-4626 conversions <span class="badge badge-ok">Verified</span></h2>
+  <p class="desc">The read-only value surface: asset identity, totalAssets, share/asset conversion, the four preview functions, and the max limits.</p>
+  <table class="rules">
+    <thead><tr><th>Rule</th><th>Status</th><th>Description</th><th></th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="col-name">convert_roundtrip_assets_no_gain<span class="muted">:6</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>At a nonzero effective rate, convertToAssets(convertToShares(assets)) &lt;= assets whenever the intermediate arithmetic does not overflow: a deposit-then-redeem round trip cannot return more assets than it consumed.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">convert_roundtrip_shares_no_gain<span class="muted">:16</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>At a nonzero effective rate, convertToShares(convertToAssets(shares)) &lt;= shares whenever the intermediate arithmetic does not overflow: a redeem-then-deposit round trip cannot return more shares than it consumed.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">deposit_preview_rounds_down<span class="muted">:25</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>previewDeposit(assets) and convertToShares(assets) round down: the result r satisfies r * chi &lt;= assets * RAY, so the depositor never receives shares worth more than the assets supplied.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">mint_preview_rounds_up<span class="muted">:33</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>previewMint(shares) rounds up: the result a satisfies a * RAY &gt;= shares * chi, so the minter never pays less than the current asset value of the requested shares.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">withdraw_preview_rounds_up<span class="muted">:41</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>previewWithdraw(assets) rounds up: the result s satisfies s * chi &gt;= assets * RAY, so the withdrawer never burns fewer shares than the assets are worth.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">redeem_preview_rounds_down<span class="muted">:49</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>previewRedeem(shares) and convertToAssets(shares) round down: the result a satisfies a * RAY &lt;= shares * chi, so the redeemer never receives more than the current asset value of the burned shares.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">previewDeposit_equals_convertToShares<span class="muted">:103</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>previewDeposit(assets) equals convertToShares(assets) and previewRedeem(shares) equals convertToAssets(shares).
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">previewRedeem_equals_convertToAssets<span class="muted">:108</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>previewDeposit(assets) equals convertToShares(assets) and previewRedeem(shares) equals convertToAssets(shares).
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">previewDeposit_matches_deposit<span class="muted">:57</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>With no external dependency change between the preview and the operation in the same transaction, previewDeposit equals the shares returned by deposit, previewMint equals the assets returned by mint, previewWithdraw equals the shares returned by withdraw, and previewRedeem equals the assets returned by redeem.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">previewMint_matches_mint<span class="muted">:64</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>With no external dependency change between the preview and the operation in the same transaction, previewDeposit equals the shares returned by deposit, previewMint equals the assets returned by mint, previewWithdraw equals the shares returned by withdraw, and previewRedeem equals the assets returned by redeem.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">previewWithdraw_matches_withdraw<span class="muted">:71</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>With no external dependency change between the preview and the operation in the same transaction, previewDeposit equals the shares returned by deposit, previewMint equals the assets returned by mint, previewWithdraw equals the shares returned by withdraw, and previewRedeem equals the assets returned by redeem.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">previewRedeem_matches_redeem<span class="muted">:78</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>With no external dependency change between the preview and the operation in the same transaction, previewDeposit equals the shares returned by deposit, previewMint equals the assets returned by mint, previewWithdraw equals the shares returned by withdraw, and previewRedeem equals the assets returned by redeem.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">view_drip_consistency_shares<span class="muted">:85</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>Projecting the Pot rate in convertToShares or convertToAssets immediately before a Pot drip gives the same conversion result immediately after the drip at the same timestamp, when the Pot computes its new chi with the same rpow arithmetic.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">view_drip_consistency_assets<span class="muted">:95</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>Projecting the Pot rate in convertToShares or convertToAssets immediately before a Pot drip gives the same conversion result immediately after the drip at the same timestamp, when the Pot computes its new chi with the same rpow arithmetic.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">total_assets_equals_convert_to_assets<span class="muted">:113</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>totalAssets() equals convertToAssets(totalSupply), so the reported asset value is exactly the value of all outstanding shares at the effective rate.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">max_deposit_is_unbounded<span class="muted">:118</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>maxDeposit(receiver) and maxMint(receiver) are type(uint256).max for every receiver; maxWithdraw(owner) equals convertToAssets(balanceOf[owner]); maxRedeem(owner) equals balanceOf[owner].
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">max_mint_is_unbounded<span class="muted">:123</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>maxDeposit(receiver) and maxMint(receiver) are type(uint256).max for every receiver; maxWithdraw(owner) equals convertToAssets(balanceOf[owner]); maxRedeem(owner) equals balanceOf[owner].
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">max_withdraw_is_owner_assets<span class="muted">:128</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>maxDeposit(receiver) and maxMint(receiver) are type(uint256).max for every receiver; maxWithdraw(owner) equals convertToAssets(balanceOf[owner]); maxRedeem(owner) equals balanceOf[owner].
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">max_redeem_is_owner_shares<span class="muted">:133</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>maxDeposit(receiver) and maxMint(receiver) are type(uint256).max for every receiver; maxWithdraw(owner) equals convertToAssets(balanceOf[owner]); maxRedeem(owner) equals balanceOf[owner].
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">asset_is_dai<span class="muted">:138</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>asset() returns the configured DAI address.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Property coverage</h3>
+  <table class="rules">
+    <thead><tr><th>Property</th><th>Coverage</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>At a nonzero effective rate, convertToAssets(convertToShares(assets)) &lt;= assets whenever the intermediate arithmetic does not overflow: a deposit-then-redeem round trip cannot return more assets than it consumed.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>At a nonzero effective rate, convertToShares(convertToAssets(shares)) &lt;= shares whenever the intermediate arithmetic does not overflow: a redeem-then-deposit round trip cannot return more shares than it consumed.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>previewDeposit(assets) and convertToShares(assets) round down: the result r satisfies r * chi &lt;= assets * RAY, so the depositor never receives shares worth more than the assets supplied.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>previewMint(shares) rounds up: the result a satisfies a * RAY &gt;= shares * chi, so the minter never pays less than the current asset value of the requested shares.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>previewWithdraw(assets) rounds up: the result s satisfies s * chi &gt;= assets * RAY, so the withdrawer never burns fewer shares than the assets are worth.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>previewRedeem(shares) and convertToAssets(shares) round down: the result a satisfies a * RAY &lt;= shares * chi, so the redeemer never receives more than the current asset value of the burned shares.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>previewDeposit(assets) equals convertToShares(assets) and previewRedeem(shares) equals convertToAssets(shares).</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>With no external dependency change between the preview and the operation in the same transaction, previewDeposit equals the shares returned by deposit, previewMint equals the assets returned by mint, previewWithdraw equals the shares returned by withdraw, and previewRedeem equals the assets returned by redeem.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Projecting the Pot rate in convertToShares or convertToAssets immediately before a Pot drip gives the same conversion result immediately after the drip at the same timestamp, when the Pot computes its new chi with the same rpow arithmetic.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>totalAssets() equals convertToAssets(totalSupply), so the reported asset value is exactly the value of all outstanding shares at the effective rate.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>maxDeposit(receiver) and maxMint(receiver) are type(uint256).max for every receiver; maxWithdraw(owner) equals convertToAssets(balanceOf[owner]); maxRedeem(owner) equals balanceOf[owner].</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>asset() returns the configured DAI address.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="prop" id="referral">
+  <h2><span class="id">referral</span> Referral <span class="badge badge-ok">Verified</span></h2>
+  <p class="desc">The referral overloads of deposit and mint, which add a Referral event without changing accounting.</p>
+  <table class="rules">
+    <thead><tr><th>Rule</th><th>Status</th><th>Description</th><th></th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="col-name">referral_deposit_effects<span class="muted">:7</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>deposit(assets, receiver, referral) produces exactly the same state changes and return value as the non-referral deposit(assets, receiver) for identical inputs and starting state: the same shares, the same supply/balance/Pot pie transition and the same DAI movement.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/cd0ad8ac-9a66-4aff-9ee8-812e430138a5/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">referral_mint_effects<span class="muted">:29</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>mint(shares, receiver, referral) produces exactly the same state changes and return value as the non-referral mint(shares, receiver) for identical inputs and starting state.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/cd0ad8ac-9a66-4aff-9ee8-812e430138a5/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Property coverage</h3>
+  <table class="rules">
+    <thead><tr><th>Property</th><th>Coverage</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>deposit(assets, receiver, referral) produces exactly the same state changes and return value as the non-referral deposit(assets, receiver) for identical inputs and starting state: the same shares, the same supply/balance/Pot pie transition and the same DAI movement.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>mint(shares, receiver, referral) produces exactly the same state changes and return value as the non-referral mint(shares, receiver) for identical inputs and starting state.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="prop" id="permit-eip-2612-eip-1271">
+  <h2><span class="id">permit-eip-2612-eip-1271</span> Permit (EIP-2612/EIP-1271) <span class="badge badge-bad">Violated</span></h2>
+  <p class="desc">Gasless share approval: the EIP-712 domain separator, the per-owner nonce, the two permit entry points, and ECDSA/EIP-1271 signature validation.</p>
+  <table class="rules">
+    <thead><tr><th>Rule</th><th>Status</th><th>Description</th><th></th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="col-name">permit_success_effects<span class="muted">:6</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>A successful permit(owner, spender, value, deadline, signature) sets allowance[owner][spender] to exactly value and increments nonces[owner] by exactly one without wrap, and changes no share balance or totalSupply.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">permit_failure_atomic<span class="muted">:20</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>A permit that reverts leaves nonces[owner], allowance[owner][spender], every share balance and totalSupply unchanged.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">permit_expired_reverts<span class="muted">:33</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>A permit with block.timestamp greater than deadline reverts and changes no state.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">permit_zero_owner_reverts<span class="muted">:45</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>A permit with owner equal to the zero address reverts and changes no state.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">permit_replay_protection<span class="muted">:63</span></td>
+        <td class="col-status"><span class="badge badge-bad">Violated</span></td>
+        <td>A signature accepted by permit cannot be accepted again in a second permit call with the same owner, spender, value, deadline and signature, because the first call advanced the owner&#39;s nonce, assuming the nonce does not wrap and the owner&#39;s signature validation accepts at most one digest per signature.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Property coverage</h3>
+  <table class="rules">
+    <thead><tr><th>Property</th><th>Coverage</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>A successful permit(owner, spender, value, deadline, signature) sets allowance[owner][spender] to exactly value and increments nonces[owner] by exactly one without wrap, and changes no share balance or totalSupply.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A permit that reverts leaves nonces[owner], allowance[owner][spender], every share balance and totalSupply unchanged.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A permit with block.timestamp greater than deadline reverts and changes no state.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A permit with owner equal to the zero address reverts and changes no state.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>A signature accepted by permit cannot be accepted again in a second permit call with the same owner, spender, value, deadline and signature, because the first call advanced the owner&#39;s nonce, assuming the nonce does not wrap and the owner&#39;s signature validation accepts at most one digest per signature.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="prop" id="deployment-and-immutable-dependencies">
+  <h2><span class="id">deployment-and-immutable-dependencies</span> Deployment and immutable dependencies <span class="badge badge-ok">Verified</span></h2>
+  <p class="desc">Construction and the four immutable Maker dependency addresses.</p>
+  <table class="rules">
+    <thead><tr><th>Rule</th><th>Status</th><th>Description</th><th></th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="col-name">immutable_dependencies<span class="muted">:166</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>vat, daiJoin, dai and pot never change after construction: no external method can alter any of the four dependency addresses.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/9d57c292-047c-4a7e-8ad4-e0878d202f3f/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Property coverage</h3>
+  <table class="rules">
+    <thead><tr><th>Property</th><th>Coverage</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>vat, daiJoin, dai and pot never change after construction: no external method can alter any of the four dependency addresses.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>After construction, vat equals the vat reported by daiJoin, dai equals the dai reported by daiJoin, and pot equals the constructor&#39;s pot argument.</td>
+        <td class="col-status"><span class="badge badge-bad">Uncovered</span></td>
+        <td>No rule in the project&#39;s specs is meant to establish this property.</td>
+      </tr>
+      <tr>
+        <td>After construction, deploymentChainId equals the block.chainid at which the contract was deployed, and the stored domain separator is the EIP-712 separator for that chain id.</td>
+        <td class="col-status"><span class="badge badge-bad">Uncovered</span></td>
+        <td>No rule in the project&#39;s specs is meant to establish this property.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="prop" id="structural-invariants">
+  <h2><span class="id">structural-invariants</span> Structural invariants <span class="badge badge-ok">Verified</span></h2>
+  <p class="desc">Sane-state facts that hold from construction and are preserved by every method, ruling out infeasible starting states such as a balance above totalSupply or a share supply that is not backed by Pot pie.</p>
+  <table class="rules">
+    <thead><tr><th>Rule</th><th>Status</th><th>Description</th><th></th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="col-name">share_pot_conservation<span class="muted">:20</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>At all times the total sDAI supply equals the vault&#39;s normalized Pot balance: totalSupply == pot.pie(address(SavingsDai)). Both are zero at construction; every share mint is paired with Pot.join(shares) and every share burn with Pot.exit(shares).
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/b1baebaf-b242-48bb-8c80-36dc908dfba9/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-name">share_ledger_conservation<span class="muted">:24</span></td>
+        <td class="col-status"><span class="badge badge-ok">Verified</span></td>
+        <td>At all times totalSupply equals the sum of all sDAI balances across all addresses. Transfers redistribute balances without changing the sum; mints and burns change the sum by exactly the shares created or destroyed.
+        </td>
+        <td class="col-link"><a href="https://app.certora.com/orgs/certora/jobs/b1baebaf-b242-48bb-8c80-36dc908dfba9/report" target="_blank" rel="noopener">prover run</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Property coverage</h3>
+  <table class="rules">
+    <thead><tr><th>Property</th><th>Coverage</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>At all times the total sDAI supply equals the vault&#39;s normalized Pot balance: totalSupply == pot.pie(address(SavingsDai)). Both are zero at construction; every share mint is paired with Pot.join(shares) and every share burn with Pot.exit(shares).</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>At all times totalSupply equals the sum of all sDAI balances across all addresses. Transfers redistribute balances without changing the sum; mints and burns change the sum by exactly the shares created or destroyed.</td>
+        <td class="col-status"><span class="badge badge-ok">Covered</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Every account&#39;s sDAI balance is at most totalSupply. This rules out infeasible states in which unchecked balance arithmetic or a burn of more shares than exist could be reached.</td>
+        <td class="col-status"><span class="badge badge-bad">Uncovered</span></td>
+        <td>No rule in the project&#39;s specs is meant to establish this property.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="gaps">
+  <h2>Formalization gaps</h2>
+  <h3>Rule feedback (19)</h3>
+  <table class="rules">
+    <thead><tr><th>Rule</th><th>Severity</th><th>Problem</th><th>Suggested fix</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/deployment.spec</span><div class="muted">conf <code class="unit">certora/confs/deployment.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/deployment.spec</span><div class="muted">conf <code class="unit">certora/confs/deployment.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/erc-20-share-token.spec</span><div class="muted">conf <code class="unit">certora/confs/erc-20-share-token.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/erc-20-share-token.spec</span><div class="muted">conf <code class="unit">certora/confs/erc-20-share-token.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/erc-4626-conversions.spec</span><div class="muted">conf <code class="unit">certora/confs/erc-4626-conversions.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/erc-4626-conversions.spec</span><div class="muted">conf <code class="unit">certora/confs/erc-4626-conversions.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/erc-4626-operations.spec</span><div class="muted">conf <code class="unit">certora/confs/erc-4626-operations-p1.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/erc-4626-operations.spec</span><div class="muted">conf <code class="unit">certora/confs/erc-4626-operations-p1.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/erc-4626-operations.spec</span><div class="muted">conf <code class="unit">certora/confs/erc-4626-operations-p2.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/erc-4626-operations.spec</span><div class="muted">conf <code class="unit">certora/confs/erc-4626-operations-p2.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/invariants.spec</span><div class="muted">conf <code class="unit">certora/confs/invariants.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/invariants.spec</span><div class="muted">conf <code class="unit">certora/confs/invariants.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/permit.spec</span><div class="muted">conf <code class="unit">certora/confs/permit.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/permit.spec</span><div class="muted">conf <code class="unit">certora/confs/permit.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/referral.spec</span><div class="muted">conf <code class="unit">certora/confs/referral.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">*<span class="muted"> in certora/specs/referral.spec</span><div class="muted">conf <code class="unit">certora/confs/referral.conf</code></div></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">optimistic-assumption</span> The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.</td>
+        <td>Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe.</td>
+      </tr>
+      <tr>
+        <td class="col-name">share_ledger_conservation<span class="muted"> in certora/specs/invariants.spec</span></td>
+        <td class="col-status"><span class="badge badge-info">info</span></td>
+        <td><span class="sort-tag">environment-assumes-away</span> The ghost behind this invariant is computed modulo 2^256: `gSumBalances = require_uint256((gSumBalances + newVal - oldVal + 2^256) % (2^256));`. The comment says this matches the unchecked balance arithmetic and that ghost and mathematical sum agree &#34;whenever no uint256 overflow occurs, which is the design&#39;s stated arithmetic-bound assumption&#34;. So the invariant `totalSupply == gSumBalances` proves only congruence modulo 2^256. The induction step also accepts states whose true sum of balances differs from `totalSupply` by a multiple of 2^256. In such a state an unchecked `balanceOf[to] += value` in `transfer`/`transferFrom`, or `balanceOf[receiver] + shares` in `_mint`, can wrap a balance without breaking the invariant. The assumption is stated in a comment, but it means the rule cannot by itself detect a wrapped (lost) balance.</td>
+        <td>Track the sum as a `mathint` ghost, `gSumBalances = gSumBalances + newVal - oldVal`, so the invariant states exact equality. If an arithmetic bound is needed, prove it as a separate invariant, e.g. `forall address a. balanceOf[a] &lt;= totalSupply`, rather than relying on modular arithmetic.</td>
+      </tr>
+      <tr>
+        <td class="col-name">referral_deposit_effects<span class="muted"> in certora/specs/referral.spec</span></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">environment-assumes-away</span> The rule asserts `gDaiBal[currentContract] == vaultDaiBefore, &#34;referral deposit must strand no DAI&#34;`, but it only tracks the ERC20 DAI ledger. The model drops the Vat internal DAI balance that sits between DaiJoin and Pot. `savingsDai.vat =&gt; vatHarness` is a no-op link. `daiJoinJoinImpl` only debits `gDaiBal[usr]` and does not credit vault Vat DAI (`assets*RAY` rad). `potJoinImpl` only bumps `gPotPie` and does not debit `shares*chi` rad. In the real system, `shares = assets*RAY/chi` rounds down, so `assets*RAY - shares*chi` rad (up to `chi-1` rad) stays stranded in the vault&#39;s Vat balance on every deposit. Because the model ignores that balance, the &#39;strand no DAI&#39; assertion cannot see it.</td>
+        <td>Add a ghost for the vault&#39;s Vat DAI balance (rad). Credit it `wad*RAY` in the DaiJoin.join summary and debit it `shares*chi` in Pot.join, failing when the balance would go negative. Then assert the exact residual, or prove it is zero, or record the dust bound as a separate rule with its source.</td>
+      </tr>
+      <tr>
+        <td class="col-name">referral_mint_effects<span class="muted"> in certora/specs/referral.spec</span></td>
+        <td class="col-status"><span class="badge badge-warn">warning</span></td>
+        <td><span class="sort-tag">environment-assumes-away</span> Same gap as the deposit rule. `assert gDaiBal[currentContract] == vaultDaiBefore, &#34;referral mint must strand no DAI&#34;` looks only at the ERC20 DAI ghost. The Vat-level transfer is assumed away: `savingsDai.vat =&gt; vatHarness` is a no-op, `daiJoinJoinImpl` does not credit the vault Vat DAI, and `potJoinImpl` does not debit `shares*chi` rad. With `assets = divup(shares*chi, RAY)`, the vault receives `assets*RAY` rad but the Pot takes only `shares*chi`. The excess, up to RAY-1 rad, is stranded in the Vat and is invisible to the rule.</td>
+        <td>Model the vault&#39;s Vat DAI balance in the DaiJoin.join and Pot.join summaries. Then assert what is left in the Vat after mint, either strictly zero or a separately stated and sourced dust bound.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+<section class="gaps" id="spec-coverage">
+  <h2>Spec coverage</h2>
+  <h3>Conf coverage (7 specs)</h3>
+  <table class="rules">
+    <thead><tr><th>Spec</th><th>Status</th><th>Confs</th><th>Unchecked before completion</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code class="unit">certora/specs/deployment.spec</code></td>
+        <td class="col-status"><span class="badge badge-ok">Complete</span></td>
+        <td><code class="unit">certora/confs/deployment.conf</code></td>
+        <td><span class="muted">—</span>
+        </td>
+      </tr>
+      <tr>
+        <td><code class="unit">certora/specs/erc-20-share-token.spec</code></td>
+        <td class="col-status"><span class="badge badge-ok">Complete</span></td>
+        <td><code class="unit">certora/confs/erc-20-share-token.conf</code></td>
+        <td><span class="muted">—</span>
+        </td>
+      </tr>
+      <tr>
+        <td><code class="unit">certora/specs/erc-4626-conversions.spec</code></td>
+        <td class="col-status"><span class="badge badge-ok">Complete</span></td>
+        <td><code class="unit">certora/confs/erc-4626-conversions.conf</code></td>
+        <td><span class="muted">—</span>
+        </td>
+      </tr>
+      <tr>
+        <td><code class="unit">certora/specs/erc-4626-operations.spec</code></td>
+        <td class="col-status"><span class="badge badge-ok">Complete</span></td>
+        <td><code class="unit">certora/confs/erc-4626-operations-p1.conf</code>, <code class="unit">certora/confs/erc-4626-operations-p2.conf</code></td>
+        <td><span class="muted">—</span>
+        </td>
+      </tr>
+      <tr>
+        <td><code class="unit">certora/specs/invariants.spec</code></td>
+        <td class="col-status"><span class="badge badge-ok">Complete</span></td>
+        <td><code class="unit">certora/confs/invariants.conf</code></td>
+        <td><span class="muted">—</span>
+        </td>
+      </tr>
+      <tr>
+        <td><code class="unit">certora/specs/permit.spec</code></td>
+        <td class="col-status"><span class="badge badge-ok">Complete</span></td>
+        <td><code class="unit">certora/confs/permit.conf</code></td>
+        <td><span class="muted">—</span>
+        </td>
+      </tr>
+      <tr>
+        <td><code class="unit">certora/specs/referral.spec</code></td>
+        <td class="col-status"><span class="badge badge-ok">Complete</span></td>
+        <td><code class="unit">certora/confs/referral.conf</code></td>
+        <td><span class="muted">—</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="report-foot">
+  Coverage: 66 CVL rules across 7 high-level properties
+  (2–13 properties each).
+  Coverage complete: <strong>Yes</strong>.
+</footer>
+
+</div>
+</body>
+</html>

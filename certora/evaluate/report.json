@@ -1,0 +1,2673 @@
+{
+  "schema_version": "3.11",
+  "backend": "prover",
+  "run_mode": "evaluate",
+  "prioritization": null,
+  "deprioritized": [],
+  "active_plugins": [],
+  "contract_name": "SavingsDai",
+  "run_timestamp_utc": "2026-12-25T17:40:59.305809+00:00",
+  "prover_links": {
+    "certora/confs/deployment.conf": "https://app.certora.com/orgs/certora/jobs/9d57c292-047c-4a7e-8ad4-e0878d202f3f/report",
+    "certora/confs/erc-20-share-token.conf": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+    "certora/confs/erc-4626-conversions.conf": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+    "certora/confs/erc-4626-operations-p1.conf": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report",
+    "certora/confs/erc-4626-operations-p2.conf": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report",
+    "certora/confs/invariants.conf": "https://app.certora.com/orgs/certora/jobs/b1baebaf-b242-48bb-8c80-36dc908dfba9/report",
+    "certora/confs/permit.conf": "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report",
+    "certora/confs/referral.conf": "https://app.certora.com/orgs/certora/jobs/cd0ad8ac-9a66-4aff-9ee8-812e430138a5/report"
+  },
+  "properties": [
+    {
+      "sort": "safety_property",
+      "description": "A successful transfer(to, value) decreases the caller's balance and increases the receiver's balance by exactly value, leaves every other balance unchanged, and leaves totalSupply unchanged.",
+      "title": "transfer_exact_and_supply_preserved",
+      "component": "ERC-20 share token",
+      "rule_refs": [
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "transfer_exact_and_supply_preserved"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "The rule checks that the sender's balance goes down and the receiver's goes up by exactly value (or stays the same on a self-transfer), and that totalSupply is unchanged. It never checks a third account's balance. Its conservation `require` only excludes prestates where the unchecked addition would wrap.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "The rule never checks that 'every other balance is unchanged'. No balanceOf[other] assertion exists for transfer (SavingsDai.sol:151-164) in the rule mapped to this property."
+        }
+      },
+      "rank": 23
+    },
+    {
+      "sort": "safety_property",
+      "description": "A transfer to the zero address or to the SavingsDai contract itself reverts and changes no state.",
+      "title": "transfer_rejects_invalid_receiver",
+      "component": "ERC-20 share token",
+      "rule_refs": [
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "transfer_rejects_zero_receiver"
+        ],
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "transfer_rejects_self_receiver"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "Both rules call transfer@withrevert, one with to == 0 and one with to == currentContract. Each asserts lastReverted and that the sender's balance and totalSupply are unchanged. This matches the require at SavingsDai.sol:152.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 44
+    },
+    {
+      "sort": "safety_property",
+      "description": "A transfer of more shares than the caller holds reverts and changes no balance or totalSupply.",
+      "title": "transfer_insufficient_balance_reverts_atomically",
+      "component": "ERC-20 share token",
+      "rule_refs": [
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "transfer_insufficient_balance_reverts_atomically"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "Using @withrevert with balance < value, the rule asserts the call reverts and that both balances and totalSupply are unchanged. The valid-receiver `require` only sets aside receivers that already revert at SavingsDai.sol:152, so the claim still holds for them.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 27
+    },
+    {
+      "sort": "safety_property",
+      "description": "A successful transfer from an account to itself leaves that account's balance and totalSupply unchanged.",
+      "title": "transfer_to_self_is_accounting_neutral",
+      "component": "ERC-20 share token",
+      "rule_refs": [
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "transfer_to_self_is_accounting_neutral"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "The rule runs a successful transfer(sender, value) and asserts the sender's balance and totalSupply are unchanged. The balance `require` only restates the success condition at SavingsDai.sol:154.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 28
+    },
+    {
+      "sort": "safety_property",
+      "description": "A successful transferFrom(from, to, value) decreases from's balance and increases to's balance by exactly value, leaves every other balance unchanged, and leaves totalSupply unchanged.",
+      "title": "transferFrom_exact_and_supply_preserved",
+      "component": "ERC-20 share token",
+      "rule_refs": [
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "transferFrom_exact_and_supply_preserved"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "The rule checks that from loses and to gains exactly value (no change when from == to), and that totalSupply is unchanged. It never checks any other account's balance.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "The rule never checks that 'every other balance is unchanged'. No balanceOf[other] assertion exists for transferFrom (SavingsDai.sol:166-190) in the rule mapped to this property."
+        }
+      },
+      "rank": 24
+    },
+    {
+      "sort": "safety_property",
+      "description": "When the caller is not from and from's allowance for the caller is finite, a successful transferFrom reduces that allowance by exactly value.",
+      "title": "transferFrom_finite_allowance_consumed_exactly",
+      "component": "ERC-20 share token",
+      "rule_refs": [
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "transferFrom_finite_allowance_consumed_exactly"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "With caller != from, a finite allowance and a successful call, the rule asserts allowance[from][caller] == allowed - value. Its `require`s restate the success conditions at SavingsDai.sol:167-174.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 29
+    },
+    {
+      "sort": "safety_property",
+      "description": "When from's allowance for the caller is type(uint256).max, a successful transferFrom leaves it at type(uint256).max.",
+      "title": "transferFrom_infinite_allowance_unchanged",
+      "component": "ERC-20 share token",
+      "rule_refs": [
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "transferFrom_infinite_allowance_unchanged"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "The rule asserts that a max allowance stays max after a successful transferFrom, but only when caller != from. The claim also covers caller == from, which the contract allows.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "`require caller != from` drops the case where the caller is from and allowance[from][from] == max. The contract accepts that case, since it skips the allowance branch at SavingsDai.sol:172, so this rule never asserts it."
+        }
+      },
+      "rank": 45
+    },
+    {
+      "sort": "safety_property",
+      "description": "When the caller is from, transferFrom succeeds without consulting or changing any allowance, even when the allowance is zero.",
+      "title": "transferFrom_self_consumes_no_allowance",
+      "component": "ERC-20 share token",
+      "rule_refs": [
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "transferFrom_self_consumes_no_allowance"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "The rule calls transferFrom without @withrevert, so it checks only successful runs. It asserts only that allowance[caller][caller] is unchanged. It never proves that the call succeeds when the allowance is zero, and never checks any other allowance slot.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "The claim 'succeeds even when the allowance is zero' is not established, because there is no @withrevert or lastReverted check. 'Changes no allowance' is checked only for the slot allowance[caller][caller]."
+        }
+      },
+      "rank": 46
+    },
+    {
+      "sort": "safety_property",
+      "description": "When the caller is not from and from's finite allowance for the caller is below value, transferFrom reverts and changes no balance, totalSupply or allowance.",
+      "title": "transferFrom_insufficient_allowance_reverts_atomically",
+      "component": "ERC-20 share token",
+      "rule_refs": [
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "transferFrom_insufficient_allowance_reverts_atomically"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "Using @withrevert with caller != from and a finite allowance below value, the rule asserts the call reverts and that the allowance, both balances and totalSupply are unchanged. The balance and receiver `require`s only set aside calls that already revert at SavingsDai.sol:167-169.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 25
+    },
+    {
+      "sort": "safety_property",
+      "description": "A transfer or transferFrom changes only the balances of the sender/from and the receiver; the balance of every other account is unchanged.",
+      "title": "transfer_unrelated_balances_unchanged",
+      "component": "ERC-20 share token",
+      "rule_refs": [
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "transfer_unrelated_balances_unchanged"
+        ],
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "transferFrom_unrelated_balances_unchanged"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "For an account that is neither sender/from nor to, both rules assert its balance is unchanged after a successful transfer or transferFrom. That covers both entry points named in the claim.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 30
+    },
+    {
+      "sort": "safety_property",
+      "description": "approve(spender, value) sets the caller's allowance for spender to exactly value, leaves every other allowance unchanged, and changes no balance or totalSupply.",
+      "title": "approve_replaces_only_callers_allowance",
+      "component": "ERC-20 share token",
+      "rule_refs": [
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "approve_replaces_only_callers_allowance"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "The rule asserts the caller's allowance for spender is set to exactly value, any other allowance slot is unchanged, totalSupply is unchanged and the caller's own balance is unchanged. Other accounts' balances are never checked.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "The claim says no balance changes, but only balanceOf[caller] is asserted. Other accounts' balances are not checked after approve (SavingsDai.sol:192-198)."
+        }
+      },
+      "rank": 34
+    },
+    {
+      "sort": "safety_property",
+      "description": "increaseAllowance(spender, addedValue) increases only the caller's allowance for spender by exactly addedValue and changes no balance or totalSupply.",
+      "title": "increase_allowance_exact",
+      "component": "ERC-20 share token",
+      "rule_refs": [
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "increase_allowance_exact"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "The rule asserts only that allowance[caller][spender] goes up by exactly addedValue. It does not check that other allowances, any balance or totalSupply are unchanged.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "The rule leaves out 'only the caller's allowance' (no other allowance slot is checked) and 'changes no balance or totalSupply' (neither is asserted) for increaseAllowance (SavingsDai.sol:200-207)."
+        }
+      },
+      "rank": 41
+    },
+    {
+      "sort": "safety_property",
+      "description": "decreaseAllowance(spender, subtractedValue) reduces only the caller's allowance for spender by exactly subtractedValue, and reverts without changing state when the allowance is below subtractedValue.",
+      "title": "decrease_allowance_exact_and_below_zero_reverts",
+      "component": "ERC-20 share token",
+      "rule_refs": [
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "decrease_allowance_exact"
+        ],
+        [
+          "certora/specs/erc-20-share-token.spec",
+          "decrease_allowance_below_zero_reverts"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "decrease_allowance_exact asserts the allowance drops by exactly subtractedValue. decrease_allowance_below_zero_reverts uses @withrevert to assert the call reverts when the allowance is below subtractedValue. No rule checks that other allowance slots are unchanged.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "No assertion covers the 'only the caller's allowance' part. No other allowance slot is checked after decreaseAllowance (SavingsDai.sol:209-220)."
+        }
+      },
+      "rank": 42
+    },
+    {
+      "sort": "safety_property",
+      "description": "A successful deposit(assets, receiver) returns shares = floor(assets * RAY / chi), increases totalSupply and balanceOf[receiver] by exactly shares, increases the vault's Pot pie by exactly shares, and leaves every other share balance unchanged.",
+      "title": "deposit_shares_and_effects",
+      "component": "ERC-4626 operations",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "deposit_effects"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "deposit_effects asserts shares == floor(assets*RAY/chi), and that totalSupply, balanceOf[receiver] and gPotPie each grow by exactly shares. It never asserts that other accounts' share balances stay unchanged.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "The rule never asserts the 'every other share balance unchanged' part of the claim. That check is in deposit_unrelated_balance_unchanged, which is not mapped to this property. The Pot pie effect relies on the author's justified model of Pot.join (pot.sol:154-165), which could not be checked against the real code."
+        }
+      },
+      "rank": 10
+    },
+    {
+      "sort": "safety_property",
+      "description": "A successful deposit(assets, receiver) pulls exactly assets DAI from the caller and leaves SavingsDai holding no ERC-20 DAI from the operation: the DAI transfer in and the DaiJoin burn out cancel exactly.",
+      "title": "deposit_moves_all_supplied_dai",
+      "component": "ERC-4626 operations",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "deposit_effects"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "deposit_effects asserts that the caller's DAI drops by exactly assets and the vault's DAI balance is unchanged. That is the transfer in (SavingsDai.sol:227) and the DaiJoin burn (SavingsDai.sol:228) cancelling exactly.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 16
+    },
+    {
+      "sort": "safety_property",
+      "description": "A successful mint(shares, receiver) returns assets = ceil(shares * chi / RAY), increases totalSupply and balanceOf[receiver] by exactly shares, increases the vault's Pot pie by exactly shares, and leaves every other share balance unchanged.",
+      "title": "mint_assets_and_effects",
+      "component": "ERC-4626 operations",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "mint_effects"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "mint_effects asserts assets == ceil(shares*chi/RAY), and that totalSupply, balanceOf[receiver] and gPotPie each grow by exactly shares. It never asserts that other accounts' share balances stay unchanged.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "The rule never asserts the 'every other share balance unchanged' part of the claim. That check is in mint_unrelated_balance_unchanged, which is not mapped to this property."
+        }
+      },
+      "rank": 11
+    },
+    {
+      "sort": "safety_property",
+      "description": "A successful mint(shares, receiver) pulls exactly assets DAI from the caller and leaves SavingsDai holding no ERC-20 DAI from the operation.",
+      "title": "mint_moves_all_supplied_dai",
+      "component": "ERC-4626 operations",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "mint_effects"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "mint_effects asserts that the caller's DAI drops by exactly the returned assets and the vault's DAI balance is unchanged, which is exactly the claim.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 17
+    },
+    {
+      "sort": "safety_property",
+      "description": "A successful withdraw(assets, receiver, owner) burns shares = ceil(assets * RAY / chi), decreases totalSupply, balanceOf[owner] and the vault's Pot pie by exactly shares, and leaves every other share balance unchanged.",
+      "title": "withdraw_shares_and_effects",
+      "component": "ERC-4626 operations",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "withdraw_effects"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "withdraw_effects asserts shares == ceil(assets*RAY/chi), and that totalSupply, balanceOf[owner] and gPotPie each fall by exactly shares. It does not assert that other accounts' balances stay unchanged.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "The rule never asserts the 'every other share balance unchanged' part of the claim. That check is in withdraw_unrelated_balance_unchanged, which is not mapped to this property."
+        }
+      },
+      "rank": 9
+    },
+    {
+      "sort": "safety_property",
+      "description": "A successful withdraw(assets, receiver, owner) sends exactly assets ERC-20 DAI to receiver.",
+      "title": "withdraw_sends_assets_to_receiver",
+      "component": "ERC-4626 operations",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "withdraw_effects"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "withdraw_effects asserts that gDaiBal[receiver] grows by exactly assets on a successful withdraw. This relies on the author's justified model of DaiJoin.exit (join.sol:164-174).",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 21
+    },
+    {
+      "sort": "safety_property",
+      "description": "A successful redeem(shares, receiver, owner) burns exactly shares, decreases totalSupply, balanceOf[owner] and the vault's Pot pie by exactly shares, and leaves every other share balance unchanged.",
+      "title": "redeem_shares_and_effects",
+      "component": "ERC-4626 operations",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "redeem_effects"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "redeem_effects asserts that totalSupply, balanceOf[owner] and gPotPie each fall by exactly shares. It does not assert that other accounts' balances stay unchanged.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "The rule never asserts the 'every other share balance unchanged' part of the claim. That check is in redeem_unrelated_balance_unchanged, which is not mapped to this property."
+        }
+      },
+      "rank": 12
+    },
+    {
+      "sort": "safety_property",
+      "description": "A successful redeem(shares, receiver, owner) returns assets = floor(shares * chi / RAY) and sends exactly assets ERC-20 DAI to receiver.",
+      "title": "redeem_sends_assets_to_receiver",
+      "component": "ERC-4626 operations",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "redeem_effects"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "redeem_effects asserts assets == floor(shares*chi/RAY) and that gDaiBal[receiver] grows by exactly assets, matching the claim.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 18
+    },
+    {
+      "sort": "safety_property",
+      "description": "deposit or mint to the zero address or to the SavingsDai contract itself reverts and changes no balance, totalSupply, allowance or Pot pie.",
+      "title": "deposit_mint_invalid_receiver_reverts_atomically",
+      "component": "ERC-4626 operations",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "deposit_zero_receiver_reverts"
+        ],
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "deposit_self_receiver_reverts"
+        ],
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "mint_zero_receiver_reverts"
+        ],
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "mint_self_receiver_reverts"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "Four rules call deposit and mint @withrevert with receiver 0 and receiver currentContract, and each asserts lastReverted. The revert comes from the require at SavingsDai.sol:225. A revert rolls back all storage and ghosts, so balances and allowances are unchanged even where the rules do not assert them explicitly.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 40
+    },
+    {
+      "sort": "safety_property",
+      "description": "withdraw or redeem whose owner holds fewer shares than the operation would burn reverts and changes no balance, totalSupply, allowance or Pot pie.",
+      "title": "withdraw_redeem_insufficient_balance_reverts_atomically",
+      "component": "ERC-4626 operations",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "withdraw_insufficient_balance_reverts"
+        ],
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "redeem_insufficient_balance_reverts"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "Both rules assert revert and no state change when balanceOf[owner] is below the shares needed, but only under require caller == owner. A delegated caller facing a shortfall is never asserted, although the contract allows such calls: _burn checks the balance at SavingsDai.sol:243 for every caller.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "Because of `require caller == owner`, the rules do not cover a third party (msg.sender != owner) whose owner has too few shares. The contract does not exclude this case; it reverts only through the balance check at SavingsDai.sol:243, which runs before the allowance check at SavingsDai.sol:248. The chi > 0 premise only drops the path where the division itself reverts."
+        }
+      },
+      "rank": 19
+    },
+    {
+      "sort": "safety_property",
+      "description": "When the caller is not the owner, a successful withdraw or redeem consumes exactly the burned shares from the owner's finite allowance and leaves a type(uint256).max allowance unchanged; when the finite allowance is insufficient the call reverts and changes no state.",
+      "title": "delegated_withdraw_redeem_allowance",
+      "component": "ERC-4626 operations",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "withdraw_delegated_allowance_consumed"
+        ],
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "withdraw_infinite_allowance_unchanged"
+        ],
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "withdraw_insufficient_allowance_reverts"
+        ],
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "redeem_delegated_allowance_consumed"
+        ],
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "redeem_infinite_allowance_unchanged"
+        ],
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "redeem_insufficient_allowance_reverts"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "For a caller other than the owner, on both withdraw and redeem, the rules assert three things. A finite allowance drops by exactly the burned shares, and a max_uint256 allowance is unchanged. An insufficient finite allowance makes the call revert (@withrevert, lastReverted) with no state change. The sufficient-balance premise only isolates the allowance check at SavingsDai.sol:248; with a short balance, the call reverts earlier at SavingsDai.sol:243.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 14
+    },
+    {
+      "sort": "safety_property",
+      "description": "Each vault operation changes only the named receiver's or owner's share balance; no other account's balance changes.",
+      "title": "operations_change_only_named_balances",
+      "component": "ERC-4626 operations",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "deposit_unrelated_balance_unchanged"
+        ],
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "mint_unrelated_balance_unchanged"
+        ],
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "withdraw_unrelated_balance_unchanged"
+        ],
+        [
+          "certora/specs/erc-4626-operations.spec",
+          "redeem_unrelated_balance_unchanged"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "For each of deposit, mint, withdraw and redeem, a rule asserts that the balance of any account other than the named receiver or owner is unchanged after a successful call. The referral overloads delegate to these functions (SavingsDai.sol deposit/mint with uint16 referral).",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 22
+    },
+    {
+      "sort": "safety_property",
+      "description": "At a nonzero effective rate, convertToAssets(convertToShares(assets)) <= assets whenever the intermediate arithmetic does not overflow: a deposit-then-redeem round trip cannot return more assets than it consumed.",
+      "title": "convert_roundtrip_assets_no_gain",
+      "component": "ERC-4626 conversions",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "convert_roundtrip_assets_no_gain"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "Under chi > 0, the rule calls convertToShares and then convertToAssets and asserts back <= assets. Default non-reverting semantics leave out only the overflow paths, and the claim excludes those itself.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 2
+    },
+    {
+      "sort": "safety_property",
+      "description": "At a nonzero effective rate, convertToShares(convertToAssets(shares)) <= shares whenever the intermediate arithmetic does not overflow: a redeem-then-deposit round trip cannot return more shares than it consumed.",
+      "title": "convert_roundtrip_shares_no_gain",
+      "component": "ERC-4626 conversions",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "convert_roundtrip_shares_no_gain"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "Under chi > 0, the rule calls convertToAssets and then convertToShares and asserts back <= shares, which is the claim on non-overflowing paths.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 3
+    },
+    {
+      "sort": "safety_property",
+      "description": "previewDeposit(assets) and convertToShares(assets) round down: the result r satisfies r * chi <= assets * RAY, so the depositor never receives shares worth more than the assets supplied.",
+      "title": "deposit_preview_rounds_down",
+      "component": "ERC-4626 conversions",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "deposit_preview_rounds_down"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "The rule asserts previewDeposit(assets) * chi <= assets * RAY, with chi being the same projected rate the contract computes. previewDeposit simply returns convertToShares(assets) (src/SavingsDai.sol:295), so the bound covers convertToShares as well. A zero chi makes the division revert (src/SavingsDai.sol:281), so the chi > 0 requirement only mirrors the contract.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 4
+    },
+    {
+      "sort": "safety_property",
+      "description": "previewMint(shares) rounds up: the result a satisfies a * RAY >= shares * chi, so the minter never pays less than the current asset value of the requested shares.",
+      "title": "mint_preview_rounds_up",
+      "component": "ERC-4626 conversions",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "mint_preview_rounds_up"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "The rule asserts previewMint(shares) * RAY >= shares * chi, with chi being the projected rate the contract computes (src/SavingsDai.sol:315-316). When chi is 0 the claim is trivially true, so the chi > 0 requirement drops nothing.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 5
+    },
+    {
+      "sort": "safety_property",
+      "description": "previewWithdraw(assets) rounds up: the result s satisfies s * chi >= assets * RAY, so the withdrawer never burns fewer shares than the assets are worth.",
+      "title": "withdraw_preview_rounds_up",
+      "component": "ERC-4626 conversions",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "withdraw_preview_rounds_up"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "The rule asserts previewWithdraw(assets) * chi >= assets * RAY, which matches _divup(assets*RAY, chi) (src/SavingsDai.sol:337). A zero chi reverts in the division.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 6
+    },
+    {
+      "sort": "safety_property",
+      "description": "previewRedeem(shares) and convertToAssets(shares) round down: the result a satisfies a * RAY <= shares * chi, so the redeemer never receives more than the current asset value of the burned shares.",
+      "title": "redeem_preview_rounds_down",
+      "component": "ERC-4626 conversions",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "redeem_preview_rounds_down"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "The rule asserts previewRedeem(shares) * RAY <= shares * chi. previewRedeem returns convertToAssets(shares) (src/SavingsDai.sol:351), so the bound covers convertToAssets as well.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 7
+    },
+    {
+      "sort": "safety_property",
+      "description": "previewDeposit(assets) equals convertToShares(assets) and previewRedeem(shares) equals convertToAssets(shares).",
+      "title": "previews_match_conversions",
+      "component": "ERC-4626 conversions",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "previewDeposit_equals_convertToShares"
+        ],
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "previewRedeem_equals_convertToAssets"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "The two rules assert previewDeposit == convertToShares and previewRedeem == convertToAssets for arbitrary inputs under the same env.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 36
+    },
+    {
+      "sort": "safety_property",
+      "description": "With no external dependency change between the preview and the operation in the same transaction, previewDeposit equals the shares returned by deposit, previewMint equals the assets returned by mint, previewWithdraw equals the shares returned by withdraw, and previewRedeem equals the assets returned by redeem.",
+      "title": "preview_matches_operation",
+      "component": "ERC-4626 conversions",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "previewDeposit_matches_deposit"
+        ],
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "previewMint_matches_mint"
+        ],
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "previewWithdraw_matches_withdraw"
+        ],
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "previewRedeem_matches_redeem"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "Each of the four rules calls the preview and then the operation with the same env and asserts the return values are equal. That is the claim for a successful operation in the same transaction with no external change in between.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 20
+    },
+    {
+      "sort": "safety_property",
+      "description": "Projecting the Pot rate in convertToShares or convertToAssets immediately before a Pot drip gives the same conversion result immediately after the drip at the same timestamp, when the Pot computes its new chi with the same rpow arithmetic.",
+      "title": "view_drip_consistency",
+      "component": "ERC-4626 conversions",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "view_drip_consistency_shares"
+        ],
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "view_drip_consistency_assets"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "deposit(e, 0, receiver) triggers pot.drip() when block.timestamp > rho (src/SavingsDai.sol:299). The rules assert that convertToShares and convertToAssets are unchanged across that drip at the same timestamp. The model's drip uses the same gRpow lookup as the view code, which is exactly the claim's condition that the Pot uses the same rpow arithmetic. That model of the Pot rests on the author's description and could not be checked against the Pot code.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 15
+    },
+    {
+      "sort": "safety_property",
+      "description": "totalAssets() equals convertToAssets(totalSupply), so the reported asset value is exactly the value of all outstanding shares at the effective rate.",
+      "title": "total_assets_formula",
+      "component": "ERC-4626 conversions",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "total_assets_equals_convert_to_assets"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "The rule asserts totalAssets() == convertToAssets(totalSupply) directly.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 37
+    },
+    {
+      "sort": "safety_property",
+      "description": "maxDeposit(receiver) and maxMint(receiver) are type(uint256).max for every receiver; maxWithdraw(owner) equals convertToAssets(balanceOf[owner]); maxRedeem(owner) equals balanceOf[owner].",
+      "title": "max_limits",
+      "component": "ERC-4626 conversions",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "max_deposit_is_unbounded"
+        ],
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "max_mint_is_unbounded"
+        ],
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "max_withdraw_is_owner_assets"
+        ],
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "max_redeem_is_owner_shares"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "The four rules assert each of the claimed equalities for an arbitrary receiver or owner: maxDeposit == max_uint256, maxMint == max_uint256, maxWithdraw == convertToAssets(balanceOf[owner]) and maxRedeem == balanceOf[owner].",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 43
+    },
+    {
+      "sort": "safety_property",
+      "description": "asset() returns the configured DAI address.",
+      "title": "asset_identity",
+      "component": "ERC-4626 conversions",
+      "rule_refs": [
+        [
+          "certora/specs/erc-4626-conversions.spec",
+          "asset_is_dai"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "The rule asserts that asset() equals the contract's dai() getter, which is the configured DAI address (src/SavingsDai.sol:270-271).",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 50
+    },
+    {
+      "sort": "safety_property",
+      "description": "deposit(assets, receiver, referral) produces exactly the same state changes and return value as the non-referral deposit(assets, receiver) for identical inputs and starting state: the same shares, the same supply/balance/Pot pie transition and the same DAI movement.",
+      "title": "referral_deposit_equivalence",
+      "component": "Referral",
+      "rule_refs": [
+        [
+          "certora/specs/referral.spec",
+          "referral_deposit_effects"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "The rule pins the referral deposit's return value (assets*RAY/chi), totalSupply, balanceOf[receiver], Pot pie, caller DAI and vault DAI. These are exactly the components the claim lists, and the formulas are what the plain deposit computes (src/SavingsDai.sol:298-302), which the referral overload calls directly (src/SavingsDai.sol:304-307). The Vat-dust remark is true, but the dust is the same for both overloads, so it does not affect the equivalence.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 31
+    },
+    {
+      "sort": "safety_property",
+      "description": "mint(shares, receiver, referral) produces exactly the same state changes and return value as the non-referral mint(shares, receiver) for identical inputs and starting state.",
+      "title": "referral_mint_equivalence",
+      "component": "Referral",
+      "rule_refs": [
+        [
+          "certora/specs/referral.spec",
+          "referral_mint_effects"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "The rule pins the referral mint's return value (divup(shares*chi, RAY)), totalSupply, balanceOf[receiver], Pot pie, caller DAI and vault DAI to what the plain mint computes (src/SavingsDai.sol:319-323). It never runs the plain mint(shares, receiver) for comparison, and it checks no other state, but the claim is \"exactly the same state changes\".",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "The rule checks only the return value, totalSupply, balanceOf[receiver], gPotPie, gDaiBal[caller] and gDaiBal[vault]. It does not check that the referral overload (src/SavingsDai.sol:325-328) leaves all other state untouched, such as other holders' balances and allowances. It also never compares against a run of mint(shares, receiver) from the same storage."
+        }
+      },
+      "rank": 32
+    },
+    {
+      "sort": "safety_property",
+      "description": "A successful permit(owner, spender, value, deadline, signature) sets allowance[owner][spender] to exactly value and increments nonces[owner] by exactly one without wrap, and changes no share balance or totalSupply.",
+      "title": "permit_success_sets_allowance_and_increments_nonce",
+      "component": "Permit (EIP-2612/EIP-1271)",
+      "rule_refs": [
+        [
+          "certora/specs/permit.spec",
+          "permit_success_effects"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "On a successful permit, the rule asserts allowance[owner][spender]==value, nonces[owner]==before+1 (it requires the nonce is not max_uint256, which matches the claim's 'without wrap'), and that balanceOf[owner] and totalSupply are unchanged. The claim says no share balance changes, but only the owner's balance is checked.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "Only balanceOf[owner] is checked. Balances of other accounts, such as the spender, are never compared, so 'changes no share balance' is only partly asserted. permit (src/SavingsDai.sol:389-419) writes only nonces and allowance, so the risk is low."
+        }
+      },
+      "rank": 33
+    },
+    {
+      "sort": "safety_property",
+      "description": "A permit that reverts leaves nonces[owner], allowance[owner][spender], every share balance and totalSupply unchanged.",
+      "title": "permit_failure_atomic",
+      "component": "Permit (EIP-2612/EIP-1271)",
+      "rule_refs": [
+        [
+          "certora/specs/permit.spec",
+          "permit_failure_atomic"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "The rule calls permit@withrevert and asserts that if the call reverted, nonces[owner], allowance[owner][spender], balanceOf[owner] and totalSupply are unchanged. The claim covers every share balance, but only the owner's is asserted.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "'Every share balance' is checked only as balanceOf[owner]. Other accounts' balances are not compared after a reverted permit (a revert rolls back all state, so the gap carries no real risk)."
+        }
+      },
+      "rank": 38
+    },
+    {
+      "sort": "safety_property",
+      "description": "A permit with block.timestamp greater than deadline reverts and changes no state.",
+      "title": "permit_expired_reverts",
+      "component": "Permit (EIP-2612/EIP-1271)",
+      "rule_refs": [
+        [
+          "certora/specs/permit.spec",
+          "permit_expired_reverts"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "With e.block.timestamp > deadline, the rule calls permit@withrevert and asserts lastReverted, which matches the require at src/SavingsDai.sol:396. A reverted call rolls back all state, so 'changes no state' follows, and the nonce and allowance checks confirm it.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 39
+    },
+    {
+      "sort": "safety_property",
+      "description": "A permit with owner equal to the zero address reverts and changes no state.",
+      "title": "permit_zero_owner_reverts",
+      "component": "Permit (EIP-2612/EIP-1271)",
+      "rule_refs": [
+        [
+          "certora/specs/permit.spec",
+          "permit_zero_owner_reverts"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "The rule calls permit@withrevert with owner=0 and asserts that it reverts and leaves the allowance and nonce unchanged. Its require timestamp<=deadline only leaves out calls that already revert at the deadline check (src/SavingsDai.sol:396, also covered by permit_expired_reverts). The zero-owner check is at src/SavingsDai.sol:397.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 35
+    },
+    {
+      "sort": "safety_property",
+      "description": "A signature accepted by permit cannot be accepted again in a second permit call with the same owner, spender, value, deadline and signature, because the first call advanced the owner's nonce, assuming the nonce does not wrap and the owner's signature validation accepts at most one digest per signature.",
+      "title": "permit_replay_protection",
+      "component": "Permit (EIP-2612/EIP-1271)",
+      "rule_refs": [
+        [
+          "certora/specs/permit.spec",
+          "permit_replay_protection"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "The rule calls permit once successfully, then calls it again with the same arguments and asserts that the second call reverts. It does not encode the claim's premise that the owner's signature validation accepts at most one digest per signature: ecrecover and the EIP-1271 staticcall in _isValidSignature (src/SavingsDai.sol:362-387) are left unconstrained. So it asserts something stronger than the claim.",
+          "vacuity_risk": false,
+          "property_status": "not_proven",
+          "status_note": "permit_replay_protection is VIOLATED by a counterexample in which signature validation accepts the same signature for two different digests (nonce n and n+1). The claim's premise excludes this case, so it is a limitation of the verification setup, not a contract bug. No other rule is mapped to this property. The nonce increment that changes the digest (src/SavingsDai.sol:400) is proven separately by permit_success_effects."
+        }
+      },
+      "rank": 26
+    },
+    {
+      "sort": "safety_property",
+      "description": "vat, daiJoin, dai and pot never change after construction: no external method can alter any of the four dependency addresses.",
+      "title": "immutable_dependencies",
+      "component": "Deployment and immutable dependencies",
+      "rule_refs": [
+        [
+          "certora/specs/deployment.spec",
+          "immutable_dependencies"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "The parametric rule calls any external method f and asserts that vat(), daiJoin(), dai() and pot() return the same values before and after, which covers all four addresses and every method. That matches the claim, and the contract declares all four as `immutable` (src/SavingsDai.sol:69-72). The `links` entry that points vat to VatHarness does not touch the values being compared.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 47
+    },
+    {
+      "sort": "safety_property",
+      "description": "After construction, vat equals the vat reported by daiJoin, dai equals the dai reported by daiJoin, and pot equals the constructor's pot argument.",
+      "title": "constructor_derives_dependencies",
+      "component": "Deployment and immutable dependencies",
+      "rule_refs": [],
+      "coverage": {
+        "status": "uncovered",
+        "reason": "No rule in the project's specs is meant to establish this property.",
+        "added_by_evaluator": false,
+        "faithfulness": null
+      },
+      "rank": 48
+    },
+    {
+      "sort": "safety_property",
+      "description": "After construction, deploymentChainId equals the block.chainid at which the contract was deployed, and the stored domain separator is the EIP-712 separator for that chain id.",
+      "title": "deployment_chain_id_recorded",
+      "component": "Deployment and immutable dependencies",
+      "rule_refs": [],
+      "coverage": {
+        "status": "uncovered",
+        "reason": "No rule in the project's specs is meant to establish this property.",
+        "added_by_evaluator": false,
+        "faithfulness": null
+      },
+      "rank": 49
+    },
+    {
+      "sort": "invariant",
+      "description": "At all times the total sDAI supply equals the vault's normalized Pot balance: totalSupply == pot.pie(address(SavingsDai)). Both are zero at construction; every share mint is paired with Pot.join(shares) and every share burn with Pot.exit(shares).",
+      "title": "share_pot_conservation",
+      "component": "Structural invariants",
+      "rule_refs": [
+        [
+          "certora/specs/invariants.spec",
+          "share_pot_conservation"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "exact",
+          "note": "The invariant asserts totalSupply == gPotPie, where gPotPie models pot.pie(address(SavingsDai)). It is checked from construction and preserved by every method: _mint pairs pot.join(shares) (src/SavingsDai.sol:229) with the supply add (234), and _burn pairs the supply sub (258) with pot.exit(shares) (261). The check relies on the author's justification of the Pot join/exit model (dss pot.sol:154-165), which could not be verified. The unjustified init-0 axiom matches a fresh vault address in Pot.",
+          "vacuity_risk": false,
+          "property_status": "verified",
+          "status_note": null
+        }
+      },
+      "rank": 1
+    },
+    {
+      "sort": "invariant",
+      "description": "At all times totalSupply equals the sum of all sDAI balances across all addresses. Transfers redistribute balances without changing the sum; mints and burns change the sum by exactly the shares created or destroyed.",
+      "title": "share_ledger_conservation",
+      "component": "Structural invariants",
+      "rule_refs": [
+        [
+          "certora/specs/invariants.spec",
+          "share_ledger_conservation"
+        ]
+      ],
+      "coverage": {
+        "status": "covered",
+        "reason": "",
+        "added_by_evaluator": false,
+        "faithfulness": {
+          "status": "partial",
+          "note": "The store hook keeps gSumBalances modulo 2^256 (certora/specs/invariants.spec:15-17). So `totalSupply == gSumBalances` proves only that totalSupply and the sum of balances are congruent mod 2^256, not that they are equal. A balance that wraps changes the true sum by 2^256 and leaves the ghost unchanged, so the invariant cannot detect it.",
+          "vacuity_risk": false,
+          "property_status": "partial",
+          "status_note": "The rule proves totalSupply \u2261 sum(balanceOf) mod 2^256, not integer equality. A wrap in the unchecked `balanceOf[to] += value` (src/SavingsDai.sol:158, 184) or `balanceOf[receiver] + shares` (src/SavingsDai.sol:233) lowers the true sum by 2^256 but leaves gSumBalances unchanged. Ruling that out needs a per-account bound balanceOf[a] <= totalSupply, and that bound (balance_bounded_by_supply) is not proved."
+        }
+      },
+      "rank": 8
+    },
+    {
+      "sort": "invariant",
+      "description": "Every account's sDAI balance is at most totalSupply. This rules out infeasible states in which unchecked balance arithmetic or a burn of more shares than exist could be reached.",
+      "title": "balance_bounded_by_supply",
+      "component": "Structural invariants",
+      "rule_refs": [],
+      "coverage": {
+        "status": "uncovered",
+        "reason": "No rule in the project's specs is meant to establish this property.",
+        "added_by_evaluator": false,
+        "faithfulness": null
+      },
+      "rank": 13
+    }
+  ],
+  "rules": [
+    {
+      "name": "immutable_dependencies",
+      "spec_file": "certora/specs/deployment.spec",
+      "outcome": "GOOD",
+      "line": 166,
+      "duration_seconds": 12.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/9d57c292-047c-4a7e-8ad4-e0878d202f3f/report",
+      "message": null
+    },
+    {
+      "name": "approve_replaces_only_callers_allowance",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 175,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "decrease_allowance_below_zero_reverts",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 210,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "decrease_allowance_exact",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 200,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "increase_allowance_exact",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 190,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "transferFrom_exact_and_supply_preserved",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 79,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "transferFrom_finite_allowance_consumed_exactly",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 98,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "transferFrom_infinite_allowance_unchanged",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 113,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "transferFrom_insufficient_allowance_reverts_atomically",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 136,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "transferFrom_self_consumes_no_allowance",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 125,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "transferFrom_unrelated_balances_unchanged",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 166,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "transfer_exact_and_supply_preserved",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 6,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "transfer_insufficient_balance_reverts_atomically",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 51,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "transfer_rejects_self_receiver",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 40,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "transfer_rejects_zero_receiver",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 29,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "transfer_to_self_is_accounting_neutral",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 67,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "transfer_unrelated_balances_unchanged",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "outcome": "GOOD",
+      "line": 156,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report",
+      "message": null
+    },
+    {
+      "name": "asset_is_dai",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 138,
+      "duration_seconds": 1.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "convert_roundtrip_assets_no_gain",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 6,
+      "duration_seconds": 9.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "convert_roundtrip_shares_no_gain",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 16,
+      "duration_seconds": 11.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "deposit_preview_rounds_down",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 25,
+      "duration_seconds": 6.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "max_deposit_is_unbounded",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 118,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "max_mint_is_unbounded",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 123,
+      "duration_seconds": 1.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "max_redeem_is_owner_shares",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 133,
+      "duration_seconds": 1.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "max_withdraw_is_owner_assets",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 128,
+      "duration_seconds": 5.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "mint_preview_rounds_up",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 33,
+      "duration_seconds": 6.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "previewDeposit_equals_convertToShares",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 103,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "previewDeposit_matches_deposit",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 57,
+      "duration_seconds": 9.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "previewMint_matches_mint",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 64,
+      "duration_seconds": 9.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "previewRedeem_equals_convertToAssets",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 108,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "previewRedeem_matches_redeem",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 78,
+      "duration_seconds": 8.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "previewWithdraw_matches_withdraw",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 71,
+      "duration_seconds": 9.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "redeem_preview_rounds_down",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 49,
+      "duration_seconds": 6.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "total_assets_equals_convert_to_assets",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 113,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "view_drip_consistency_assets",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 95,
+      "duration_seconds": 10.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "view_drip_consistency_shares",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 85,
+      "duration_seconds": 10.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "withdraw_preview_rounds_up",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "outcome": "GOOD",
+      "line": 41,
+      "duration_seconds": 10.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report",
+      "message": null
+    },
+    {
+      "name": "deposit_effects",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 7,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report",
+      "message": null
+    },
+    {
+      "name": "deposit_self_receiver_reverts",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 96,
+      "duration_seconds": 4.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report",
+      "message": null
+    },
+    {
+      "name": "deposit_unrelated_balance_unchanged",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 280,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report",
+      "message": null
+    },
+    {
+      "name": "deposit_zero_receiver_reverts",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 83,
+      "duration_seconds": 4.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report",
+      "message": null
+    },
+    {
+      "name": "mint_effects",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 30,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report",
+      "message": null
+    },
+    {
+      "name": "mint_self_receiver_reverts",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 122,
+      "duration_seconds": 4.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report",
+      "message": null
+    },
+    {
+      "name": "mint_unrelated_balance_unchanged",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 288,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report",
+      "message": null
+    },
+    {
+      "name": "mint_zero_receiver_reverts",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 109,
+      "duration_seconds": 4.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report",
+      "message": null
+    },
+    {
+      "name": "redeem_delegated_allowance_consumed",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 234,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report",
+      "message": null
+    },
+    {
+      "name": "redeem_effects",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 67,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report",
+      "message": null
+    },
+    {
+      "name": "redeem_infinite_allowance_unchanged",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 247,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report",
+      "message": null
+    },
+    {
+      "name": "redeem_insufficient_allowance_reverts",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 259,
+      "duration_seconds": 6.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report",
+      "message": null
+    },
+    {
+      "name": "redeem_insufficient_balance_reverts",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 159,
+      "duration_seconds": 6.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report",
+      "message": null
+    },
+    {
+      "name": "redeem_unrelated_balance_unchanged",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 304,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report",
+      "message": null
+    },
+    {
+      "name": "withdraw_delegated_allowance_consumed",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 179,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report",
+      "message": null
+    },
+    {
+      "name": "withdraw_effects",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 51,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report",
+      "message": null
+    },
+    {
+      "name": "withdraw_infinite_allowance_unchanged",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 195,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report",
+      "message": null
+    },
+    {
+      "name": "withdraw_insufficient_allowance_reverts",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 210,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report",
+      "message": null
+    },
+    {
+      "name": "withdraw_insufficient_balance_reverts",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 135,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report",
+      "message": null
+    },
+    {
+      "name": "withdraw_unrelated_balance_unchanged",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "outcome": "GOOD",
+      "line": 296,
+      "duration_seconds": 7.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report",
+      "message": null
+    },
+    {
+      "name": "share_ledger_conservation",
+      "spec_file": "certora/specs/invariants.spec",
+      "outcome": "GOOD",
+      "line": 24,
+      "duration_seconds": 6.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/b1baebaf-b242-48bb-8c80-36dc908dfba9/report",
+      "message": null
+    },
+    {
+      "name": "share_pot_conservation",
+      "spec_file": "certora/specs/invariants.spec",
+      "outcome": "GOOD",
+      "line": 20,
+      "duration_seconds": 4.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/b1baebaf-b242-48bb-8c80-36dc908dfba9/report",
+      "message": null
+    },
+    {
+      "name": "permit_expired_reverts",
+      "spec_file": "certora/specs/permit.spec",
+      "outcome": "GOOD",
+      "line": 33,
+      "duration_seconds": 4.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report",
+      "message": null
+    },
+    {
+      "name": "permit_failure_atomic",
+      "spec_file": "certora/specs/permit.spec",
+      "outcome": "GOOD",
+      "line": 20,
+      "duration_seconds": 4.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report",
+      "message": null
+    },
+    {
+      "name": "permit_replay_protection",
+      "spec_file": "certora/specs/permit.spec",
+      "outcome": "BAD",
+      "line": 63,
+      "duration_seconds": 3.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report",
+      "message": null
+    },
+    {
+      "name": "permit_success_effects",
+      "spec_file": "certora/specs/permit.spec",
+      "outcome": "GOOD",
+      "line": 6,
+      "duration_seconds": 4.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report",
+      "message": null
+    },
+    {
+      "name": "permit_zero_owner_reverts",
+      "spec_file": "certora/specs/permit.spec",
+      "outcome": "GOOD",
+      "line": 45,
+      "duration_seconds": 2.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report",
+      "message": null
+    },
+    {
+      "name": "referral_deposit_effects",
+      "spec_file": "certora/specs/referral.spec",
+      "outcome": "GOOD",
+      "line": 7,
+      "duration_seconds": 10.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/cd0ad8ac-9a66-4aff-9ee8-812e430138a5/report",
+      "message": null
+    },
+    {
+      "name": "referral_mint_effects",
+      "spec_file": "certora/specs/referral.spec",
+      "outcome": "GOOD",
+      "line": 29,
+      "duration_seconds": 10.0,
+      "prover_link": "https://app.certora.com/orgs/certora/jobs/cd0ad8ac-9a66-4aff-9ee8-812e430138a5/report",
+      "message": null
+    }
+  ],
+  "groups": [
+    {
+      "slug": "erc-20-share-token",
+      "title": "ERC-20 share token",
+      "description": "The sDAI share ledger: balances, total supply, allowances, and the transfer/approve entry points that move shares between accounts.",
+      "status": "GOOD",
+      "members": [
+        [
+          "ERC-20 share token",
+          "transfer_exact_and_supply_preserved"
+        ],
+        [
+          "ERC-20 share token",
+          "transfer_rejects_invalid_receiver"
+        ],
+        [
+          "ERC-20 share token",
+          "transfer_insufficient_balance_reverts_atomically"
+        ],
+        [
+          "ERC-20 share token",
+          "transfer_to_self_is_accounting_neutral"
+        ],
+        [
+          "ERC-20 share token",
+          "transferFrom_exact_and_supply_preserved"
+        ],
+        [
+          "ERC-20 share token",
+          "transferFrom_finite_allowance_consumed_exactly"
+        ],
+        [
+          "ERC-20 share token",
+          "transferFrom_infinite_allowance_unchanged"
+        ],
+        [
+          "ERC-20 share token",
+          "transferFrom_self_consumes_no_allowance"
+        ],
+        [
+          "ERC-20 share token",
+          "transferFrom_insufficient_allowance_reverts_atomically"
+        ],
+        [
+          "ERC-20 share token",
+          "transfer_unrelated_balances_unchanged"
+        ],
+        [
+          "ERC-20 share token",
+          "approve_replaces_only_callers_allowance"
+        ],
+        [
+          "ERC-20 share token",
+          "increase_allowance_exact"
+        ],
+        [
+          "ERC-20 share token",
+          "decrease_allowance_exact_and_below_zero_reverts"
+        ]
+      ]
+    },
+    {
+      "slug": "erc-4626-operations",
+      "title": "ERC-4626 operations",
+      "description": "The four state-changing vault operations and the internal mint/burn path that pairs share creation with Pot join and share destruction with Pot exit.",
+      "status": "GOOD",
+      "members": [
+        [
+          "ERC-4626 operations",
+          "deposit_shares_and_effects"
+        ],
+        [
+          "ERC-4626 operations",
+          "deposit_moves_all_supplied_dai"
+        ],
+        [
+          "ERC-4626 operations",
+          "mint_assets_and_effects"
+        ],
+        [
+          "ERC-4626 operations",
+          "mint_moves_all_supplied_dai"
+        ],
+        [
+          "ERC-4626 operations",
+          "withdraw_shares_and_effects"
+        ],
+        [
+          "ERC-4626 operations",
+          "withdraw_sends_assets_to_receiver"
+        ],
+        [
+          "ERC-4626 operations",
+          "redeem_shares_and_effects"
+        ],
+        [
+          "ERC-4626 operations",
+          "redeem_sends_assets_to_receiver"
+        ],
+        [
+          "ERC-4626 operations",
+          "deposit_mint_invalid_receiver_reverts_atomically"
+        ],
+        [
+          "ERC-4626 operations",
+          "withdraw_redeem_insufficient_balance_reverts_atomically"
+        ],
+        [
+          "ERC-4626 operations",
+          "delegated_withdraw_redeem_allowance"
+        ],
+        [
+          "ERC-4626 operations",
+          "operations_change_only_named_balances"
+        ]
+      ]
+    },
+    {
+      "slug": "erc-4626-conversions",
+      "title": "ERC-4626 conversions",
+      "description": "The read-only value surface: asset identity, totalAssets, share/asset conversion, the four preview functions, and the max limits.",
+      "status": "GOOD",
+      "members": [
+        [
+          "ERC-4626 conversions",
+          "convert_roundtrip_assets_no_gain"
+        ],
+        [
+          "ERC-4626 conversions",
+          "convert_roundtrip_shares_no_gain"
+        ],
+        [
+          "ERC-4626 conversions",
+          "deposit_preview_rounds_down"
+        ],
+        [
+          "ERC-4626 conversions",
+          "mint_preview_rounds_up"
+        ],
+        [
+          "ERC-4626 conversions",
+          "withdraw_preview_rounds_up"
+        ],
+        [
+          "ERC-4626 conversions",
+          "redeem_preview_rounds_down"
+        ],
+        [
+          "ERC-4626 conversions",
+          "previews_match_conversions"
+        ],
+        [
+          "ERC-4626 conversions",
+          "preview_matches_operation"
+        ],
+        [
+          "ERC-4626 conversions",
+          "view_drip_consistency"
+        ],
+        [
+          "ERC-4626 conversions",
+          "total_assets_formula"
+        ],
+        [
+          "ERC-4626 conversions",
+          "max_limits"
+        ],
+        [
+          "ERC-4626 conversions",
+          "asset_identity"
+        ]
+      ]
+    },
+    {
+      "slug": "referral",
+      "title": "Referral",
+      "description": "The referral overloads of deposit and mint, which add a Referral event without changing accounting.",
+      "status": "GOOD",
+      "members": [
+        [
+          "Referral",
+          "referral_deposit_equivalence"
+        ],
+        [
+          "Referral",
+          "referral_mint_equivalence"
+        ]
+      ]
+    },
+    {
+      "slug": "permit-eip-2612-eip-1271",
+      "title": "Permit (EIP-2612/EIP-1271)",
+      "description": "Gasless share approval: the EIP-712 domain separator, the per-owner nonce, the two permit entry points, and ECDSA/EIP-1271 signature validation.",
+      "status": "BAD",
+      "members": [
+        [
+          "Permit (EIP-2612/EIP-1271)",
+          "permit_success_sets_allowance_and_increments_nonce"
+        ],
+        [
+          "Permit (EIP-2612/EIP-1271)",
+          "permit_failure_atomic"
+        ],
+        [
+          "Permit (EIP-2612/EIP-1271)",
+          "permit_expired_reverts"
+        ],
+        [
+          "Permit (EIP-2612/EIP-1271)",
+          "permit_zero_owner_reverts"
+        ],
+        [
+          "Permit (EIP-2612/EIP-1271)",
+          "permit_replay_protection"
+        ]
+      ]
+    },
+    {
+      "slug": "deployment-and-immutable-dependencies",
+      "title": "Deployment and immutable dependencies",
+      "description": "Construction and the four immutable Maker dependency addresses.",
+      "status": "GOOD",
+      "members": [
+        [
+          "Deployment and immutable dependencies",
+          "immutable_dependencies"
+        ],
+        [
+          "Deployment and immutable dependencies",
+          "constructor_derives_dependencies"
+        ],
+        [
+          "Deployment and immutable dependencies",
+          "deployment_chain_id_recorded"
+        ]
+      ]
+    },
+    {
+      "slug": "structural-invariants",
+      "title": "Structural invariants",
+      "description": "Sane-state facts that hold from construction and are preserved by every method, ruling out infeasible starting states such as a balance above totalSupply or a share supply that is not backed by Pot pie.",
+      "status": "GOOD",
+      "members": [
+        [
+          "Structural invariants",
+          "share_pot_conservation"
+        ],
+        [
+          "Structural invariants",
+          "share_ledger_conservation"
+        ],
+        [
+          "Structural invariants",
+          "balance_bounded_by_supply"
+        ]
+      ]
+    }
+  ],
+  "skipped": [],
+  "gave_up_components": [],
+  "curtailed_components": [],
+  "source_edits": [],
+  "verification_artifacts": [],
+  "coverage": {
+    "total_properties": 50,
+    "deprioritized_count": 0,
+    "total_rules": 66,
+    "total_groups": 7,
+    "properties_per_group_min": 2,
+    "properties_per_group_max": 13,
+    "property_coverage_complete": true,
+    "properties_in_no_group": [],
+    "rules_spanning_multiple_groups": [],
+    "skipped_count": 0,
+    "gave_up_component_count": 0,
+    "curtailed_component_count": 0,
+    "dropped_orphan_rules": 0,
+    "warnings": [
+      "Results-file scope: built 8 of 10 confs, the ones the verification results file lists."
+    ]
+  },
+  "findings": [
+    {
+      "title": "Permit replay protection for ERC-1271 owners depends entirely on the owner wallet's digest validation",
+      "severity": "informational",
+      "content": {
+        "summary": "The permit replay-protection rule is violated through the ERC-1271 path. A second permit call with identical arguments succeeds because the owner contract's isValidSignature accepts the new digest. SavingsDai does advance the nonce and bind it into the digest, so replay protection only holds as far as the owner wallet refuses digests it did not sign.",
+        "description": "Both failing instantiations share one root cause and show the same trace.\n\nOwner 0x4e92 starts with nonce 19589. permit(owner=0x4e92, spender=0x7d72, value=14, deadline=15) is called with a 3-byte signature. Because the signature is not 65 bytes, _isValidSignature takes the ERC-1271 path: signer.staticcall(isValidSignature(digest, signature)) at SavingsDai.sol:381.\n\n- First call: the nonce is read (19589) and stored as 19590. The digest is 0x8e7f. The external check returns valid, and the allowance is set to 14.\n- Second call: the same arguments are repeated. The nonce moves 19590 \u2192 19591 and the digest becomes 0x63ba. The external check again returns valid, so the call does not revert. The assertion `lastReverted` fails.\n\nThe contract behaves as intended. The nonce is consumed and is part of the digest, so the two calls are checked against different messages. The second acceptance comes only from the owner contract (modelled by an unconstrained AUTO summary) approving the second digest.\n\nThe property's own assumption is that the owner's signature validation accepts at most one digest per signature. That holds for ECDSA but is not enforced for contract signers, and the token cannot enforce it. The rule is therefore stronger than what SavingsDai can guarantee for ERC-1271 owners.",
+        "impact": "There is no exploitable defect in SavingsDai. A smart-contract-wallet owner whose isValidSignature accepts a signature blob regardless of digest can have the same signature bytes reused across permits. Any party could then re-set the allowance to the signed value after it has been spent or reduced. That risk comes from the wallet's own validation logic, which the owner controls, not from the token's nonce handling. ECDSA owners are unaffected.",
+        "attack_path": "1. The owner is a contract wallet whose isValidSignature returns the magic value for a given signature blob irrespective of digest.\n2. Anyone submits permit(owner, spender, 14, deadline, sig). The nonce advances and the allowance is set to 14.\n3. Anyone resubmits the identical call. A new digest is computed with the incremented nonce, the wallet still accepts it, and the allowance is set to 14 again.",
+        "assumptions_and_uncertainties": "The counterexample relies on an AUTO/havoc summary of the external ERC-1271 call. A real wallet that validates digests correctly would reject the second call. The trace shows only the staticcall line of _isValidSignature, not its full structure. The finding is best treated as a specification gap or informational note about ERC-1271 trust. The rule should be restricted to the ECDSA path, or restated as \"each successful permit consumes exactly one nonce and binds it into the digest\".",
+        "proof_of_concept": "# counterexample\n<counterexample><assert>a signature accepted once must not be ac...</assert><source>certora/specs/permit.spec:57</source><message>permit_replay_protection()</message><child><message>rule parameters setup</message></child><child><message>Immutable link SavingsDai:vat=VatHarness</message></child><child><message>nonceBefore = currentContract.nonces[owner]</message><child><message>Load from SavingsDai.nonces['0x4e92'] \u21aa '19589'</message></child></child><child><message>require nonceBefore < max_uint256</message></child><child><message>SavingsDai.permit(e, owner, spender, value, deadline, signature)</message><child><message>SavingsDai.permit(owner='0x4e92', spender='0x7d72', value='14', deadline='15', signature=bytes (length='3'))</message><child><message>sender: '0x7526'; receiver: 'SavingsDai'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '2^255'</message></child><child><message>Store at: sender.balance \u21aa '2^255'</message></child><child><message>Load from: receiver.balance \u21aa '2^255'</message></child><child><message>Store at: receiver.balance \u21aa '2^255'</message></child></child><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '1'</message></child><child><message>SavingsDai.permit(owner='0x4e92', spender='0x7d72', value='14', deadline='15', signature=bytes)</message><child><message>nonce  \u21aa  '0'</message></child><child><message>Load from SavingsDai.nonces['0x4e92'] \u21aa '19589'</message></child><child><message>Store at SavingsDai.nonces['0x4e92'] \u21aa '19590'</message></child><child><message>SavingsDai._calculateDomainSeparator(chainId='10001') \u21aa '0x53f7'</message></child><child><message>digest  \u21aa  '36479'</message></child><child><message>SavingsDai._isValidSignature(signer='0x4e92', digest='0x8e7f', signature=bytes) \u21aa 'true'</message><child><message>Copy-Loop</message></child><child><message>Copy-Loop</message></child><child><message>/* SavingsDai.sol: 381: */ signer.staticcall(abi.encodeWithSelector(IERC1271.isValidSignature.selector, digest, signature)): AUTO summary @ [internally generated]()</message></child><child><message>Declare success,result</message></child></child><child><message>Store at SavingsDai.allowance['0x4e92']['0x7d72'] \u21aa '14'</message></child></child><child><message>Return</message></child></child></child><child><message>SavingsDai.permit@withrevert(e, owner, spender, value, deadline, signature)</message><child><message>SavingsDai.permit(owner='0x4e92', spender='0x7d72', value='14', deadline='15', signature=bytes (length='3'))</message><child><message>sender: '0x7526'; receiver: 'SavingsDai'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '2^255'</message></child><child><message>Store at: sender.balance \u21aa '2^255'</message></child><child><message>Load from: receiver.balance \u21aa '2^255'</message></child><child><message>Store at: receiver.balance \u21aa '2^255'</message></child></child><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '1'</message></child><child><message>SavingsDai.permit(owner='0x4e92', spender='0x7d72', value='14', deadline='15', signature=bytes)</message><child><message>nonce  \u21aa  '0'</message></child><child><message>Load from SavingsDai.nonces['0x4e92'] \u21aa '19590'</message></child><child><message>Store at SavingsDai.nonces['0x4e92'] \u21aa '19591'</message></child><child><message>SavingsDai._calculateDomainSeparator(chainId='10001') \u21aa '0x53f7'</message></child><child><message>digest  \u21aa  '25530'</message></child><child><message>SavingsDai._isValidSignature(signer='0x4e92', digest='0x63ba', signature=bytes) \u21aa 'true'</message><child><message>Copy-Loop</message></child><child><message>Copy-Loop</message></child><child><message>/* SavingsDai.sol: 381: */ signer.staticcall(abi.encodeWithSelector(IERC1271.isValidSignature.selector, digest, signature)): AUTO summary @ [internally generated]()</message></child><child><message>Declare success,result</message></child></child><child><message>Store at SavingsDai.allowance['0x4e92']['0x7d72'] \u21aa '14'</message></child></child><child><message>Return</message></child></child></child><child><message>assert lastReverted</message><child><message>lastReverted \u21aa 'false'</message></child></child></counterexample>\n\n# counterexample\n<counterexample><assert>a signature accepted once must not be ac...</assert><source>certora/specs/permit.spec:57</source><message>permit_replay_protection()</message><child><message>rule parameters setup</message></child><child><message>Immutable link SavingsDai:vat=VatHarness</message></child><child><message>nonceBefore = currentContract.nonces[owner]</message><child><message>Load from SavingsDai.nonces['0x4e92'] \u21aa '19589'</message></child></child><child><message>require nonceBefore < max_uint256</message></child><child><message>SavingsDai.permit(e, owner, spender, value, deadline, signature)</message><child><message>SavingsDai.permit(owner='0x4e92', spender='0x7d72', value='14', deadline='15', signature=bytes (length='3'))</message><child><message>sender: '0x7526'; receiver: 'SavingsDai'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '2^255'</message></child><child><message>Store at: sender.balance \u21aa '2^255'</message></child><child><message>Load from: receiver.balance \u21aa '2^255'</message></child><child><message>Store at: receiver.balance \u21aa '2^255'</message></child></child><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '1'</message></child><child><message>SavingsDai.permit(owner='0x4e92', spender='0x7d72', value='14', deadline='15', signature=bytes)</message><child><message>nonce  \u21aa  '0'</message></child><child><message>Load from SavingsDai.nonces['0x4e92'] \u21aa '19589'</message></child><child><message>Store at SavingsDai.nonces['0x4e92'] \u21aa '19590'</message></child><child><message>SavingsDai._calculateDomainSeparator(chainId='10001') \u21aa '0x53f7'</message></child><child><message>digest  \u21aa  '36479'</message></child><child><message>SavingsDai._isValidSignature(signer='0x4e92', digest='0x8e7f', signature=bytes) \u21aa 'true'</message><child><message>Copy-Loop</message></child><child><message>Copy-Loop</message></child><child><message>/* SavingsDai.sol: 381: */ signer.staticcall(abi.encodeWithSelector(IERC1271.isValidSignature.selector, digest, signature)): AUTO summary @ [internally generated]()</message></child><child><message>Declare success,result</message></child></child><child><message>Store at SavingsDai.allowance['0x4e92']['0x7d72'] \u21aa '14'</message></child></child><child><message>Return</message></child></child></child><child><message>SavingsDai.permit@withrevert(e, owner, spender, value, deadline, signature)</message><child><message>SavingsDai.permit(owner='0x4e92', spender='0x7d72', value='14', deadline='15', signature=bytes (length='3'))</message><child><message>sender: '0x7526'; receiver: 'SavingsDai'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '2^255'</message></child><child><message>Store at: sender.balance \u21aa '2^255'</message></child><child><message>Load from: receiver.balance \u21aa '2^255'</message></child><child><message>Store at: receiver.balance \u21aa '2^255'</message></child></child><child><message>Load from SavingsDai.[raw storage address] 'SavingsDai' \u21aa '1'</message></child><child><message>SavingsDai.permit(owner='0x4e92', spender='0x7d72', value='14', deadline='15', signature=bytes)</message><child><message>nonce  \u21aa  '0'</message></child><child><message>Load from SavingsDai.nonces['0x4e92'] \u21aa '19590'</message></child><child><message>Store at SavingsDai.nonces['0x4e92'] \u21aa '19591'</message></child><child><message>SavingsDai._calculateDomainSeparator(chainId='10001') \u21aa '0x53f7'</message></child><child><message>digest  \u21aa  '25530'</message></child><child><message>SavingsDai._isValidSignature(signer='0x4e92', digest='0x63ba', signature=bytes) \u21aa 'true'</message><child><message>Copy-Loop</message></child><child><message>Copy-Loop</message></child><child><message>/* SavingsDai.sol: 381: */ signer.staticcall(abi.encodeWithSelector(IERC1271.isValidSignature.selector, digest, signature)): AUTO summary @ [internally generated]()</message></child><child><message>Declare success,result</message></child></child><child><message>Store at SavingsDai.allowance['0x4e92']['0x7d72'] \u21aa '14'</message></child></child><child><message>Return</message></child></child></child><child><message>assert lastReverted</message><child><message>lastReverted \u21aa 'false'</message></child></child></counterexample>",
+        "references": [
+          "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report"
+        ]
+      },
+      "provenance": {
+        "rule_name": "permit_replay_protection",
+        "spec_file": "certora/specs/permit.spec",
+        "outcome": "BAD",
+        "group_slugs": [
+          "permit-eip-2612-eip-1271"
+        ],
+        "prover_link": "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report",
+        "impact": "none",
+        "likelihood": "low",
+        "risk_reasoning": "The counterexample shows SavingsDai correctly incrementing the nonce and changing the digest. The second success comes solely from a havoced ERC-1271 response, which would require a permissive or misbehaving owner wallet. No token-level flaw puts funds at risk, and reaching the behaviour needs an unusual wallet configuration."
+      }
+    }
+  ],
+  "rule_feedback": [
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/deployment.spec",
+      "conf": "certora/confs/deployment.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/deployment.spec",
+      "conf": "certora/confs/deployment.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "conf": "certora/confs/erc-20-share-token.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/erc-20-share-token.spec",
+      "conf": "certora/confs/erc-20-share-token.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "conf": "certora/confs/erc-4626-conversions.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/erc-4626-conversions.spec",
+      "conf": "certora/confs/erc-4626-conversions.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "conf": "certora/confs/erc-4626-operations-p1.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "conf": "certora/confs/erc-4626-operations-p1.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "conf": "certora/confs/erc-4626-operations-p2.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/erc-4626-operations.spec",
+      "conf": "certora/confs/erc-4626-operations-p2.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/invariants.spec",
+      "conf": "certora/confs/invariants.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/invariants.spec",
+      "conf": "certora/confs/invariants.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/permit.spec",
+      "conf": "certora/confs/permit.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/permit.spec",
+      "conf": "certora/confs/permit.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/referral.spec",
+      "conf": "certora/confs/referral.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_hashing. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_hashing assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "*",
+      "spec_file": "certora/specs/referral.spec",
+      "conf": "certora/confs/referral.conf",
+      "severity": "warning",
+      "kind": "optimistic-assumption",
+      "explanation": "The conf sets optimistic_loop. Every rule it runs is verified only for executions that satisfy this assumption.",
+      "suggested_fix": "Check that a rule or a sanity run covers what optimistic_loop assumes, or say in the conf why the assumption is safe."
+    },
+    {
+      "rule": "share_ledger_conservation",
+      "spec_file": "certora/specs/invariants.spec",
+      "conf": null,
+      "severity": "info",
+      "kind": "environment-assumes-away",
+      "explanation": "The ghost behind this invariant is computed modulo 2^256: `gSumBalances = require_uint256((gSumBalances + newVal - oldVal + 2^256) % (2^256));`. The comment says this matches the unchecked balance arithmetic and that ghost and mathematical sum agree \"whenever no uint256 overflow occurs, which is the design's stated arithmetic-bound assumption\". So the invariant `totalSupply == gSumBalances` proves only congruence modulo 2^256. The induction step also accepts states whose true sum of balances differs from `totalSupply` by a multiple of 2^256. In such a state an unchecked `balanceOf[to] += value` in `transfer`/`transferFrom`, or `balanceOf[receiver] + shares` in `_mint`, can wrap a balance without breaking the invariant. The assumption is stated in a comment, but it means the rule cannot by itself detect a wrapped (lost) balance.",
+      "suggested_fix": "Track the sum as a `mathint` ghost, `gSumBalances = gSumBalances + newVal - oldVal`, so the invariant states exact equality. If an arithmetic bound is needed, prove it as a separate invariant, e.g. `forall address a. balanceOf[a] <= totalSupply`, rather than relying on modular arithmetic."
+    },
+    {
+      "rule": "referral_deposit_effects",
+      "spec_file": "certora/specs/referral.spec",
+      "conf": null,
+      "severity": "warning",
+      "kind": "environment-assumes-away",
+      "explanation": "The rule asserts `gDaiBal[currentContract] == vaultDaiBefore, \"referral deposit must strand no DAI\"`, but it only tracks the ERC20 DAI ledger. The model drops the Vat internal DAI balance that sits between DaiJoin and Pot. `savingsDai.vat => vatHarness` is a no-op link. `daiJoinJoinImpl` only debits `gDaiBal[usr]` and does not credit vault Vat DAI (`assets*RAY` rad). `potJoinImpl` only bumps `gPotPie` and does not debit `shares*chi` rad. In the real system, `shares = assets*RAY/chi` rounds down, so `assets*RAY - shares*chi` rad (up to `chi-1` rad) stays stranded in the vault's Vat balance on every deposit. Because the model ignores that balance, the 'strand no DAI' assertion cannot see it.",
+      "suggested_fix": "Add a ghost for the vault's Vat DAI balance (rad). Credit it `wad*RAY` in the DaiJoin.join summary and debit it `shares*chi` in Pot.join, failing when the balance would go negative. Then assert the exact residual, or prove it is zero, or record the dust bound as a separate rule with its source."
+    },
+    {
+      "rule": "referral_mint_effects",
+      "spec_file": "certora/specs/referral.spec",
+      "conf": null,
+      "severity": "warning",
+      "kind": "environment-assumes-away",
+      "explanation": "Same gap as the deposit rule. `assert gDaiBal[currentContract] == vaultDaiBefore, \"referral mint must strand no DAI\"` looks only at the ERC20 DAI ghost. The Vat-level transfer is assumed away: `savingsDai.vat => vatHarness` is a no-op, `daiJoinJoinImpl` does not credit the vault Vat DAI, and `potJoinImpl` does not debit `shares*chi` rad. With `assets = divup(shares*chi, RAY)`, the vault receives `assets*RAY` rad but the Pot takes only `shares*chi`. The excess, up to RAY-1 rad, is stranded in the Vat and is invisible to the rule.",
+      "suggested_fix": "Model the vault's Vat DAI balance in the DaiJoin.join and Pot.join summaries. Then assert what is left in the Vat after mint, either strictly zero or a separately stated and sourced dust bound."
+    }
+  ],
+  "conf_coverage": [
+    {
+      "spec": "certora/specs/deployment.spec",
+      "status": "complete",
+      "confs": [
+        "certora/confs/deployment.conf"
+      ],
+      "runs": [
+        {
+          "conf": "certora/confs/deployment.conf",
+          "status": "ran",
+          "prover_links": [
+            "https://app.certora.com/orgs/certora/jobs/9d57c292-047c-4a7e-8ad4-e0878d202f3f/report"
+          ],
+          "error": null
+        }
+      ],
+      "rules_unchecked_before_completion": [],
+      "methods_excluded": {},
+      "completion_conf": null,
+      "complete": true
+    },
+    {
+      "spec": "certora/specs/erc-20-share-token.spec",
+      "status": "complete",
+      "confs": [
+        "certora/confs/erc-20-share-token.conf"
+      ],
+      "runs": [
+        {
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "status": "ran",
+          "prover_links": [
+            "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+          ],
+          "error": null
+        }
+      ],
+      "rules_unchecked_before_completion": [],
+      "methods_excluded": {},
+      "completion_conf": null,
+      "complete": true
+    },
+    {
+      "spec": "certora/specs/erc-4626-conversions.spec",
+      "status": "complete",
+      "confs": [
+        "certora/confs/erc-4626-conversions.conf"
+      ],
+      "runs": [
+        {
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "status": "ran",
+          "prover_links": [
+            "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+          ],
+          "error": null
+        }
+      ],
+      "rules_unchecked_before_completion": [],
+      "methods_excluded": {},
+      "completion_conf": null,
+      "complete": true
+    },
+    {
+      "spec": "certora/specs/erc-4626-operations.spec",
+      "status": "complete",
+      "confs": [
+        "certora/confs/erc-4626-operations-p1.conf",
+        "certora/confs/erc-4626-operations-p2.conf"
+      ],
+      "runs": [
+        {
+          "conf": "certora/confs/erc-4626-operations-p1.conf",
+          "status": "ran",
+          "prover_links": [
+            "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report"
+          ],
+          "error": null
+        },
+        {
+          "conf": "certora/confs/erc-4626-operations-p2.conf",
+          "status": "ran",
+          "prover_links": [
+            "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report"
+          ],
+          "error": null
+        }
+      ],
+      "rules_unchecked_before_completion": [],
+      "methods_excluded": {},
+      "completion_conf": null,
+      "complete": true
+    },
+    {
+      "spec": "certora/specs/invariants.spec",
+      "status": "complete",
+      "confs": [
+        "certora/confs/invariants.conf"
+      ],
+      "runs": [
+        {
+          "conf": "certora/confs/invariants.conf",
+          "status": "ran",
+          "prover_links": [
+            "https://app.certora.com/orgs/certora/jobs/b1baebaf-b242-48bb-8c80-36dc908dfba9/report"
+          ],
+          "error": null
+        }
+      ],
+      "rules_unchecked_before_completion": [],
+      "methods_excluded": {},
+      "completion_conf": null,
+      "complete": true
+    },
+    {
+      "spec": "certora/specs/permit.spec",
+      "status": "complete",
+      "confs": [
+        "certora/confs/permit.conf"
+      ],
+      "runs": [
+        {
+          "conf": "certora/confs/permit.conf",
+          "status": "ran",
+          "prover_links": [
+            "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report"
+          ],
+          "error": null
+        }
+      ],
+      "rules_unchecked_before_completion": [],
+      "methods_excluded": {},
+      "completion_conf": null,
+      "complete": true
+    },
+    {
+      "spec": "certora/specs/referral.spec",
+      "status": "complete",
+      "confs": [
+        "certora/confs/referral.conf"
+      ],
+      "runs": [
+        {
+          "conf": "certora/confs/referral.conf",
+          "status": "ran",
+          "prover_links": [
+            "https://app.certora.com/orgs/certora/jobs/cd0ad8ac-9a66-4aff-9ee8-812e430138a5/report"
+          ],
+          "error": null
+        }
+      ],
+      "rules_unchecked_before_completion": [],
+      "methods_excluded": {},
+      "completion_conf": null,
+      "complete": true
+    }
+  ],
+  "coverage_scores": [],
+  "scene": {
+    "overall": "sound",
+    "summary": "None of the seven scenes can give a rule a verdict better than it deserves. There are no false_proof or false_witness findings; the only findings are four unverified_model entries.\n\n- **Scenes 1, 2 and 6 \u2013 no findings.**\n  - Scene 1's rule only reads the four immutable dependency addresses.\n  - Scene 2's ERC-20 functions make no external calls, so no summary applies to them.\n  - In scene 6, permit's ERC-1271 staticcall is left unresolved and the Prover's ecrecover model is uninterpreted. Both add behaviour rather than remove it, so for these assert rules they can at most produce a false counterexample.\n- **Scenes 3, 4, 5 and 7 \u2013 one unverified_model finding each.** They rest on a CVL model of Maker's Pot, DaiJoin, DAI and Vat. The real dss code is not in the project, so the model cannot be checked against it.\n- **Why nothing in that model hides a counterexample:**\n  - Leaving values free, and leaving out external reverts, only adds behaviour. That is safe for these rules, which check effects given success or reverts that SavingsDai's own `require`s raise before any external call.\n  - Every path the model drops with `require_uint256` is one where the real Pot reverts too.\n  - The uninterpreted rpow lookup is shared by the vault's view code and the drip summary. That sharing is exactly the premise the view_drip_consistency property states.\n  - The balance-sum ghost in invariants.spec wraps modulo 2^256. That only matters in states the real code cannot reach, because the Pot's checked add on pie rejects any mint that would make the sum overflow.",
+    "findings": [
+      {
+        "target": "[erc-4626-conversions.conf] SavingsDai_external_model.spec: Pot model (gChi/gRho/gDsr getters, dripImpl, gRpow / _rpow summary)",
+        "concern": "unverified_model",
+        "effect": "none",
+        "properties_at_risk": [
+          "convert_roundtrip_assets_no_gain",
+          "convert_roundtrip_shares_no_gain",
+          "deposit_preview_rounds_down",
+          "mint_preview_rounds_up",
+          "withdraw_preview_rounds_up",
+          "redeem_preview_rounds_down",
+          "previews_match_conversions",
+          "preview_matches_operation",
+          "view_drip_consistency",
+          "total_assets_formula",
+          "max_limits"
+        ],
+        "note": "The real Maker dss Pot code (cited as certora/.external-src/dss, commit fa4f663) is not in the project, so the model cannot be checked against it. Assumptions JUSTIFIED BY THE AUTHOR (could not be verified): \"Pot.drip() sets chi = rpow(dsr, now-rho) * chi / RAY, sets rho = now and returns the new chi (dss/src/pot.sol:144-150)\"; for the require_uint256 in dripImpl, \"Pot.drip reverts on those paths\". NOT JUSTIFIED: chi(), rho() and dsr() return free but stable ghosts; _rpow, and the Pot's own rpow, are replaced by one shared uninterpreted lookup gRpow. That is a description (\"used identically by the view code and by the drip summary\"); it matches the view_drip_consistency premise but is not argued from Pot's code. The model also leaves out drip's reverts (now>=rho, chi_-chi underflow, vat.suck). Leaving these out only adds behaviour, which is safe for these assert rules, so there is no false proof."
+      },
+      {
+        "target": "[erc-4626-operations-p1.conf, erc-4626-operations-p2.conf] SavingsDai_external_model.spec: Pot/DaiJoin/DAI ghost model (gPotPie, gDaiBal, drip/join/exit/transferFrom summaries)",
+        "concern": "unverified_model",
+        "effect": "none",
+        "properties_at_risk": [
+          "deposit_shares_and_effects",
+          "deposit_moves_all_supplied_dai",
+          "mint_assets_and_effects",
+          "mint_moves_all_supplied_dai",
+          "withdraw_shares_and_effects",
+          "withdraw_sends_assets_to_receiver",
+          "redeem_shares_and_effects",
+          "redeem_sends_assets_to_receiver",
+          "deposit_mint_invalid_receiver_reverts_atomically",
+          "withdraw_redeem_insufficient_balance_reverts_atomically",
+          "delegated_withdraw_redeem_allowance",
+          "operations_change_only_named_balances"
+        ],
+        "note": "The real dss Pot, DaiJoin and Dai code is not in the project, so the model cannot be checked against it. Assumptions JUSTIFIED BY THE AUTHOR (could not be verified):\n- Pot.join/exit change pie by exactly wad (pot.sol:154-165).\n- The drip formula (pot.sol:144-150).\n- \"DaiJoin.join(usr,wad) burns wad DAI from the caller ... DaiJoin.exit(usr,wad) mints wad DAI to usr (join.sol:164-174)\", plus \"SavingsDai always calls it as daiJoin.join(address(this), assets)\".\n- \"Dai.transferFrom moves exactly wad, or reverts (dai.sol:78-95)\".\n- The require_uint256 drops: \"Pot.join uses a checked add\", \"Pot.exit uses a checked sub\".\n\nNOT JUSTIFIED:\n- gPotPie init 0 (no comment).\n- gDaiBal is a mathint with no non-negativity bound.\n- The Pot getters are free ghosts.\n- gRpow is uninterpreted.\n- These reverts are left out: Pot.join's now==rho check, Dai's balance and allowance checks, DaiJoin.exit's live check, and the Vat move balance checks. The only argument given is that no rule asserts liveness.\n\nThe revert rules here assert reverts raised by SavingsDai's own requires before any external call, and every dropped path reverts in the real code too, so nothing hides a counterexample."
+      },
+      {
+        "target": "[invariants.conf] SavingsDai_external_model.spec: Pot pie model (gPotPie init_state axiom, potJoinImpl/potExitImpl)",
+        "concern": "unverified_model",
+        "effect": "none",
+        "properties_at_risk": [
+          "share_pot_conservation",
+          "share_ledger_conservation"
+        ],
+        "note": "The real dss Pot code is not in the project, so the model cannot be checked against it. Assumptions JUSTIFIED BY THE AUTHOR (could not be verified): \"Pot.join(wad) / Pot.exit(wad) change pie[address(SavingsDai)] by exactly wad (dss/src/pot.sol:154-165)\"; the overflow and underflow paths dropped by require_uint256 revert in Pot's checked _add/_sub. NOT JUSTIFIED: gPotPie starts at 0 for the vault (init_state axiom, no comment); pie changes only through these two summaries; drip's state and reverts as modelled. On the real code these choices hide no violating execution of either invariant. The modulo-2^256 balance-sum ghost differs from the true sum only in states where the sum overflows, which the real Pot's checked pie add prevents."
+      },
+      {
+        "target": "[referral.conf] SavingsDai_external_model.spec: Pot/DaiJoin/DAI ghost model used by referral deposit/mint",
+        "concern": "unverified_model",
+        "effect": "none",
+        "properties_at_risk": [
+          "referral_deposit_equivalence",
+          "referral_mint_equivalence"
+        ],
+        "note": "The real dss Pot, DaiJoin and Dai code is not in the project, so the model cannot be checked against it. Assumptions JUSTIFIED BY THE AUTHOR (could not be verified):\n- Pot.join changes pie by exactly wad (pot.sol:154-165).\n- The drip formula (pot.sol:144-150).\n- DaiJoin.join burns wad from the caller (join.sol:164-174), and SavingsDai always passes address(this) as usr.\n- Dai.transferFrom moves exactly wad or reverts (dai.sol:78-95).\n- The checked-add require_uint256 drop.\n\nNOT JUSTIFIED:\n- gPotPie init 0.\n- The Pot getters are free ghosts.\n- gRpow is uninterpreted.\n- gDaiBal is unbounded below.\n- These reverts are left out: Pot.join now==rho, Dai balance/allowance, and the Vat balance checks.\n\nThe rules assert effects given success, so leaving out reverts cannot hide a counterexample."
+      }
+    ],
+    "false_proof_findings": 0,
+    "at_risk_properties": [],
+    "tractability": [],
+    "tractability_note": ""
+  },
+  "mutation": null,
+  "evaluation_summary": {
+    "specs": {
+      "complete": 7,
+      "incomplete": 0,
+      "orphaned": 0,
+      "unknown": 0
+    },
+    "confs": {
+      "in_scope": 8,
+      "ran": 8,
+      "build_failed": 0,
+      "run_failed": 0
+    },
+    "rules": {
+      "good": 65,
+      "bad": 1,
+      "timeout": 0,
+      "error": 0,
+      "unknown": 0,
+      "sanity_failed": 0
+    },
+    "properties": {
+      "total": 50,
+      "attempted": 47,
+      "faithfulness_exact": 30,
+      "faithfulness_partial": 17,
+      "faithfulness_wrong": 0
+    }
+  },
+  "evaluated": {
+    "property_suite": "certora/properties/full.property-suite.json",
+    "verification_results": "certora/report/verification-results.json"
+  },
+  "run_failure": null
+}

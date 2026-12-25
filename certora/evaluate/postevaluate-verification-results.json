@@ -1,0 +1,1281 @@
+{
+  "schema": "certora-autoprover-results/1",
+  "run": {
+    "source": {
+      "repository": "https://github.com/Certora/sdai.git",
+      "commit": "64bdcb24009fb4c858e8058c452ffa1bfba57027"
+    },
+    "main_contracts": [
+      "src/SavingsDai.sol:SavingsDai"
+    ],
+    "main_contract": "src/SavingsDai.sol:SavingsDai",
+    "property_suite": "certora/properties/full.property-suite.json",
+    "skill_version": "0.16.0",
+    "generated_at": "2026-12-25T13:25:31Z",
+    "property_generator_run_id": null
+  },
+  "findings": [],
+  "properties": [
+    {
+      "id": "share_pot_conservation",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "share_pot_conservation",
+          "spec": "certora/specs/invariants.spec",
+          "conf": "certora/confs/invariants.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/b1baebaf-b242-48bb-8c80-36dc908dfba9/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "share_ledger_conservation",
+      "owner": null,
+      "status": "partial",
+      "status_note": "The rule proves totalSupply ≡ sum(balanceOf) mod 2^256, not integer equality. A wrap in the unchecked `balanceOf[to] += value` (src/SavingsDai.sol:158, 184) or `balanceOf[receiver] + shares` (src/SavingsDai.sol:233) lowers the true sum by 2^256 but leaves gSumBalances unchanged. Ruling that out needs a per-account bound balanceOf[a] <= totalSupply, and that bound (balance_bounded_by_supply) is not proved.",
+      "rules": [
+        {
+          "rule": "share_ledger_conservation",
+          "spec": "certora/specs/invariants.spec",
+          "conf": "certora/confs/invariants.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/b1baebaf-b242-48bb-8c80-36dc908dfba9/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "balance_bounded_by_supply",
+      "owner": null,
+      "status": "skipped",
+      "status_note": "The ghost-sum abstraction tracks only totalSupply == sum(balances); it does not expose the sum’s distribution, so the prover cannot derive balanceOf[a] <= totalSupply for an arbitrary address. The property is true in reachable states (balances are uint256 and sum to totalSupply) and is used as a design-derived premise in the operations rules; see the commentary.",
+      "rules": [],
+      "findings": [],
+      "faithfulness": null,
+      "mutants": null
+    },
+    {
+      "id": "transfer_exact_and_supply_preserved",
+      "owner": null,
+      "status": "partial",
+      "status_note": "The rule never checks that 'every other balance is unchanged'. No balanceOf[other] assertion exists for transfer (SavingsDai.sol:151-164) in the rule mapped to this property.",
+      "rules": [
+        {
+          "rule": "transfer_exact_and_supply_preserved",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "transfer_rejects_invalid_receiver",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "transfer_rejects_zero_receiver",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        },
+        {
+          "rule": "transfer_rejects_self_receiver",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "transfer_insufficient_balance_reverts_atomically",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "transfer_insufficient_balance_reverts_atomically",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "transfer_to_self_is_accounting_neutral",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "transfer_to_self_is_accounting_neutral",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "transferFrom_exact_and_supply_preserved",
+      "owner": null,
+      "status": "partial",
+      "status_note": "The rule never checks that 'every other balance is unchanged'. No balanceOf[other] assertion exists for transferFrom (SavingsDai.sol:166-190) in the rule mapped to this property.",
+      "rules": [
+        {
+          "rule": "transferFrom_exact_and_supply_preserved",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "transferFrom_finite_allowance_consumed_exactly",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "transferFrom_finite_allowance_consumed_exactly",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "transferFrom_infinite_allowance_unchanged",
+      "owner": null,
+      "status": "partial",
+      "status_note": "`require caller != from` drops the case where the caller is from and allowance[from][from] == max. The contract accepts that case, since it skips the allowance branch at SavingsDai.sol:172, so this rule never asserts it.",
+      "rules": [
+        {
+          "rule": "transferFrom_infinite_allowance_unchanged",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "transferFrom_self_consumes_no_allowance",
+      "owner": null,
+      "status": "partial",
+      "status_note": "The claim 'succeeds even when the allowance is zero' is not established, because there is no @withrevert or lastReverted check. 'Changes no allowance' is checked only for the slot allowance[caller][caller].",
+      "rules": [
+        {
+          "rule": "transferFrom_self_consumes_no_allowance",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "transferFrom_insufficient_allowance_reverts_atomically",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "transferFrom_insufficient_allowance_reverts_atomically",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "transfer_unrelated_balances_unchanged",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "transfer_unrelated_balances_unchanged",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        },
+        {
+          "rule": "transferFrom_unrelated_balances_unchanged",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "approve_replaces_only_callers_allowance",
+      "owner": null,
+      "status": "partial",
+      "status_note": "The claim says no balance changes, but only balanceOf[caller] is asserted. Other accounts' balances are not checked after approve (SavingsDai.sol:192-198).",
+      "rules": [
+        {
+          "rule": "approve_replaces_only_callers_allowance",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "increase_allowance_exact",
+      "owner": null,
+      "status": "partial",
+      "status_note": "The rule leaves out 'only the caller's allowance' (no other allowance slot is checked) and 'changes no balance or totalSupply' (neither is asserted) for increaseAllowance (SavingsDai.sol:200-207).",
+      "rules": [
+        {
+          "rule": "increase_allowance_exact",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "decrease_allowance_exact_and_below_zero_reverts",
+      "owner": null,
+      "status": "partial",
+      "status_note": "No assertion covers the 'only the caller's allowance' part. No other allowance slot is checked after decreaseAllowance (SavingsDai.sol:209-220).",
+      "rules": [
+        {
+          "rule": "decrease_allowance_exact",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        },
+        {
+          "rule": "decrease_allowance_below_zero_reverts",
+          "spec": "certora/specs/erc-20-share-token.spec",
+          "conf": "certora/confs/erc-20-share-token.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/d5eb0745-fa53-4d95-bc36-df02a28e371c/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "deposit_shares_and_effects",
+      "owner": null,
+      "status": "partial",
+      "status_note": "The rule never asserts the 'every other share balance unchanged' part of the claim. That check is in deposit_unrelated_balance_unchanged, which is not mapped to this property. The Pot pie effect relies on the author's justified model of Pot.join (pot.sol:154-165), which could not be checked against the real code.",
+      "rules": [
+        {
+          "rule": "deposit_effects",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p1.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "deposit_moves_all_supplied_dai",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "deposit_effects",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p1.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "mint_assets_and_effects",
+      "owner": null,
+      "status": "partial",
+      "status_note": "The rule never asserts the 'every other share balance unchanged' part of the claim. That check is in mint_unrelated_balance_unchanged, which is not mapped to this property.",
+      "rules": [
+        {
+          "rule": "mint_effects",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p1.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "mint_moves_all_supplied_dai",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "mint_effects",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p1.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "withdraw_shares_and_effects",
+      "owner": null,
+      "status": "partial",
+      "status_note": "The rule never asserts the 'every other share balance unchanged' part of the claim. That check is in withdraw_unrelated_balance_unchanged, which is not mapped to this property.",
+      "rules": [
+        {
+          "rule": "withdraw_effects",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p1.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "withdraw_sends_assets_to_receiver",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "withdraw_effects",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p1.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "redeem_shares_and_effects",
+      "owner": null,
+      "status": "partial",
+      "status_note": "The rule never asserts the 'every other share balance unchanged' part of the claim. That check is in redeem_unrelated_balance_unchanged, which is not mapped to this property.",
+      "rules": [
+        {
+          "rule": "redeem_effects",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p1.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "redeem_sends_assets_to_receiver",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "redeem_effects",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p1.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "deposit_mint_invalid_receiver_reverts_atomically",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "deposit_zero_receiver_reverts",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p1.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report"
+        },
+        {
+          "rule": "deposit_self_receiver_reverts",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p1.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report"
+        },
+        {
+          "rule": "mint_zero_receiver_reverts",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p1.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report"
+        },
+        {
+          "rule": "mint_self_receiver_reverts",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p1.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/02cecaa2-e26d-4573-83a7-e2f3421bb687/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "withdraw_redeem_insufficient_balance_reverts_atomically",
+      "owner": null,
+      "status": "partial",
+      "status_note": "Because of `require caller == owner`, the rules do not cover a third party (msg.sender != owner) whose owner has too few shares. The contract does not exclude this case; it reverts only through the balance check at SavingsDai.sol:243, which runs before the allowance check at SavingsDai.sol:248. The chi > 0 premise only drops the path where the division itself reverts.",
+      "rules": [
+        {
+          "rule": "withdraw_insufficient_balance_reverts",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p2.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report"
+        },
+        {
+          "rule": "redeem_insufficient_balance_reverts",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p2.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "delegated_withdraw_redeem_allowance",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "withdraw_delegated_allowance_consumed",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p2.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report"
+        },
+        {
+          "rule": "withdraw_infinite_allowance_unchanged",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p2.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report"
+        },
+        {
+          "rule": "withdraw_insufficient_allowance_reverts",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p2.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report"
+        },
+        {
+          "rule": "redeem_delegated_allowance_consumed",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p2.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report"
+        },
+        {
+          "rule": "redeem_infinite_allowance_unchanged",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p2.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report"
+        },
+        {
+          "rule": "redeem_insufficient_allowance_reverts",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p2.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "operations_change_only_named_balances",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "deposit_unrelated_balance_unchanged",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p2.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report"
+        },
+        {
+          "rule": "mint_unrelated_balance_unchanged",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p2.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report"
+        },
+        {
+          "rule": "withdraw_unrelated_balance_unchanged",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p2.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report"
+        },
+        {
+          "rule": "redeem_unrelated_balance_unchanged",
+          "spec": "certora/specs/erc-4626-operations.spec",
+          "conf": "certora/confs/erc-4626-operations-p2.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/ed76b13c-4783-485e-8ae1-fbf7908c5d2e/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "convert_roundtrip_assets_no_gain",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "convert_roundtrip_assets_no_gain",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "convert_roundtrip_shares_no_gain",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "convert_roundtrip_shares_no_gain",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "deposit_preview_rounds_down",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "deposit_preview_rounds_down",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "mint_preview_rounds_up",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "mint_preview_rounds_up",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "withdraw_preview_rounds_up",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "withdraw_preview_rounds_up",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "redeem_preview_rounds_down",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "redeem_preview_rounds_down",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "previews_match_conversions",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "previewDeposit_equals_convertToShares",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        },
+        {
+          "rule": "previewRedeem_equals_convertToAssets",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "preview_matches_operation",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "previewDeposit_matches_deposit",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        },
+        {
+          "rule": "previewMint_matches_mint",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        },
+        {
+          "rule": "previewWithdraw_matches_withdraw",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        },
+        {
+          "rule": "previewRedeem_matches_redeem",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "view_drip_consistency",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "view_drip_consistency_shares",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        },
+        {
+          "rule": "view_drip_consistency_assets",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "total_assets_formula",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "total_assets_equals_convert_to_assets",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "max_limits",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "max_deposit_is_unbounded",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        },
+        {
+          "rule": "max_mint_is_unbounded",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        },
+        {
+          "rule": "max_withdraw_is_owner_assets",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        },
+        {
+          "rule": "max_redeem_is_owner_shares",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "asset_identity",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "asset_is_dai",
+          "spec": "certora/specs/erc-4626-conversions.spec",
+          "conf": "certora/confs/erc-4626-conversions.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/220f69f7-479e-4a16-8207-bc2048103802/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "referral_deposit_equivalence",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "referral_deposit_effects",
+          "spec": "certora/specs/referral.spec",
+          "conf": "certora/confs/referral.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/cd0ad8ac-9a66-4aff-9ee8-812e430138a5/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "referral_mint_equivalence",
+      "owner": null,
+      "status": "partial",
+      "status_note": "The rule checks only the return value, totalSupply, balanceOf[receiver], gPotPie, gDaiBal[caller] and gDaiBal[vault]. It does not check that the referral overload (src/SavingsDai.sol:325-328) leaves all other state untouched, such as other holders' balances and allowances. It also never compares against a run of mint(shares, receiver) from the same storage.",
+      "rules": [
+        {
+          "rule": "referral_mint_effects",
+          "spec": "certora/specs/referral.spec",
+          "conf": "certora/confs/referral.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/cd0ad8ac-9a66-4aff-9ee8-812e430138a5/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "permit_success_sets_allowance_and_increments_nonce",
+      "owner": null,
+      "status": "partial",
+      "status_note": "Only balanceOf[owner] is checked. Balances of other accounts, such as the spender, are never compared, so 'changes no share balance' is only partly asserted. permit (src/SavingsDai.sol:389-419) writes only nonces and allowance, so the risk is low.",
+      "rules": [
+        {
+          "rule": "permit_success_effects",
+          "spec": "certora/specs/permit.spec",
+          "conf": "certora/confs/permit.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "permit_failure_atomic",
+      "owner": null,
+      "status": "partial",
+      "status_note": "'Every share balance' is checked only as balanceOf[owner]. Other accounts' balances are not compared after a reverted permit (a revert rolls back all state, so the gap carries no real risk).",
+      "rules": [
+        {
+          "rule": "permit_failure_atomic",
+          "spec": "certora/specs/permit.spec",
+          "conf": "certora/confs/permit.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "permit_expired_reverts",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "permit_expired_reverts",
+          "spec": "certora/specs/permit.spec",
+          "conf": "certora/confs/permit.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "permit_zero_owner_reverts",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "permit_zero_owner_reverts",
+          "spec": "certora/specs/permit.spec",
+          "conf": "certora/confs/permit.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "permit_replay_protection",
+      "owner": null,
+      "status": "not_proven",
+      "status_note": "permit_replay_protection is VIOLATED by a counterexample in which signature validation accepts the same signature for two different digests (nonce n and n+1). The claim's premise excludes this case, so it is a limitation of the verification setup, not a contract bug. No other rule is mapped to this property. The nonce increment that changes the digest (src/SavingsDai.sol:400) is proven separately by permit_success_effects.",
+      "rules": [
+        {
+          "rule": "permit_replay_protection",
+          "spec": "certora/specs/permit.spec",
+          "conf": "certora/confs/permit.conf",
+          "result": "violated",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/e260ede4-7ee9-4ef1-924d-63049ee7dc79/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "mutants": null
+    },
+    {
+      "id": "immutable_dependencies",
+      "owner": null,
+      "status": "verified",
+      "status_note": null,
+      "rules": [
+        {
+          "rule": "immutable_dependencies",
+          "spec": "certora/specs/deployment.spec",
+          "conf": "certora/confs/deployment.conf",
+          "result": "verified",
+          "job_url": "https://app.certora.com/orgs/certora/jobs/9d57c292-047c-4a7e-8ad4-e0878d202f3f/report"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact",
+      "mutants": null
+    },
+    {
+      "id": "constructor_derives_dependencies",
+      "owner": null,
+      "status": "skipped",
+      "status_note": "CVL forbids calling a constructor directly, and vat/dai are immutables with no CVL-visible storage. The assignments are direct code reads (SavingsDai.sol:90-92): vat = daiJoin.vat(), dai = daiJoin.dai(), pot = _pot.",
+      "rules": [],
+      "findings": [],
+      "faithfulness": null,
+      "mutants": null
+    },
+    {
+      "id": "deployment_chain_id_recorded",
+      "owner": null,
+      "status": "skipped",
+      "status_note": "CVL has no block.chainid expression and cannot call the constructor, so deploymentChainId == construction-time chain id cannot be stated. The assignment is a direct read of CHAINID (SavingsDai.sol:94).",
+      "rules": [],
+      "findings": [],
+      "faithfulness": null,
+      "mutants": null
+    }
+  ],
+  "models": [
+    {
+      "name": "Pot (chi, rho, dsr, drip, join, exit)",
+      "source": "github.com/makerdao/dss @ fa4f663, src/pot.sol",
+      "assumptions": [
+        {
+          "text": "drip() returns rpow(dsr, now-rho)*chi/RAY and sets rho=now, chi to that value.",
+          "justified": true,
+          "justification": "pot.sol:144-152 computes _rmul(_rpow(dsr, now-rho, ONE), chi) and sets rho and chi."
+        },
+        {
+          "text": "join(shares) adds shares to the vault pie and exit(shares) subtracts it.",
+          "justified": true,
+          "justification": "pot.sol:154-165 credits/debits pie[msg.sender] and Pie."
+        },
+        {
+          "text": "join() does not enforce now==rho in the model.",
+          "justified": true,
+          "justification": "Over-approximates the callee; SavingsDai calls drip() immediately before join() (SavingsDai.sol:208,228-229), so the real require adds no code path."
+        },
+        {
+          "text": "The vat-side suck/move effects of drip/join are not tracked.",
+          "justified": true,
+          "justification": "No property observes vat internal balances; the ERC-20 DAI side is tracked by the DaiJoin/DAI models."
+        }
+      ],
+      "properties": [
+        "share_pot_conservation",
+        "deposit_shares_and_effects",
+        "deposit_moves_all_supplied_dai",
+        "mint_assets_and_effects",
+        "mint_moves_all_supplied_dai",
+        "withdraw_shares_and_effects",
+        "withdraw_sends_assets_to_receiver",
+        "redeem_shares_and_effects",
+        "redeem_sends_assets_to_receiver",
+        "deposit_mint_invalid_receiver_reverts_atomically",
+        "withdraw_redeem_insufficient_balance_reverts_atomically",
+        "delegated_withdraw_redeem_allowance",
+        "operations_change_only_named_balances",
+        "convert_roundtrip_assets_no_gain",
+        "convert_roundtrip_shares_no_gain",
+        "deposit_preview_rounds_down",
+        "mint_preview_rounds_up",
+        "withdraw_preview_rounds_up",
+        "redeem_preview_rounds_down",
+        "previews_match_conversions",
+        "preview_matches_operation",
+        "view_drip_consistency",
+        "total_assets_formula",
+        "referral_deposit_equivalence",
+        "referral_mint_equivalence"
+      ]
+    },
+    {
+      "name": "DaiJoin (vat, dai, join, exit)",
+      "source": "github.com/makerdao/dss @ fa4f663, src/daiJoin.sol",
+      "assumptions": [
+        {
+          "text": "vat() and dai() return the constructor immutables.",
+          "justified": true,
+          "justification": "daiJoin.sol stores both as immutables."
+        },
+        {
+          "text": "join(usr,wad) debits usr ERC-20 DAI by wad; exit(usr,wad) credits it.",
+          "justified": true,
+          "justification": "join does dai.transferFrom(msg.sender,address(this),wad); exit does dai.transfer(usr,wad)."
+        },
+        {
+          "text": "The vat-side move and the DaiJoin own DAI balance are not tracked.",
+          "justified": true,
+          "justification": "No property observes them."
+        }
+      ],
+      "properties": [
+        "deposit_shares_and_effects",
+        "deposit_moves_all_supplied_dai",
+        "mint_assets_and_effects",
+        "mint_moves_all_supplied_dai",
+        "withdraw_shares_and_effects",
+        "withdraw_sends_assets_to_receiver",
+        "redeem_shares_and_effects",
+        "redeem_sends_assets_to_receiver",
+        "deposit_mint_invalid_receiver_reverts_atomically",
+        "withdraw_redeem_insufficient_balance_reverts_atomically",
+        "delegated_withdraw_redeem_allowance",
+        "operations_change_only_named_balances",
+        "referral_deposit_equivalence",
+        "referral_mint_equivalence",
+        "immutable_dependencies"
+      ]
+    },
+    {
+      "name": "DAI (transferFrom, approve)",
+      "source": "github.com/makerdao/dss @ fa4f663, src/dai.sol",
+      "assumptions": [
+        {
+          "text": "transferFrom moves value and returns true; approve sets the allowance and returns true.",
+          "justified": true,
+          "justification": "dai.sol returns true on success and reverts (never false) on failure; SavingsDai wraps every call in require, so a real failure reverts the operation, which a non-@withrevert rule drops."
+        },
+        {
+          "text": "The model does not check the caller DAI allowance or balance.",
+          "justified": true,
+          "justification": "Over-approximates the successful-call set; a property proved for every such state holds for the real subset. It is why the deposit/mint rules exclude caller==vault."
+        }
+      ],
+      "properties": [
+        "deposit_shares_and_effects",
+        "deposit_moves_all_supplied_dai",
+        "mint_assets_and_effects",
+        "mint_moves_all_supplied_dai",
+        "withdraw_shares_and_effects",
+        "withdraw_sends_assets_to_receiver",
+        "redeem_shares_and_effects",
+        "redeem_sends_assets_to_receiver",
+        "deposit_mint_invalid_receiver_reverts_atomically",
+        "withdraw_redeem_insufficient_balance_reverts_atomically",
+        "delegated_withdraw_redeem_allowance",
+        "operations_change_only_named_balances",
+        "referral_deposit_equivalence",
+        "referral_mint_equivalence"
+      ]
+    },
+    {
+      "name": "_rpow (uninterpreted ghost gRpow[base][exp])",
+      "source": "src/SavingsDai.sol internal _rpow",
+      "assumptions": [
+        {
+          "text": "The internal _rpow is an uninterpreted function of (base, power).",
+          "justified": true,
+          "justification": "The view path and drip call the same function, and every rule uses an equality or inequality valid for any nonnegative value. An uninterpreted function over-approximates a deterministic one, so a universal property proved over all values holds for the real value. This is an over-approximation argument, not a proved rule."
+        }
+      ],
+      "properties": [
+        "share_pot_conservation",
+        "deposit_shares_and_effects",
+        "deposit_moves_all_supplied_dai",
+        "mint_assets_and_effects",
+        "mint_moves_all_supplied_dai",
+        "withdraw_shares_and_effects",
+        "withdraw_sends_assets_to_receiver",
+        "redeem_shares_and_effects",
+        "redeem_sends_assets_to_receiver",
+        "deposit_mint_invalid_receiver_reverts_atomically",
+        "withdraw_redeem_insufficient_balance_reverts_atomically",
+        "delegated_withdraw_redeem_allowance",
+        "operations_change_only_named_balances",
+        "convert_roundtrip_assets_no_gain",
+        "convert_roundtrip_shares_no_gain",
+        "deposit_preview_rounds_down",
+        "mint_preview_rounds_up",
+        "withdraw_preview_rounds_up",
+        "redeem_preview_rounds_down",
+        "previews_match_conversions",
+        "preview_matches_operation",
+        "view_drip_consistency",
+        "total_assets_formula",
+        "referral_deposit_equivalence",
+        "referral_mint_equivalence"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "Permit replay rejection cannot be proved: ecrecover and the EIP-1271 staticcall are uninterpreted, so the prover can accept one signature for two different digests. The nonce increment is proved; the final rejection is an ECDSA/compliant-wallet assumption.",
+      "properties": [
+        "permit_replay_protection"
+      ]
+    },
+    {
+      "description": "A per-address balance bound (balanceOf[a] <= totalSupply) is not provable from the ghost-sum invariant, which does not expose the sum distribution. It is used as a design premise in the transfer and deposit/mint rules.",
+      "properties": [
+        "balance_bounded_by_supply",
+        "transfer_exact_and_supply_preserved",
+        "transferFrom_exact_and_supply_preserved",
+        "deposit_shares_and_effects",
+        "mint_assets_and_effects",
+        "referral_deposit_equivalence",
+        "referral_mint_equivalence"
+      ]
+    },
+    {
+      "description": "CVL cannot call a constructor directly and has no block.chainid expression, so the constructor-derived immutables and the recorded deployment chain id are not stated as rules; both are direct code reads (SavingsDai.sol:90-94).",
+      "properties": [
+        "constructor_derives_dependencies",
+        "deployment_chain_id_recorded"
+      ]
+    },
+    {
+      "description": "The external contracts (DAI, DaiJoin, Vat, Pot) are modelled, not verified. Every operations, referral and conversion verdict, and share_pot_conservation, is conditional on the model in this report.",
+      "properties": [
+        "share_pot_conservation",
+        "deposit_shares_and_effects",
+        "deposit_moves_all_supplied_dai",
+        "mint_assets_and_effects",
+        "mint_moves_all_supplied_dai",
+        "withdraw_shares_and_effects",
+        "withdraw_sends_assets_to_receiver",
+        "redeem_shares_and_effects",
+        "redeem_sends_assets_to_receiver",
+        "deposit_mint_invalid_receiver_reverts_atomically",
+        "withdraw_redeem_insufficient_balance_reverts_atomically",
+        "delegated_withdraw_redeem_allowance",
+        "operations_change_only_named_balances",
+        "convert_roundtrip_assets_no_gain",
+        "convert_roundtrip_shares_no_gain",
+        "deposit_preview_rounds_down",
+        "mint_preview_rounds_up",
+        "withdraw_preview_rounds_up",
+        "redeem_preview_rounds_down",
+        "previews_match_conversions",
+        "preview_matches_operation",
+        "view_drip_consistency",
+        "total_assets_formula",
+        "referral_deposit_equivalence",
+        "referral_mint_equivalence"
+      ]
+    },
+    {
+      "description": "No liveness (must-not-revert), reentrancy, access-control, hash-key or upgradeability property was formulated; property_coverage.json records why each class does not apply to this contract.",
+      "properties": []
+    }
+  ]
+}

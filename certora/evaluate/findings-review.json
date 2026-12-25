@@ -1,0 +1,9 @@
+{
+  "schema": "certora-autoprover-findings-review/1",
+  "tool": "spec-evaluator 0.1.0",
+  "generated_at": "2026-12-25T17:40:59.324157Z",
+  "results_sha256": "98c9996db22c2d60a10deace0892a227f084b612779a63b5d5a09cfd475ba7f9",
+  "evaluation_sha256": "8c31f614bbd7495de4b228118d8530f2b504bc15a7379d83744f1a11620f38e9",
+  "findings": [],
+  "merges": []
+}
