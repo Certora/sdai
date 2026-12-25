@@ -1,0 +1,89 @@
+{
+  "status": "ACCEPTED",
+  "properties": {
+    "convert_roundtrip_assets_no_gain": {
+      "rules": [
+        "convert_roundtrip_assets_no_gain"
+      ],
+      "status": "VERIFIED"
+    },
+    "convert_roundtrip_shares_no_gain": {
+      "rules": [
+        "convert_roundtrip_shares_no_gain"
+      ],
+      "status": "VERIFIED"
+    },
+    "deposit_preview_rounds_down": {
+      "rules": [
+        "deposit_preview_rounds_down"
+      ],
+      "status": "VERIFIED"
+    },
+    "mint_preview_rounds_up": {
+      "rules": [
+        "mint_preview_rounds_up"
+      ],
+      "status": "VERIFIED"
+    },
+    "withdraw_preview_rounds_up": {
+      "rules": [
+        "withdraw_preview_rounds_up"
+      ],
+      "status": "VERIFIED"
+    },
+    "redeem_preview_rounds_down": {
+      "rules": [
+        "redeem_preview_rounds_down"
+      ],
+      "status": "VERIFIED"
+    },
+    "previews_match_conversions": {
+      "rules": [
+        "previewDeposit_equals_convertToShares",
+        "previewRedeem_equals_convertToAssets"
+      ],
+      "status": "VERIFIED"
+    },
+    "preview_matches_operation": {
+      "rules": [
+        "previewDeposit_matches_deposit",
+        "previewMint_matches_mint",
+        "previewWithdraw_matches_withdraw",
+        "previewRedeem_matches_redeem"
+      ],
+      "status": "VERIFIED"
+    },
+    "view_drip_consistency": {
+      "rules": [
+        "view_drip_consistency_shares",
+        "view_drip_consistency_assets"
+      ],
+      "status": "VERIFIED"
+    },
+    "total_assets_formula": {
+      "rules": [
+        "total_assets_equals_convert_to_assets"
+      ],
+      "status": "VERIFIED"
+    },
+    "max_limits": {
+      "rules": [
+        "max_deposit_is_unbounded",
+        "max_mint_is_unbounded",
+        "max_withdraw_is_owner_assets",
+        "max_redeem_is_owner_shares"
+      ],
+      "status": "VERIFIED"
+    },
+    "asset_identity": {
+      "rules": [
+        "asset_is_dai"
+      ],
+      "status": "VERIFIED"
+    }
+  },
+  "invariants_required": [],
+  "job_urls": [
+    "https://app.certora.com/orgs/certora/jobs/1109d912-28d7-44aa-bde1-f83c15823e60/report"
+  ]
+}

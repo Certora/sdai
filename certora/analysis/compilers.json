@@ -1,0 +1,9 @@
+{
+  "source": "resolved plan (forge compiler resolve)",
+  "versions": ["0.8.17"],
+  "closure_versions": ["0.8.17"],
+  "alias_dir": "/work/certora/solc-bin",
+  "aliases": {"solc8.17": "0.8.17"},
+  "binary_sources": {},
+  "notes": "forge compiler resolve reported a single version 0.8.17 covering all 115 compilation units, including src/SavingsDai.sol. solc-select store already had 0.8.17; alias solc8.17 points at ~/.solc-select/artifacts/solc-0.8.17/solc-0.8.17. The forge resolve run reported failed submodule install attempts for lib/dss-test and lib/erc4626-tests, but those directories are already checked out and the plan still resolved."
+}

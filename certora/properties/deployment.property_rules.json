@@ -1,0 +1,25 @@
+{
+  "status": "ACCEPTED",
+  "properties": {
+    "immutable_dependencies": {
+      "rules": [
+        "immutable_dependencies"
+      ],
+      "status": "VERIFIED"
+    },
+    "constructor_derives_dependencies": {
+      "rules": [],
+      "status": "SKIPPED",
+      "reason": "CVL forbids calling a constructor directly, and vat/dai are immutables with no CVL-visible storage. The assignments are direct code reads (SavingsDai.sol:90-92): vat = daiJoin.vat(), dai = daiJoin.dai(), pot = _pot."
+    },
+    "deployment_chain_id_recorded": {
+      "rules": [],
+      "status": "SKIPPED",
+      "reason": "CVL has no block.chainid expression and cannot call the constructor, so deploymentChainId == construction-time chain id cannot be stated. The assignment is a direct read of CHAINID (SavingsDai.sol:94)."
+    }
+  },
+  "invariants_required": [],
+  "job_urls": [
+    "https://app.certora.com/orgs/certora/jobs/4634abbd-988b-4bb4-bb4a-b7a827b7b74a/report"
+  ]
+}

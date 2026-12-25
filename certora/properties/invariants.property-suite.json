@@ -1,0 +1,26 @@
+{
+  "component": {
+    "name": "Structural invariants",
+    "description": "Sane-state facts that hold from construction and are preserved by every method, ruling out infeasible starting states such as a balance above totalSupply or a share supply that is not backed by Pot pie."
+  },
+  "properties": [
+    {
+      "id": "share_pot_conservation",
+      "sort": "invariant",
+      "description": "At all times the total sDAI supply equals the vault's normalized Pot balance: totalSupply == pot.pie(address(SavingsDai)). Both are zero at construction; every share mint is paired with Pot.join(shares) and every share burn with Pot.exit(shares).",
+      "source": "added"
+    },
+    {
+      "id": "share_ledger_conservation",
+      "sort": "invariant",
+      "description": "At all times totalSupply equals the sum of all sDAI balances across all addresses. Transfers redistribute balances without changing the sum; mints and burns change the sum by exactly the shares created or destroyed.",
+      "source": "added"
+    },
+    {
+      "id": "balance_bounded_by_supply",
+      "sort": "invariant",
+      "description": "Every account's sDAI balance is at most totalSupply. This rules out infeasible states in which unchecked balance arithmetic or a burn of more shares than exist could be reached.",
+      "source": "added"
+    }
+  ]
+}

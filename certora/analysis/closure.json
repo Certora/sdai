@@ -1,0 +1,54 @@
+{
+  "main_contract": "src/SavingsDai.sol:SavingsDai",
+  "scene_files": ["src/SavingsDai.sol:SavingsDai"],
+  "closure": [
+    {
+      "contract": "SavingsDai",
+      "role": "main contract under verification",
+      "sort": "singleton",
+      "in_scene": true
+    }
+  ],
+  "excluded_from_scene": [
+    {
+      "contract": "DaiMock / DaiJoinMock / PotMock / VatMock",
+      "reason": "test doubles under src/test/mocks; PotMock has no drip() and its chi is driven by a test-only setYield, so it does not implement the Maker Pot interface or arithmetic the design doc assumes. They are not production implementers and are not placed in the scene."
+    },
+    {
+      "contract": "Maker Vat, Pot, DaiJoin, DAI",
+      "reason": "trusted external dependencies outside the project; modelled with CVL ghost state and expression summaries taken from the real dss sources (see external_sources)."
+    }
+  ],
+  "proxy_mappings": [],
+  "erc7201_structs": [],
+  "external_sources": {
+    "Pot": {
+      "source": "github.com/makerdao/dss, cloned read-only",
+      "path": "certora/.external-src/dss/src/pot.sol",
+      "version": "master at clone time",
+      "commit": "fa4f6630afb0624d04a003e920b0d71a00331d98",
+      "used_for": "Pot.join, Pot.exit, Pot.drip, chi/rho/dsr semantics"
+    },
+    "DaiJoin": {
+      "source": "github.com/makerdao/dss, cloned read-only",
+      "path": "certora/.external-src/dss/src/join.sol",
+      "version": "master at clone time",
+      "commit": "fa4f6630afb0624d04a003e920b0d71a00331d98",
+      "used_for": "DaiJoin.join and DaiJoin.exit DAI burn/mint and Vat movement"
+    },
+    "DAI": {
+      "source": "github.com/makerdao/dss, cloned read-only",
+      "path": "certora/.external-src/dss/src/dai.sol",
+      "version": "master at clone time",
+      "commit": "fa4f6630afb0624d04a003e920b0d71a00331d98",
+      "used_for": "transferFrom/approve/mint/burn balance and allowance semantics"
+    },
+    "Vat": {
+      "source": "github.com/makerdao/dss, cloned read-only",
+      "path": "certora/.external-src/dss/src/vat.sol",
+      "version": "master at clone time",
+      "commit": "fa4f6630afb0624d04a003e920b0d71a00331d98",
+      "used_for": "hope and move permission semantics (construction only)"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "component": {
+    "name": "Referral",
+    "description": "The referral overloads of deposit and mint, which add a Referral event without changing accounting."
+  },
+  "properties": [
+    {
+      "id": "referral_deposit_equivalence",
+      "sort": "safety_property",
+      "description": "deposit(assets, receiver, referral) produces exactly the same state changes and return value as the non-referral deposit(assets, receiver) for identical inputs and starting state: the same shares, the same supply/balance/Pot pie transition and the same DAI movement.",
+      "source": "added"
+    },
+    {
+      "id": "referral_mint_equivalence",
+      "sort": "safety_property",
+      "description": "mint(shares, receiver, referral) produces exactly the same state changes and return value as the non-referral mint(shares, receiver) for identical inputs and starting state.",
+      "source": "added"
+    }
+  ]
+}

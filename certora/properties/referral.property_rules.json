@@ -1,0 +1,25 @@
+{
+  "status": "ACCEPTED",
+  "properties": {
+    "referral_deposit_equivalence": {
+      "rules": [
+        "referral_deposit_effects"
+      ],
+      "status": "VERIFIED",
+      "narrower": "caller != the vault itself; receiver balance <= totalSupply (design share-ledger conservation)"
+    },
+    "referral_mint_equivalence": {
+      "rules": [
+        "referral_mint_effects"
+      ],
+      "status": "VERIFIED",
+      "narrower": "same premises as referral_deposit_equivalence"
+    }
+  },
+  "invariants_required": [
+    "certora/specs/invariants.spec:share_pot_conservation"
+  ],
+  "job_urls": [
+    "https://app.certora.com/orgs/certora/jobs/2b1a798c-001a-4c62-ac80-453677662256/report"
+  ]
+}

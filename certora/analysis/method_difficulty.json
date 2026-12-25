@@ -1,0 +1,49 @@
+{
+  "main": "SavingsDai",
+  "sanity": {
+    "before_seconds": 47,
+    "after_seconds": 46,
+    "note": "autosetup sanity 47 s; the model-aware sanity spec (46 methods) 46 s. No method was hard enough to need a summary beyond _rpow."
+  },
+  "methods": [
+    {"method": "constructor", "difficulty": "easy", "note": "only immutable reads and the no-op Vat.hope; base case of both invariants"},
+    {"method": "transfer", "difficulty": "easy"},
+    {"method": "transferFrom", "difficulty": "easy", "note": "allowance branch; exact-movement rule needs the design share-ledger bound"},
+    {"method": "approve", "difficulty": "easy"},
+    {"method": "increaseAllowance", "difficulty": "easy"},
+    {"method": "decreaseAllowance", "difficulty": "easy"},
+    {"method": "deposit(uint256,address)", "difficulty": "moderate", "note": "external DAI/DaiJoin/Pot calls; modelled, not summarized by NONDET"},
+    {"method": "deposit(uint256,address,uint16)", "difficulty": "moderate", "note": "delegates to the same internal deposit"},
+    {"method": "mint(uint256,address)", "difficulty": "moderate"},
+    {"method": "mint(uint256,address,uint16)", "difficulty": "moderate"},
+    {"method": "withdraw", "difficulty": "moderate"},
+    {"method": "redeem", "difficulty": "moderate"},
+    {"method": "permit(bytes32,uint8,bytes32,bytes32)", "difficulty": "moderate", "note": "ecrecover uninterpreted; the replay rule is a prover limitation"},
+    {"method": "permit(bytes)", "difficulty": "moderate", "note": "ERC-1271 staticcall uninterpreted"},
+    {"method": "convertToShares", "difficulty": "moderate", "note": "depends on _rpow"},
+    {"method": "convertToAssets", "difficulty": "moderate"},
+    {"method": "previewDeposit", "difficulty": "moderate"},
+    {"method": "previewMint", "difficulty": "moderate"},
+    {"method": "previewWithdraw", "difficulty": "moderate"},
+    {"method": "previewRedeem", "difficulty": "moderate"},
+    {"method": "totalAssets", "difficulty": "easy"},
+    {"method": "maxDeposit", "difficulty": "easy"},
+    {"method": "maxMint", "difficulty": "easy"},
+    {"method": "maxWithdraw", "difficulty": "easy"},
+    {"method": "maxRedeem", "difficulty": "easy"},
+    {"method": "asset", "difficulty": "easy"},
+    {"method": "vat", "difficulty": "easy"},
+    {"method": "daiJoin", "difficulty": "easy"},
+    {"method": "dai", "difficulty": "easy"},
+    {"method": "pot", "difficulty": "easy"}
+  ],
+  "summaries": [
+    {
+      "function": "_rpow(uint256,uint256)",
+      "summary": "cvlRpow / uninterpreted ghost gRpow[base][exp]",
+      "soundness": "over-approximation: the view path and drip call the same function, and every rule uses an equality or inequality valid for any nonnegative value; the soundness argument is the over-approximation, not a proved rule",
+      "sanity_before_seconds": 47,
+      "sanity_after_seconds": 46
+    }
+  ]
+}

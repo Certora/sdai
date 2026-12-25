@@ -1,0 +1,26 @@
+{
+  "component": {
+    "name": "Deployment and immutable dependencies",
+    "description": "Construction and the four immutable Maker dependency addresses."
+  },
+  "properties": [
+    {
+      "id": "immutable_dependencies",
+      "sort": "safety_property",
+      "description": "vat, daiJoin, dai and pot never change after construction: no external method can alter any of the four dependency addresses.",
+      "source": "added"
+    },
+    {
+      "id": "constructor_derives_dependencies",
+      "sort": "safety_property",
+      "description": "After construction, vat equals the vat reported by daiJoin, dai equals the dai reported by daiJoin, and pot equals the constructor's pot argument.",
+      "source": "added"
+    },
+    {
+      "id": "deployment_chain_id_recorded",
+      "sort": "safety_property",
+      "description": "After construction, deploymentChainId equals the block.chainid at which the contract was deployed, and the stored domain separator is the EIP-712 separator for that chain id.",
+      "source": "added"
+    }
+  ]
+}

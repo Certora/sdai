@@ -1,0 +1,92 @@
+{
+  "status": "ACCEPTED",
+  "properties": {
+    "transfer_exact_and_supply_preserved": {
+      "rules": [
+        "transfer_exact_and_supply_preserved"
+      ],
+      "status": "VERIFIED",
+      "narrower": "the receiver-side addition is bounded by the design\u2019s share-ledger conservation (two balances cannot exceed totalSupply); the self-transfer branch is neutral and unconstrained"
+    },
+    "transfer_rejects_invalid_receiver": {
+      "rules": [
+        "transfer_rejects_zero_receiver",
+        "transfer_rejects_self_receiver"
+      ],
+      "status": "VERIFIED"
+    },
+    "transfer_insufficient_balance_reverts_atomically": {
+      "rules": [
+        "transfer_insufficient_balance_reverts_atomically"
+      ],
+      "status": "VERIFIED"
+    },
+    "transfer_to_self_is_accounting_neutral": {
+      "rules": [
+        "transfer_to_self_is_accounting_neutral"
+      ],
+      "status": "VERIFIED"
+    },
+    "transferFrom_exact_and_supply_preserved": {
+      "rules": [
+        "transferFrom_exact_and_supply_preserved"
+      ],
+      "status": "VERIFIED",
+      "narrower": "the receiver-side addition is bounded by the design\u2019s share-ledger conservation; the from==to branch is neutral"
+    },
+    "transferFrom_finite_allowance_consumed_exactly": {
+      "rules": [
+        "transferFrom_finite_allowance_consumed_exactly"
+      ],
+      "status": "VERIFIED"
+    },
+    "transferFrom_infinite_allowance_unchanged": {
+      "rules": [
+        "transferFrom_infinite_allowance_unchanged"
+      ],
+      "status": "VERIFIED"
+    },
+    "transferFrom_self_consumes_no_allowance": {
+      "rules": [
+        "transferFrom_self_consumes_no_allowance"
+      ],
+      "status": "VERIFIED"
+    },
+    "transferFrom_insufficient_allowance_reverts_atomically": {
+      "rules": [
+        "transferFrom_insufficient_allowance_reverts_atomically"
+      ],
+      "status": "VERIFIED"
+    },
+    "transfer_unrelated_balances_unchanged": {
+      "rules": [
+        "transfer_unrelated_balances_unchanged",
+        "transferFrom_unrelated_balances_unchanged"
+      ],
+      "status": "VERIFIED"
+    },
+    "approve_replaces_only_callers_allowance": {
+      "rules": [
+        "approve_replaces_only_callers_allowance"
+      ],
+      "status": "VERIFIED"
+    },
+    "increase_allowance_exact": {
+      "rules": [
+        "increase_allowance_exact"
+      ],
+      "status": "VERIFIED"
+    },
+    "decrease_allowance_exact_and_below_zero_reverts": {
+      "rules": [
+        "decrease_allowance_exact",
+        "decrease_allowance_below_zero_reverts"
+      ],
+      "status": "VERIFIED"
+    }
+  },
+  "invariants_required": [],
+  "job_urls": [
+    "https://app.certora.com/orgs/certora/jobs/369b04be-4ff9-46b0-b97d-5b415e4f4b93/report"
+  ]
+}

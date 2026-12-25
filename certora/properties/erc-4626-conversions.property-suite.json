@@ -1,0 +1,80 @@
+{
+  "component": {
+    "name": "ERC-4626 conversions",
+    "description": "The read-only value surface: asset identity, totalAssets, share/asset conversion, the four preview functions, and the max limits."
+  },
+  "properties": [
+    {
+      "id": "convert_roundtrip_assets_no_gain",
+      "sort": "safety_property",
+      "description": "At a nonzero effective rate, convertToAssets(convertToShares(assets)) <= assets whenever the intermediate arithmetic does not overflow: a deposit-then-redeem round trip cannot return more assets than it consumed.",
+      "source": "added"
+    },
+    {
+      "id": "convert_roundtrip_shares_no_gain",
+      "sort": "safety_property",
+      "description": "At a nonzero effective rate, convertToShares(convertToAssets(shares)) <= shares whenever the intermediate arithmetic does not overflow: a redeem-then-deposit round trip cannot return more shares than it consumed.",
+      "source": "added"
+    },
+    {
+      "id": "deposit_preview_rounds_down",
+      "sort": "safety_property",
+      "description": "previewDeposit(assets) and convertToShares(assets) round down: the result r satisfies r * chi <= assets * RAY, so the depositor never receives shares worth more than the assets supplied.",
+      "source": "added"
+    },
+    {
+      "id": "mint_preview_rounds_up",
+      "sort": "safety_property",
+      "description": "previewMint(shares) rounds up: the result a satisfies a * RAY >= shares * chi, so the minter never pays less than the current asset value of the requested shares.",
+      "source": "added"
+    },
+    {
+      "id": "withdraw_preview_rounds_up",
+      "sort": "safety_property",
+      "description": "previewWithdraw(assets) rounds up: the result s satisfies s * chi >= assets * RAY, so the withdrawer never burns fewer shares than the assets are worth.",
+      "source": "added"
+    },
+    {
+      "id": "redeem_preview_rounds_down",
+      "sort": "safety_property",
+      "description": "previewRedeem(shares) and convertToAssets(shares) round down: the result a satisfies a * RAY <= shares * chi, so the redeemer never receives more than the current asset value of the burned shares.",
+      "source": "added"
+    },
+    {
+      "id": "previews_match_conversions",
+      "sort": "safety_property",
+      "description": "previewDeposit(assets) equals convertToShares(assets) and previewRedeem(shares) equals convertToAssets(shares).",
+      "source": "added"
+    },
+    {
+      "id": "preview_matches_operation",
+      "sort": "safety_property",
+      "description": "With no external dependency change between the preview and the operation in the same transaction, previewDeposit equals the shares returned by deposit, previewMint equals the assets returned by mint, previewWithdraw equals the shares returned by withdraw, and previewRedeem equals the assets returned by redeem.",
+      "source": "added"
+    },
+    {
+      "id": "view_drip_consistency",
+      "sort": "safety_property",
+      "description": "Projecting the Pot rate in convertToShares or convertToAssets immediately before a Pot drip gives the same conversion result immediately after the drip at the same timestamp, when the Pot computes its new chi with the same rpow arithmetic.",
+      "source": "added"
+    },
+    {
+      "id": "total_assets_formula",
+      "sort": "safety_property",
+      "description": "totalAssets() equals convertToAssets(totalSupply), so the reported asset value is exactly the value of all outstanding shares at the effective rate.",
+      "source": "added"
+    },
+    {
+      "id": "max_limits",
+      "sort": "safety_property",
+      "description": "maxDeposit(receiver) and maxMint(receiver) are type(uint256).max for every receiver; maxWithdraw(owner) equals convertToAssets(balanceOf[owner]); maxRedeem(owner) equals balanceOf[owner].",
+      "source": "added"
+    },
+    {
+      "id": "asset_identity",
+      "sort": "safety_property",
+      "description": "asset() returns the configured DAI address.",
+      "source": "added"
+    }
+  ]
+}

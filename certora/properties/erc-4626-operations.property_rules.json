@@ -1,0 +1,100 @@
+{
+  "status": "ACCEPTED",
+  "properties": {
+    "deposit_shares_and_effects": {
+      "rules": [
+        "deposit_effects"
+      ],
+      "status": "VERIFIED",
+      "narrower": "caller != the vault itself (the vault never calls deposit; it has no self-allowance) and receiver balance <= totalSupply (design share-ledger conservation)"
+    },
+    "deposit_moves_all_supplied_dai": {
+      "rules": [
+        "deposit_effects"
+      ],
+      "status": "VERIFIED",
+      "narrower": "same premises as deposit_shares_and_effects"
+    },
+    "mint_assets_and_effects": {
+      "rules": [
+        "mint_effects"
+      ],
+      "status": "VERIFIED",
+      "narrower": "same premises as deposit_shares_and_effects"
+    },
+    "mint_moves_all_supplied_dai": {
+      "rules": [
+        "mint_effects"
+      ],
+      "status": "VERIFIED",
+      "narrower": "same premises as deposit_shares_and_effects"
+    },
+    "withdraw_shares_and_effects": {
+      "rules": [
+        "withdraw_effects"
+      ],
+      "status": "VERIFIED"
+    },
+    "withdraw_sends_assets_to_receiver": {
+      "rules": [
+        "withdraw_effects"
+      ],
+      "status": "VERIFIED"
+    },
+    "redeem_shares_and_effects": {
+      "rules": [
+        "redeem_effects"
+      ],
+      "status": "VERIFIED"
+    },
+    "redeem_sends_assets_to_receiver": {
+      "rules": [
+        "redeem_effects"
+      ],
+      "status": "VERIFIED"
+    },
+    "deposit_mint_invalid_receiver_reverts_atomically": {
+      "rules": [
+        "deposit_zero_receiver_reverts",
+        "deposit_self_receiver_reverts",
+        "mint_zero_receiver_reverts",
+        "mint_self_receiver_reverts"
+      ],
+      "status": "VERIFIED"
+    },
+    "withdraw_redeem_insufficient_balance_reverts_atomically": {
+      "rules": [
+        "withdraw_insufficient_balance_reverts",
+        "redeem_insufficient_balance_reverts"
+      ],
+      "status": "VERIFIED"
+    },
+    "delegated_withdraw_redeem_allowance": {
+      "rules": [
+        "withdraw_delegated_allowance_consumed",
+        "withdraw_infinite_allowance_unchanged",
+        "withdraw_insufficient_allowance_reverts",
+        "redeem_delegated_allowance_consumed",
+        "redeem_infinite_allowance_unchanged",
+        "redeem_insufficient_allowance_reverts"
+      ],
+      "status": "VERIFIED"
+    },
+    "operations_change_only_named_balances": {
+      "rules": [
+        "deposit_unrelated_balance_unchanged",
+        "mint_unrelated_balance_unchanged",
+        "withdraw_unrelated_balance_unchanged",
+        "redeem_unrelated_balance_unchanged"
+      ],
+      "status": "VERIFIED"
+    }
+  },
+  "invariants_required": [
+    "certora/specs/invariants.spec:share_pot_conservation"
+  ],
+  "job_urls": [
+    "https://app.certora.com/orgs/certora/jobs/36e97eaa-2ec6-4621-b50d-086586096fec/report",
+    "https://app.certora.com/orgs/certora/jobs/d9f90ec0-bf50-40de-889b-2cba76d3c48d/report"
+  ]
+}

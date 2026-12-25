@@ -1,0 +1,197 @@
+{
+  "application_type": "Tokenized savings vault (ERC-4626 wrapper over Maker DAI Savings Rate)",
+  "description": "SavingsDai is a non-upgradeable ERC-20/ERC-4626 vault that accepts DAI, deposits it into Maker's DaiJoin and Pot, and issues transferable sDAI shares. Shares are a proportional claim on the normalized Pot balance (pie); the DAI value of a share grows with the Pot rate accumulator chi. The contract has no owner, admin, pause or upgrade path after construction; its four Maker dependencies are immutable and trusted to behave per their documented interfaces.",
+  "contracts": [
+    {
+      "name": "SavingsDai",
+      "solidity_identifier": "SavingsDai",
+      "path": "src/SavingsDai.sol",
+      "role": "The verified vault: ERC-20 share token, ERC-4626 vault over DAI, EIP-2612/EIP-1271 permit, and referral event surface. Holds no privileged role.",
+      "sort": "singleton",
+      "components": [
+        {
+          "name": "ERC-20 share token",
+          "description": "The sDAI share ledger: balances, total supply, allowances, and the transfer/approve entry points that move shares between accounts. Shares are created and destroyed only through the vault operations.",
+          "entry_points": [
+            "transfer(address,uint256)",
+            "transferFrom(address,address,uint256)",
+            "approve(address,uint256)",
+            "increaseAllowance(address,uint256)",
+            "decreaseAllowance(address,uint256)"
+          ],
+          "state": ["totalSupply", "balanceOf", "allowance"],
+          "requirements": [
+            "The implementation must move exactly value shares, reduce the sender's balance by value and increase the receiver's by value, and leave totalSupply unchanged.",
+            "The implementation must reject the zero address and the SavingsDai contract itself as a transfer destination, changing no state.",
+            "The implementation must reject a transfer or transferFrom whose source balance is below value, changing no state.",
+            "transferFrom must not consume allowance when the caller is the source, must reduce a finite allowance by exactly value, and must leave a type(uint256).max allowance unchanged.",
+            "approve must replace the caller's allowance for the spender with value; increaseAllowance and decreaseAllowance must change only that allowance by the requested amount, and decreaseAllowance must revert when the result would be negative."
+          ],
+          "interactions": []
+        },
+        {
+          "name": "ERC-4626 conversions",
+          "description": "The read-only value surface: asset identity, totalAssets, the share/asset conversion functions, the four preview functions, and the maxDeposit/maxMint/maxWithdraw/maxRedeem limits.",
+          "entry_points": [
+            "asset()",
+            "totalAssets()",
+            "convertToShares(uint256)",
+            "convertToAssets(uint256)",
+            "previewDeposit(uint256)",
+            "previewMint(uint256)",
+            "previewWithdraw(uint256)",
+            "previewRedeem(uint256)",
+            "maxDeposit(address)",
+            "maxMint(address)",
+            "maxWithdraw(address)",
+            "maxRedeem(address)"
+          ],
+          "state": ["totalSupply", "balanceOf"],
+          "requirements": [
+            "Conversions must use the effective Pot rate projected to block.timestamp without calling drip, and must round down for convertToShares, convertToAssets, previewDeposit and previewRedeem, and up for previewMint and previewWithdraw.",
+            "A conversion round trip must never return more than it consumed: convertToAssets(convertToShares(assets)) <= assets and convertToShares(convertToAssets(shares)) <= shares at a nonzero rate.",
+            "totalAssets must equal convertToAssets(totalSupply); maxDeposit and maxMint must be type(uint256).max; maxWithdraw(owner) must equal convertToAssets(balanceOf[owner]); maxRedeem(owner) must equal balanceOf[owner].",
+            "asset() must return the configured DAI address."
+          ],
+          "interactions": [
+            "Pot: reads chi, rho and dsr to project the rate",
+            "DAI: asset identity"
+          ]
+        },
+        {
+          "name": "ERC-4626 operations",
+          "description": "The four state-changing vault operations and the internal mint/burn path that pairs share creation with Pot join and share destruction with Pot exit, plus the DAI transfers through DaiJoin.",
+          "entry_points": [
+            "deposit(uint256,address)",
+            "mint(uint256,address)",
+            "withdraw(uint256,address,address)",
+            "redeem(uint256,address,address)"
+          ],
+          "state": ["totalSupply", "balanceOf", "allowance"],
+          "requirements": [
+            "deposit must compute shares = floor(assets * RAY / chi), pull exactly assets DAI from the caller, join exactly shares into the Pot, and mint exactly shares to the receiver.",
+            "mint must compute assets = ceil(shares * chi / RAY), pull exactly assets DAI, join exactly shares into the Pot, and mint exactly shares.",
+            "withdraw must compute shares = ceil(assets * RAY / chi), burn exactly shares from owner, exit exactly shares from the Pot, and send exactly assets DAI to the receiver.",
+            "redeem must compute assets = floor(shares * chi / RAY), burn and exit exactly shares, and send exactly assets DAI to the receiver.",
+            "Every mint must increase totalSupply and the receiver's balance by exactly the minted shares and increase the vault's Pot pie by the same amount; every burn must decrease totalSupply, the owner's balance and the vault's Pot pie by exactly the burned shares.",
+            "A delegated withdraw or redeem must enforce the owner's allowance (infinite allowance excepted) and reduce a finite allowance by exactly the burned shares.",
+            "A deposit or mint to the zero address or to SavingsDai must revert without changing state; a withdraw or redeem whose owner lacks the required shares must revert without changing state.",
+            "A successful mint must move the whole supplied DAI out of SavingsDai; a successful withdraw or redeem must send the computed DAI to the chosen receiver. Internal Vat rounding dust is excluded by design.",
+            "Vault operations must change only the named receiver/owner share balance and leave every other account's balance unchanged."
+          ],
+          "interactions": [
+            "DAI: transferFrom from the caller to SavingsDai; burn and mint through DaiJoin",
+            "DaiJoin: join on deposit/mint, exit on withdraw/redeem",
+            "Pot: drip to refresh chi, join and exit shares"
+          ]
+        },
+        {
+          "name": "Referral",
+          "description": "The referral overloads of deposit and mint, which add a Referral event without changing accounting.",
+          "entry_points": [
+            "deposit(uint256,address,uint16)",
+            "mint(uint256,address,uint16)"
+          ],
+          "state": ["totalSupply", "balanceOf"],
+          "requirements": [
+            "A referral deposit or mint must have exactly the same state changes and return value as the matching non-referral operation for identical inputs and starting state."
+          ],
+          "interactions": [
+            "ERC-4626 operations: delegates to deposit/mint"
+          ]
+        },
+        {
+          "name": "Permit (EIP-2612/EIP-1271)",
+          "description": "Gasless share approval: the EIP-712 domain separator, the per-owner nonce, the two permit entry points, and signature validation by ECDSA recovery or by an EIP-1271 static call to the owner.",
+          "entry_points": [
+            "permit(address,address,uint256,uint256,bytes)",
+            "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+            "DOMAIN_SEPARATOR()",
+            "nonces(address)"
+          ],
+          "state": ["nonces", "allowance", "balanceOf", "totalSupply", "deploymentChainId", "_DOMAIN_SEPARATOR"],
+          "requirements": [
+            "A permit must succeed only when owner is nonzero, block.timestamp <= deadline, and either a 65-byte ECDSA signature recovers to owner or the owner's EIP-1271 isValidSignature returns the magic value for the digest.",
+            "The digest must bind owner, spender, value, the owner's current nonce, deadline, chain ID and this contract's address.",
+            "A successful permit must increment nonces[owner] exactly once, set allowance[owner][spender] to value, and change no balances or totalSupply.",
+            "A failed permit must leave nonce and allowance unchanged.",
+            "A signature accepted once must not be accepted again while the nonce does not wrap.",
+            "If block.chainid differs from deploymentChainId, DOMAIN_SEPARATOR and permit must use a separator recomputed for the current chain, so a signature for one chain domain is invalid in the other."
+          ],
+          "interactions": [
+            "Owner account (EOA or EIP-1271 contract wallet): signature validation through ecrecover or isValidSignature"
+          ]
+        },
+        {
+          "name": "Deployment and immutable dependencies",
+          "description": "Construction: deriving vat, dai and pot from daiJoin, recording the deployment chain id and domain separator, and granting DaiJoin and Pot Vat permissions.",
+          "entry_points": ["constructor(address,address)"],
+          "state": ["vat", "daiJoin", "dai", "pot", "deploymentChainId", "_DOMAIN_SEPARATOR"],
+          "requirements": [
+            "vat, daiJoin, dai and pot must never change after construction.",
+            "The constructor must set vat = daiJoin.vat(), dai = daiJoin.dai(), pot = the pot argument, deploymentChainId = block.chainid, and approve daiJoin for unlimited DAI.",
+            "The constructor must grant DaiJoin and Pot permission to move the vault's Vat DAI."
+          ],
+          "interactions": [
+            "DaiJoin: vat() and dai() getters, join/exit",
+            "Vat: hope(address)",
+            "DAI: approve(address,uint256)"
+          ]
+        }
+      ]
+    }
+  ],
+  "external_actors": [
+    {
+      "name": "DAI",
+      "role": "The ERC-20 stablecoin accepted by the vault; its balances are the vault's assets.",
+      "assumptions": [
+        "transferFrom either transfers exactly the requested amount or reverts; it charges no fee and does not reenter SavingsDai.",
+        "approve sets an allowance exactly; transferFrom consumes a finite allowance by exactly the amount and leaves type(uint256).max unchanged.",
+        "mint and burn are callable only by an authorized DaiJoin and do not reenter SavingsDai."
+      ],
+      "interface_path": "src/SavingsDai.sol (DaiLike)"
+    },
+    {
+      "name": "DaiJoin",
+      "role": "Maker adapter between ERC-20 DAI and internal Vat DAI; the only path by which the vault turns DAI into Pot deposits and back.",
+      "assumptions": [
+        "join(usr, wad) burns exactly wad ERC-20 DAI from the caller (SavingsDai) and credits RAY*wad internal Vat DAI to usr, or reverts; the vault has approved it for unlimited DAI.",
+        "exit(usr, wad) debits RAY*wad internal Vat DAI from the caller (SavingsDai) and mints exactly wad ERC-20 DAI to usr, or reverts.",
+        "vat() and dai() return the configured Vat and DAI addresses and do not change.",
+        "It does not reenter SavingsDai."
+      ],
+      "interface_path": "src/SavingsDai.sol (DaiJoinLike)"
+    },
+    {
+      "name": "Vat",
+      "role": "Maker's internal DAI ledger; holds the vault's RAD-denominated balance and the permissions granted at construction.",
+      "assumptions": [
+        "hope(usr) records that the caller permits usr to move its internal DAI, and the permission persists.",
+        "move(src, dst, rad) moves exactly rad internal DAI when src has hoped msg.sender and src has enough internal DAI, otherwise reverts.",
+        "It does not reenter SavingsDai."
+      ],
+      "interface_path": "src/SavingsDai.sol (VatLike)"
+    },
+    {
+      "name": "Pot",
+      "role": "Maker's Dai Savings Rate accumulator; holds the vault's normalized balance pie and the rate accumulator chi.",
+      "assumptions": [
+        "join(shares) and exit(shares) change pie(address(SavingsDai)) by exactly shares, or revert; join requires block.timestamp == rho.",
+        "drip() requires block.timestamp >= rho, sets chi to floor(rpow(dsr, block.timestamp - rho) * chi / RAY), sets rho = block.timestamp, and returns the new chi.",
+        "chi, dsr and rho are the accumulated rate (RAY), per-second rate (RAY) and last-drip timestamp.",
+        "It does not reenter SavingsDai."
+      ],
+      "interface_path": "src/SavingsDai.sol (PotLike)"
+    },
+    {
+      "name": "Share holders and callers",
+      "role": "Any external account: deposits, holds and transfers shares, approves spenders, withdraws and redeems, and signs permits. Includes contracts that act as EIP-1271 signature validators.",
+      "assumptions": [
+        "Callers may be arbitrary accounts and may hold any amount of shares, DAI or allowance.",
+        "An EIP-1271 owner contract validates the digest it is given; a compliant wallet rejects a digest whose nonce was already consumed, which is what makes permit replay protection meaningful for contract wallets."
+      ],
+      "interface_path": null
+    }
+  ]
+}

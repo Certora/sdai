@@ -1,0 +1,86 @@
+{
+  "component": {
+    "name": "ERC-20 share token",
+    "description": "The sDAI share ledger: balances, total supply, allowances, and the transfer/approve entry points that move shares between accounts."
+  },
+  "properties": [
+    {
+      "id": "transfer_exact_and_supply_preserved",
+      "sort": "safety_property",
+      "description": "A successful transfer(to, value) decreases the caller's balance and increases the receiver's balance by exactly value, leaves every other balance unchanged, and leaves totalSupply unchanged.",
+      "source": "added"
+    },
+    {
+      "id": "transfer_rejects_invalid_receiver",
+      "sort": "safety_property",
+      "description": "A transfer to the zero address or to the SavingsDai contract itself reverts and changes no state.",
+      "source": "added"
+    },
+    {
+      "id": "transfer_insufficient_balance_reverts_atomically",
+      "sort": "safety_property",
+      "description": "A transfer of more shares than the caller holds reverts and changes no balance or totalSupply.",
+      "source": "added"
+    },
+    {
+      "id": "transfer_to_self_is_accounting_neutral",
+      "sort": "safety_property",
+      "description": "A successful transfer from an account to itself leaves that account's balance and totalSupply unchanged.",
+      "source": "added"
+    },
+    {
+      "id": "transferFrom_exact_and_supply_preserved",
+      "sort": "safety_property",
+      "description": "A successful transferFrom(from, to, value) decreases from's balance and increases to's balance by exactly value, leaves every other balance unchanged, and leaves totalSupply unchanged.",
+      "source": "added"
+    },
+    {
+      "id": "transferFrom_finite_allowance_consumed_exactly",
+      "sort": "safety_property",
+      "description": "When the caller is not from and from's allowance for the caller is finite, a successful transferFrom reduces that allowance by exactly value.",
+      "source": "added"
+    },
+    {
+      "id": "transferFrom_infinite_allowance_unchanged",
+      "sort": "safety_property",
+      "description": "When from's allowance for the caller is type(uint256).max, a successful transferFrom leaves it at type(uint256).max.",
+      "source": "added"
+    },
+    {
+      "id": "transferFrom_self_consumes_no_allowance",
+      "sort": "safety_property",
+      "description": "When the caller is from, transferFrom succeeds without consulting or changing any allowance, even when the allowance is zero.",
+      "source": "added"
+    },
+    {
+      "id": "transferFrom_insufficient_allowance_reverts_atomically",
+      "sort": "safety_property",
+      "description": "When the caller is not from and from's finite allowance for the caller is below value, transferFrom reverts and changes no balance, totalSupply or allowance.",
+      "source": "added"
+    },
+    {
+      "id": "transfer_unrelated_balances_unchanged",
+      "sort": "safety_property",
+      "description": "A transfer or transferFrom changes only the balances of the sender/from and the receiver; the balance of every other account is unchanged.",
+      "source": "added"
+    },
+    {
+      "id": "approve_replaces_only_callers_allowance",
+      "sort": "safety_property",
+      "description": "approve(spender, value) sets the caller's allowance for spender to exactly value, leaves every other allowance unchanged, and changes no balance or totalSupply.",
+      "source": "added"
+    },
+    {
+      "id": "increase_allowance_exact",
+      "sort": "safety_property",
+      "description": "increaseAllowance(spender, addedValue) increases only the caller's allowance for spender by exactly addedValue and changes no balance or totalSupply.",
+      "source": "added"
+    },
+    {
+      "id": "decrease_allowance_exact_and_below_zero_reverts",
+      "sort": "safety_property",
+      "description": "decreaseAllowance(spender, subtractedValue) reduces only the caller's allowance for spender by exactly subtractedValue, and reverts without changing state when the allowance is below subtractedValue.",
+      "source": "added"
+    }
+  ]
+}

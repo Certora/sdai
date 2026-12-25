@@ -1,0 +1,26 @@
+{
+  "status": "ACCEPTED",
+  "properties": {
+    "share_pot_conservation": {
+      "rules": [
+        "share_pot_conservation"
+      ],
+      "status": "VERIFIED"
+    },
+    "share_ledger_conservation": {
+      "rules": [
+        "share_ledger_conservation"
+      ],
+      "status": "VERIFIED"
+    },
+    "balance_bounded_by_supply": {
+      "rules": [],
+      "status": "SKIPPED",
+      "reason": "The ghost-sum abstraction tracks only totalSupply == sum(balances); it does not expose the sum\u2019s distribution, so the prover cannot derive balanceOf[a] <= totalSupply for an arbitrary address. The property is true in reachable states (balances are uint256 and sum to totalSupply) and is used as a design-derived premise in the operations rules; see the commentary."
+    }
+  },
+  "invariants_required": [],
+  "job_urls": [
+    "https://app.certora.com/orgs/certora/jobs/029b4c09-9ef2-4eb3-9806-8dc86d9af696/report"
+  ]
+}

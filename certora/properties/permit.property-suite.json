@@ -1,0 +1,38 @@
+{
+  "component": {
+    "name": "Permit (EIP-2612/EIP-1271)",
+    "description": "Gasless share approval: the EIP-712 domain separator, the per-owner nonce, the two permit entry points, and ECDSA/EIP-1271 signature validation."
+  },
+  "properties": [
+    {
+      "id": "permit_success_sets_allowance_and_increments_nonce",
+      "sort": "safety_property",
+      "description": "A successful permit(owner, spender, value, deadline, signature) sets allowance[owner][spender] to exactly value and increments nonces[owner] by exactly one without wrap, and changes no share balance or totalSupply.",
+      "source": "added"
+    },
+    {
+      "id": "permit_failure_atomic",
+      "sort": "safety_property",
+      "description": "A permit that reverts leaves nonces[owner], allowance[owner][spender], every share balance and totalSupply unchanged.",
+      "source": "added"
+    },
+    {
+      "id": "permit_expired_reverts",
+      "sort": "safety_property",
+      "description": "A permit with block.timestamp greater than deadline reverts and changes no state.",
+      "source": "added"
+    },
+    {
+      "id": "permit_zero_owner_reverts",
+      "sort": "safety_property",
+      "description": "A permit with owner equal to the zero address reverts and changes no state.",
+      "source": "added"
+    },
+    {
+      "id": "permit_replay_protection",
+      "sort": "safety_property",
+      "description": "A signature accepted by permit cannot be accepted again in a second permit call with the same owner, spender, value, deadline and signature, because the first call advanced the owner's nonce, assuming the nonce does not wrap and the owner's signature validation accepts at most one digest per signature.",
+      "source": "added"
+    }
+  ]
+}

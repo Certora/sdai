@@ -1,0 +1,80 @@
+{
+  "component": {
+    "name": "ERC-4626 operations",
+    "description": "The four state-changing vault operations and the internal mint/burn path that pairs share creation with Pot join and share destruction with Pot exit."
+  },
+  "properties": [
+    {
+      "id": "deposit_shares_and_effects",
+      "sort": "safety_property",
+      "description": "A successful deposit(assets, receiver) returns shares = floor(assets * RAY / chi), increases totalSupply and balanceOf[receiver] by exactly shares, increases the vault's Pot pie by exactly shares, and leaves every other share balance unchanged.",
+      "source": "added"
+    },
+    {
+      "id": "deposit_moves_all_supplied_dai",
+      "sort": "safety_property",
+      "description": "A successful deposit(assets, receiver) pulls exactly assets DAI from the caller and leaves SavingsDai holding no ERC-20 DAI from the operation: the DAI transfer in and the DaiJoin burn out cancel exactly.",
+      "source": "added"
+    },
+    {
+      "id": "mint_assets_and_effects",
+      "sort": "safety_property",
+      "description": "A successful mint(shares, receiver) returns assets = ceil(shares * chi / RAY), increases totalSupply and balanceOf[receiver] by exactly shares, increases the vault's Pot pie by exactly shares, and leaves every other share balance unchanged.",
+      "source": "added"
+    },
+    {
+      "id": "mint_moves_all_supplied_dai",
+      "sort": "safety_property",
+      "description": "A successful mint(shares, receiver) pulls exactly assets DAI from the caller and leaves SavingsDai holding no ERC-20 DAI from the operation.",
+      "source": "added"
+    },
+    {
+      "id": "withdraw_shares_and_effects",
+      "sort": "safety_property",
+      "description": "A successful withdraw(assets, receiver, owner) burns shares = ceil(assets * RAY / chi), decreases totalSupply, balanceOf[owner] and the vault's Pot pie by exactly shares, and leaves every other share balance unchanged.",
+      "source": "added"
+    },
+    {
+      "id": "withdraw_sends_assets_to_receiver",
+      "sort": "safety_property",
+      "description": "A successful withdraw(assets, receiver, owner) sends exactly assets ERC-20 DAI to receiver.",
+      "source": "added"
+    },
+    {
+      "id": "redeem_shares_and_effects",
+      "sort": "safety_property",
+      "description": "A successful redeem(shares, receiver, owner) burns exactly shares, decreases totalSupply, balanceOf[owner] and the vault's Pot pie by exactly shares, and leaves every other share balance unchanged.",
+      "source": "added"
+    },
+    {
+      "id": "redeem_sends_assets_to_receiver",
+      "sort": "safety_property",
+      "description": "A successful redeem(shares, receiver, owner) returns assets = floor(shares * chi / RAY) and sends exactly assets ERC-20 DAI to receiver.",
+      "source": "added"
+    },
+    {
+      "id": "deposit_mint_invalid_receiver_reverts_atomically",
+      "sort": "safety_property",
+      "description": "deposit or mint to the zero address or to the SavingsDai contract itself reverts and changes no balance, totalSupply, allowance or Pot pie.",
+      "source": "added"
+    },
+    {
+      "id": "withdraw_redeem_insufficient_balance_reverts_atomically",
+      "sort": "safety_property",
+      "description": "withdraw or redeem whose owner holds fewer shares than the operation would burn reverts and changes no balance, totalSupply, allowance or Pot pie.",
+      "source": "added"
+    },
+    {
+      "id": "delegated_withdraw_redeem_allowance",
+      "sort": "safety_property",
+      "description": "When the caller is not the owner, a successful withdraw or redeem consumes exactly the burned shares from the owner's finite allowance and leaves a type(uint256).max allowance unchanged; when the finite allowance is insufficient the call reverts and changes no state.",
+      "source": "added"
+    },
+    {
+      "id": "operations_change_only_named_balances",
+      "sort": "safety_property",
+      "description": "Each vault operation changes only the named receiver's or owner's share balance; no other account's balance changes.",
+      "source": "added"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"imports": ["erc-20-share-token.property-suite.json", "erc-4626-operations.property-suite.json", "erc-4626-conversions.property-suite.json", "referral.property-suite.json", "permit.property-suite.json", "deployment.property-suite.json", "invariants.property-suite.json"]}
